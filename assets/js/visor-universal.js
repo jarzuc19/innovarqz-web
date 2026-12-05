@@ -101,7 +101,6 @@ const VisorUniversal = (() => {
         document.getElementById('vuArrowPrev').onclick = anterior;
         document.getElementById('vuArrowNext').onclick = siguiente;
 
-        // Eventos PDF
         document.getElementById('vuPdfPrev').onclick = () => cambiarPaginaPdf(pdfPageNum - 1);
         document.getElementById('vuPdfNext').onclick = () => cambiarPaginaPdf(pdfPageNum + 1);
         const pageInput = document.getElementById('vuPdfPageInput');
@@ -116,9 +115,7 @@ const VisorUniversal = (() => {
             }
         });
 
-        // Arrastre (Pan) con ratón cuando hay zoom en imagen
         const stage = document.getElementById('vuStage');
-        const wrapper = document.getElementById('vuMediaWrapper');
 
         stage.addEventListener('mousedown', (e) => {
             if (mode !== 'gallery' || scale <= 1) return;
@@ -139,7 +136,6 @@ const VisorUniversal = (() => {
             isDragging = false;
         });
 
-        // Rueda del ratón para Zoom en imágenes
         stage.addEventListener('wheel', (e) => {
             const overlay = document.getElementById('vu-universal-overlay');
             if (!overlay.classList.contains('active') || mode !== 'gallery') return;
@@ -148,7 +144,6 @@ const VisorUniversal = (() => {
             ajustarZoom(e.deltaY < 0 ? 0.25 : -0.25);
         }, { passive: false });
 
-        // Gestos táctiles (Swipe y Pinch-to-Zoom)
         stage.addEventListener('touchstart', (e) => {
             if (mode !== 'gallery') return;
             if (e.touches.length === 2) {
@@ -197,7 +192,6 @@ const VisorUniversal = (() => {
             }
         }, { passive: true });
 
-        // Teclado global y bloqueo de impresión/guardado en PDF
         window.addEventListener('keydown', (e) => {
             const overlay = document.getElementById('vu-universal-overlay');
             if (!overlay || !overlay.classList.contains('active')) return;
@@ -217,6 +211,26 @@ const VisorUniversal = (() => {
         });
     }
 
+    function limpiarElementosMedia() {
+        const img = document.getElementById('vuImg');
+        const video = document.getElementById('vuVideo');
+        const iframe = document.getElementById('vuIframe');
+
+        if (img) {
+            img.style.display = 'none';
+            img.src = '';
+        }
+        if (video) {
+            video.pause();
+            video.src = '';
+            video.style.display = 'none';
+        }
+        if (iframe) {
+            iframe.src = '';
+            iframe.style.display = 'none';
+        }
+    }
+
     // ======================================================================
     // LÓGICA DE GALERÍA (IMÁGENES Y VIDEOS)
     // ======================================================================
@@ -227,7 +241,6 @@ const VisorUniversal = (() => {
         const targetUrl = urlsArray[startIndex];
         const isVid = esVideo(targetUrl);
 
-        // En pantallas < 600px, los videos abren directo en el reproductor nativo de Google Drive
         if (isVid && window.innerWidth <= 600) {
             const driveId = obtenerDriveId(targetUrl);
             if (driveId) {
@@ -253,6 +266,8 @@ const VisorUniversal = (() => {
 
     function renderizarSlideActual() {
         resetZoom();
+        limpiarElementosMedia();
+
         const url = gallery[currentIndex];
         const img = document.getElementById('vuImg');
         const video = document.getElementById('vuVideo');
@@ -260,16 +275,8 @@ const VisorUniversal = (() => {
         const caption = document.getElementById('vuCaption');
         const toolbar = document.getElementById('vuToolbar');
 
-        // Detener medios previos
-        video.pause();
-        video.src = '';
-        video.style.display = 'none';
-        iframe.src = '';
-        iframe.style.display = 'none';
-        img.style.display = 'none';
-
         if (esVideo(url)) {
-            toolbar.style.display = 'none'; // Oculta controles de zoom en video
+            toolbar.style.display = 'none';
             const fileId = obtenerDriveId(url);
             if (fileId || url.includes('drive.google.com')) {
                 iframe.src = fileId ? `https://drive.google.com/file/d/${fileId}/preview` : url;
@@ -315,7 +322,7 @@ const VisorUniversal = (() => {
     }
 
     // ======================================================================
-    // LÓGICA DE ZOOM Y ENCUADRE (IMÁGENES Y PDF)
+    // LÓGICA DE ZOOM Y ENCUADRE
     // ======================================================================
     function ajustarZoom(delta) {
         if (mode === 'gallery') {
@@ -354,11 +361,18 @@ const VisorUniversal = (() => {
     }
 
     // ======================================================================
-    // LECTOR DE PDF CON CONTADOR DE PÁGINAS (PDF.js)
+    // LECTOR DE PDF CON FALLBACK LIMPIO
     // ======================================================================
     async function abrirPDF(pdfUrl, tituloDocumento = 'Documento Oficial • Solo Lectura') {
         init();
         mode = 'pdf';
+
+        // Resetea posición y limpia cualquier imagen/video previo
+        scale = 1;
+        posX = 0;
+        posY = 0;
+        document.getElementById('vuMediaWrapper').style.transform = 'none';
+        limpiarElementosMedia();
 
         document.getElementById('vuToolbar').style.display = 'flex';
         document.getElementById('vuPdfNav').style.display = 'flex';
@@ -387,13 +401,15 @@ const VisorUniversal = (() => {
 
             renderizarPaginaPdf(pdfPageNum);
         } catch (error) {
-            console.warn('Fallback a iframe protegido de Drive:', error);
-            // Si el PDF está en Google Drive y bloquea lectura externa por CORS, usa preview protegido
             const driveId = obtenerDriveId(pdfUrl);
             const fallbackSrc = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : pdfUrl;
             
+            // Oculta controles de PDF.js y muestra únicamente el iframe limpio
+            document.getElementById('vuToolbar').style.display = 'none';
             document.getElementById('vuPdfNav').style.display = 'none';
             document.getElementById('vuPdfScrollArea').style.display = 'none';
+            
+            limpiarElementosMedia();
             document.getElementById('vuMediaWrapper').style.display = 'flex';
             const iframe = document.getElementById('vuIframe');
             iframe.src = fallbackSrc;
@@ -458,18 +474,10 @@ const VisorUniversal = (() => {
         const overlay = document.getElementById('vu-universal-overlay');
         if (!overlay) return;
         overlay.classList.remove('active');
-
-        const video = document.getElementById('vuVideo');
-        const iframe = document.getElementById('vuIframe');
-        if (video) { video.pause(); video.src = ''; video.style.display = 'none'; }
-        if (iframe) { iframe.src = ''; iframe.style.display = 'none'; }
-
+        limpiarElementosMedia();
         document.body.style.overflow = 'auto';
     }
 
-    // ======================================================================
-    // UTILIDADES
-    // ======================================================================
     function esVideo(url) {
         if (typeof url !== 'string') return false;
         return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.toLowerCase().includes('video');

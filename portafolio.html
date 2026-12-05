@@ -7,69 +7,22 @@
     
     <meta property="og:title" content="Portafolio Digital | InnovArqZ Soluciones Integrales">
     <meta property="og:description" content="Casos de estudio, consultorías e intervenciones técnicas en Arquitectura, Ingeniería y BIM/CIM.">
-    <meta property="og:image" content="https://www.innovarqzsas.com/esencia-digital-innovarqz.jpg">
+    <meta property="og:image" content="https://www.innovarqzsas.com/assets/media/esencia-digital-innovarqz.jpg">
     <meta property="og:url" content="https://www.innovarqzsas.com/portafolio">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/visor-universal.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        :root {
-            --bg-dark: #0f172a;
-            --bg-card: #1e293b;
-            --bg-section-alt: #0b1120;
-            --accent-copper: #d97706;
-            --accent-copper-hover: #b45309;
-            --accent-blue: #38bdf8;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
-            --whatsapp-color: #25d366;
-            --header-bg: rgba(15, 23, 42, 0.92);
-            --modal-bg: #1e293b;
-            --shadow-color: rgba(0, 0, 0, 0.5);
-            --skill-bg: #1e293b;
-        }
-
-        body.light-mode {
-            --bg-dark: #f8fafc;
-            --bg-card: #ffffff;
-            --bg-section-alt: #f1f5f9;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-color: #cbd5e1;
-            --header-bg: rgba(248, 250, 252, 0.94);
-            --modal-bg: #ffffff;
-            --shadow-color: rgba(0, 0, 0, 0.08);
-            --skill-bg: #e2e8f0;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-        }
-
-        html { 
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-            width: 100%;
-        }
-
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-            min-height: 100vh;
             display: flex;
             flex-direction: column;
             position: relative;
-            overflow-x: hidden;
-            width: 100%;
         }
 
         /* FONDO VECTORIAL 3D (CIM/BIM) */
@@ -153,27 +106,6 @@
         }
 
         .btn-nav-link:hover { color: var(--accent-copper); }
-
-        .theme-toggle-btn {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-        }
-
-        .theme-toggle-btn:hover {
-            border-color: var(--accent-copper);
-            color: var(--accent-copper);
-            transform: scale(1.05);
-        }
 
         /* 2. HERO DUAL */
         .hero-dual-section {
@@ -326,10 +258,7 @@
             width: 100%;
         }
 
-        .kpi-unit {
-            display: flex;
-            flex-direction: column;
-        }
+        .kpi-unit { display: flex; flex-direction: column; }
 
         .kpi-number {
             font-size: 1.7rem;
@@ -438,8 +367,6 @@
             align-items: center;
             gap: 0.5rem;
         }
-
-        .skills-main-title span { color: var(--accent-copper); }
 
         .skills-grid-3cols {
             display: grid;
@@ -687,9 +614,7 @@
             transition: transform 0.5s ease;
         }
 
-        .project-card:hover .card-cover-img {
-            transform: scale(1.06);
-        }
+        .project-card:hover .card-cover-img { transform: scale(1.06); }
 
         .card-placeholder-box {
             width: 100%;
@@ -1011,76 +936,12 @@
             width: 100%;
         }
 
-        /* 10. MODALES Y VISOR LIGHTBOX */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background-color: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(8px);
-            z-index: 3500;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem 5%;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .modal-overlay.active { opacity: 1; pointer-events: auto; }
-
-        .modal-content {
-            background-color: var(--modal-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            max-width: 900px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            position: relative;
-            padding: 2.5rem;
-            box-shadow: 0 25px 50px var(--shadow-color);
-        }
-
-        .modal-content-cv {
-            max-width: 1000px;
-            height: 92vh;
-            max-height: 92vh;
-            padding: 1.5rem 1.8rem 1.8rem;
-            display: flex;
-            flex-direction: column;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
-        .cv-viewer-frame {
-            width: 100%;
-            flex-grow: 1;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            background-color: #0b1120;
-            margin-top: 1rem;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 1.25rem;
-            right: 1.25rem;
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: color 0.2s;
-            z-index: 10;
-        }
-
-        .modal-close:hover { color: var(--accent-copper); }
-
+        /* 10. GALERÍA INTERNA DE MODAL */
         .modal-gallery-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 1.25rem;
-            margin: 1.5rem 0 2rem;
+            margin: 1.25rem 0 1.75rem;
         }
 
         .gallery-item {
@@ -1127,102 +988,6 @@
             gap: 5px;
         }
 
-        .lightbox-overlay {
-            position: fixed;
-            inset: 0;
-            background-color: rgba(11, 17, 32, 0.96);
-            backdrop-filter: blur(12px);
-            z-index: 4000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .lightbox-overlay.active { opacity: 1; pointer-events: auto; }
-
-        .lightbox-content {
-            max-width: 90vw;
-            max-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .lightbox-content img, .lightbox-content video {
-            max-width: 100%;
-            max-height: 78vh;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            object-fit: contain;
-        }
-
-        .lightbox-content iframe {
-            width: 80vw;
-            height: 70vh;
-            max-width: 1000px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background-color: #000000;
-        }
-
-        .lightbox-caption {
-            color: var(--text-main);
-            font-size: 0.9rem;
-            font-weight: 600;
-            background: var(--bg-card);
-            padding: 6px 16px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            margin-top: 1rem;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-            z-index: 4020;
-        }
-
-        .lightbox-close:hover { background-color: var(--accent-copper); color: #ffffff; }
-
-        .lightbox-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 4010;
-            transition: all 0.2s;
-        }
-
-        .lightbox-arrow:hover { background-color: var(--accent-copper); color: #ffffff; }
-        .lightbox-prev { left: 1.5rem; }
-        .lightbox-next { right: 1.5rem; }
-
         /* =========================================================
            RESPONSIVE Y COMPACTACIÓN MÓVIL
            ========================================================= */
@@ -1239,162 +1004,48 @@
         }
 
         @media (max-width: 768px) {
-            header {
-                padding: 0.75rem 4%;
-            }
-            .brand-title {
-                font-size: 1.35rem;
-            }
-            .header-actions {
-                gap: 0.75rem;
-            }
-            .btn-nav-link {
-                font-size: 0.8rem;
-                gap: 0.35rem;
-            }
-            .hero-dual-section {
-                padding: 1.8rem 4% 1rem;
-            }
-            .face-btn {
-                padding: 0.55rem 1rem;
-                font-size: 0.8rem;
-            }
-            .hero-brand-logo {
-                font-size: 2.15rem;
-            }
-            .hero-editorial-visual {
-                height: 400px;
-                min-height: 400px;
-            }
-            .hero-portrait-img {
-                max-width: 100%;
-                height: 100%;
-                object-position: center top;
-            }
-            .skills-grid-3cols {
-                grid-template-columns: 1fr;
-                gap: 1.2rem;
-            }
-            .projects-grid-3x3 {
-                grid-template-columns: 1fr;
-            }
-            .fab-floating-container {
-                bottom: 1.25rem;
-                right: 1.25rem;
-            }
-            .cta-btn-row-single {
-                flex-direction: column;
-                width: 100%;
-            }
-            .btn-cta-action {
-                width: 100%;
-                justify-content: center;
-            }
-            .lightbox-arrow {
-                width: 40px;
-                height: 40px;
-            }
-            .lightbox-prev { left: 0.75rem; }
-            .lightbox-next { right: 0.75rem; }
+            header { padding: 0.75rem 4%; }
+            .brand-title { font-size: 1.35rem; }
+            .header-actions { gap: 0.75rem; }
+            .btn-nav-link { font-size: 0.8rem; gap: 0.35rem; }
+            .hero-dual-section { padding: 1.8rem 4% 1rem; }
+            .face-btn { padding: 0.55rem 1rem; font-size: 0.8rem; }
+            .hero-brand-logo { font-size: 2.15rem; }
+            .hero-editorial-visual { height: 400px; min-height: 400px; }
+            .hero-portrait-img { max-width: 100%; height: 100%; object-position: center top; }
+            .skills-grid-3cols { grid-template-columns: 1fr; gap: 1.2rem; }
+            .projects-grid-3x3 { grid-template-columns: 1fr; }
+            .modal-gallery-grid { grid-template-columns: 1fr; }
+            .fab-floating-container { bottom: 1.25rem; right: 1.25rem; }
+            .cta-btn-row-single { flex-direction: column; width: 100%; }
+            .btn-cta-action { width: 100%; justify-content: center; }
         }
 
         @media (max-width: 480px) {
-            header {
-                padding: 0.65rem 3.5%;
-            }
-            .brand-title {
-                font-size: 1.22rem;
-            }
-            .brand-subtitle {
-                font-size: 0.55rem;
-                letter-spacing: 1.2px;
-            }
-            .header-actions {
-                gap: 0.5rem;
-            }
-            .btn-nav-link {
-                font-size: 0.75rem;
-                padding: 0.3rem 0.4rem;
-            }
-            .theme-toggle-btn {
-                width: 34px;
-                height: 34px;
-            }
-            .face-selector-pill {
-                width: 100%;
-                justify-content: space-between;
-            }
-            .face-btn {
-                padding: 0.5rem 0.65rem;
-                font-size: 0.74rem;
-                flex: 1;
-            }
-            .hero-brand-logo {
-                font-size: 1.8rem;
-                letter-spacing: -0.5px;
-            }
-            .hero-desc-lead {
-                font-size: 0.92rem;
-            }
-            .hero-kpi-bar {
-                gap: 0.6rem;
-            }
-            .kpi-number {
-                font-size: 1.35rem;
-            }
-            .kpi-label {
-                font-size: 0.62rem;
-            }
-            .hero-editorial-visual {
-                height: 360px;
-                min-height: 360px;
-            }
-            .hero-portrait-img {
-                max-width: 100%;
-                height: 100%;
-            }
-            .portfolio-main-area {
-                padding: 1rem 3.5% 3.5rem;
-            }
-            .search-pill-wrapper {
-                padding: 0.45rem 1rem;
-            }
-            .category-filter-pills {
-                justify-content: center;
-            }
-            .cat-btn {
-                font-size: 0.76rem;
-                padding: 0.4rem 0.85rem;
-            }
-            .cta-banner-container {
-                padding: 0 3.5%;
-            }
-            .cta-left h3 {
-                font-size: 1.5rem;
-            }
-            .modal-content {
-                padding: 1.75rem 1.2rem;
-            }
-            .modal-content-cv {
-                height: 94vh;
-                max-height: 94vh;
-                padding: 1.1rem 0.8rem;
-            }
-            .fab-floating-container {
-                bottom: 1rem;
-                right: 1rem;
-                gap: 0.5rem;
-            }
-            .fab-btn {
-                width: 44px;
-                height: 44px;
-            }
-            .lightbox-arrow {
-                width: 38px;
-                height: 38px;
-            }
-            .lightbox-prev { left: 0.5rem; }
-            .lightbox-next { right: 0.5rem; }
+            header { padding: 0.65rem 3.5%; }
+            .brand-title { font-size: 1.22rem; }
+            .brand-subtitle { font-size: 0.55rem; letter-spacing: 1.2px; }
+            .header-actions { gap: 0.5rem; }
+            .btn-nav-link { font-size: 0.75rem; padding: 0.3rem 0.4rem; }
+            .theme-toggle-btn { width: 34px; height: 34px; }
+            .face-selector-pill { width: 100%; justify-content: space-between; }
+            .face-btn { padding: 0.5rem 0.65rem; font-size: 0.74rem; flex: 1; }
+            .hero-brand-logo { font-size: 1.8rem; letter-spacing: -0.5px; }
+            .hero-desc-lead { font-size: 0.92rem; }
+            .hero-kpi-bar { gap: 0.6rem; }
+            .kpi-number { font-size: 1.35rem; }
+            .kpi-label { font-size: 0.62rem; }
+            .hero-editorial-visual { height: 360px; min-height: 360px; }
+            .hero-portrait-img { max-width: 100%; height: 100%; }
+            .portfolio-main-area { padding: 1rem 3.5% 3.5rem; }
+            .search-pill-wrapper { padding: 0.45rem 1rem; }
+            .category-filter-pills { justify-content: center; }
+            .cat-btn { font-size: 0.76rem; padding: 0.4rem 0.85rem; }
+            .cta-banner-container { padding: 0 3.5%; }
+            .cta-left h3 { font-size: 1.5rem; }
+            .modal-content { padding: 1.75rem 1.2rem; }
+            .fab-floating-container { bottom: 1rem; right: 1rem; gap: 0.5rem; }
+            .fab-btn { width: 44px; height: 44px; }
         }
     </style>
 </head>
@@ -1647,13 +1298,15 @@
             <h3 id="mTitle" style="font-size: 1.8rem; margin-bottom: 0.3rem;">Título del Proyecto</h3>
             <div style="color: var(--accent-copper); font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem;" id="mSubtitle">Subtítulo</div>
             
-            <div style="display: flex; gap: 1.2rem; font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; flex-wrap: wrap;">
+            <div style="display: flex; gap: 1.2rem; font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
                 <span id="mYear"><i data-lucide="calendar" style="width:14px; height:14px;"></i> 2026</span>
                 <span id="mStandard"><i data-lucide="tag" style="width:14px; height:14px;"></i> ISO 19650</span>
                 <span id="mSoftware"><i data-lucide="cpu" style="width:14px; height:14px;"></i> Autodesk Revit</span>
             </div>
 
-            <div class="modal-gallery-grid" id="mGalleryGrid"></div>
+            <div id="mGallerySection" style="display: none;">
+                <div class="modal-gallery-grid" id="mGalleryGrid"></div>
+            </div>
 
             <div style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
                 <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">Alcance & Desglose Técnico</h4>
@@ -1684,38 +1337,7 @@
         </div>
     </div>
 
-    <!-- MODAL DE HOJA DE VIDA / CV PROTEGIDA -->
-    <div class="modal-overlay" id="modal-cv-protegida" oncontextmenu="return false;">
-        <div class="modal-content modal-content-cv">
-            <button class="modal-close" onclick="closeModal('modal-cv-protegida')"><i data-lucide="x"></i></button>
-            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem; margin-bottom: 0.5rem; padding-right: 2rem;">
-                <div>
-                    <h3 style="font-size: 1.4rem; color: var(--text-main); line-height: 1.2;">Hoja de Vida Oficial</h3>
-                    <span style="font-size: 0.8rem; color: var(--accent-copper); font-weight: 700;">Arq. James Ramiro Zúñiga Caipe • Versión Ejecutiva</span>
-                </div>
-                <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(217, 119, 6, 0.12); padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; color: var(--accent-copper); font-weight: 700;">
-                    <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i>
-                    <span>Solo Lectura</span>
-                </div>
-            </div>
-
-            <iframe id="cvIframe" class="cv-viewer-frame" src="" frameborder="0" allow="autoplay"></iframe>
-        </div>
-    </div>
-
-    <!-- LIGHTBOX -->
-    <div class="lightbox-overlay" id="lightbox-modal">
-        <button class="lightbox-close" onclick="closeLightbox()"><i data-lucide="x"></i></button>
-        <button class="lightbox-arrow lightbox-prev" onclick="prevLightbox()"><i data-lucide="chevron-left"></i></button>
-        <button class="lightbox-arrow lightbox-next" onclick="nextLightbox()"><i data-lucide="chevron-right"></i></button>
-        <div class="lightbox-content">
-            <img id="lbImg" src="" alt="Entregable" style="display:none;">
-            <video id="lbVideo" controls autoplay loop playsinline style="display:none;"></video>
-            <iframe id="lbIframe" src="" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="display:none;"></iframe>
-            <div id="lbCaption" class="lightbox-caption"></div>
-        </div>
-    </div>
-
+    <script src="assets/js/visor-universal.js"></script>
     <script>
         let allProjects = [];
         let filteredProjects = [];
@@ -1727,11 +1349,7 @@
         
         const ITEMS_PER_PAGE = 9;
         let currentPage = 1;
-
-        let activeGallery = [];
-        let currentImgIdx = 0;
         let activeModalId = null;
-        let lastScrollTop = 0;
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
@@ -1740,18 +1358,16 @@
             fetchDirectorData();
             initSkillsObserver();
             initFabObserver();
-            initCvProtections();
-            setupLightboxSwipe();
         });
 
         async function fetchDirectorData() {
             try {
-                const res = await fetch('personal.json?v=' + Date.now());
-                if (!res.ok) throw new Error('No se pudo cargar personal.json');
+                const res = await fetch('data/personal.json?v=' + Date.now());
+                if (!res.ok) throw new Error('No se pudo cargar data/personal.json');
                 const personal = await res.json();
                 directorData = personal.find(p => p.id === 'james-zuniga' || (p.cargo && p.cargo.includes('Director')));
             } catch (err) {
-                console.warn('Carga de personal.json omitida, usando respaldo local:', err);
+                console.warn('Carga de data/personal.json omitida, usando respaldo local:', err);
                 directorData = {
                     nombre: "Arq. James Ramiro Zúñiga Caipe",
                     cargo: "Director General & Coordinador BIM / CIM",
@@ -1768,8 +1384,8 @@
 
         async function fetchProjects() {
             try {
-                const res = await fetch('proyectos.json?v=' + Date.now());
-                if (!res.ok) throw new Error('No se pudo cargar proyectos.json');
+                const res = await fetch('data/proyectos.json?v=' + Date.now());
+                if (!res.ok) throw new Error('No se pudo cargar data/proyectos.json');
                 const rawData = await res.json();
 
                 allProjects = rawData.filter(p => p.category !== 'interventoria');
@@ -1833,9 +1449,9 @@
                 `;
 
                 visualContainer.innerHTML = `
-                    <video class="hero-visual-media" autoplay muted loop playsinline poster="esencia-digital-innovarqz.jpg">
-                        <source src="esencia-digital-innovarqz.mp4" type="video/mp4">
-                        <img src="esencia-digital-innovarqz.jpg" alt="InnovArqZ Esencia Digital" class="hero-visual-media">
+                    <video class="hero-visual-media" autoplay muted loop playsinline poster="assets/media/esencia-digital-innovarqz.jpg">
+                        <source src="assets/media/esencia-digital-innovarqz.mp4" type="video/mp4">
+                        <img src="assets/media/esencia-digital-innovarqz.jpg" alt="InnovArqZ Esencia Digital" class="hero-visual-media">
                     </video>
                     <div class="hero-visual-overlay"></div>
                 `;
@@ -1886,25 +1502,10 @@
         }
 
         function openCvModal() {
-            const iframe = document.getElementById('cvIframe');
-            if (iframe && (!iframe.src || iframe.src === '' || iframe.src === window.location.href)) {
-                iframe.src = 'https://drive.google.com/file/d/1y8MZH8WUm-PVAgNyAEkc6YGRG5yDFlGk/preview';
-            }
-            openModal('modal-cv-protegida');
-        }
-
-        function initCvProtections() {
-            window.addEventListener('keydown', (e) => {
-                const cvModal = document.getElementById('modal-cv-protegida');
-                const isCvOpen = cvModal && cvModal.classList.contains('active');
-
-                if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P' || e.key === 's' || e.key === 'S' || e.key === 'u' || e.key === 'U')) {
-                    if (isCvOpen) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                    }
-                }
-            });
+            VisorUniversal.abrirPDF(
+                'https://drive.google.com/file/d/1y8MZH8WUm-PVAgNyAEkc6YGRG5yDFlGk/preview',
+                'Hoja de Vida Oficial • Arq. James Ramiro Zúñiga Caipe (Solo Lectura)'
+            );
         }
 
         function initSkillsObserver() {
@@ -2150,11 +1751,13 @@
             document.getElementById('mScope').innerText = proj.scope || 'Sin descripción técnica disponible.';
             document.getElementById('mTools').innerText = proj.tools || 'Sin herramientas especificadas.';
 
+            const gallerySection = document.getElementById('mGallerySection');
             const grid = document.getElementById('mGalleryGrid');
             grid.innerHTML = '';
-            activeGallery = proj.galleryUrls || [];
+            const activeGallery = proj.galleryUrls || [];
 
             if (activeGallery.length > 0) {
+                gallerySection.style.display = 'block';
                 activeGallery.forEach((url, idx) => {
                     const item = document.createElement('div');
                     item.className = 'gallery-item';
@@ -2171,24 +1774,12 @@
 
                     item.onclick = (e) => {
                         e.stopPropagation();
-
-                        // EN MÓVIL (< 600px): Abre el video en Google Drive directamente sin montar controles
-                        const isMobileDevice = window.innerWidth <= 600;
-                        if (isVid && isMobileDevice) {
-                            const fileId = getDriveId(url);
-                            if (fileId) {
-                                window.open(`https://drive.google.com/file/d/${fileId}/view`, '_blank');
-                                return;
-                            }
-                        }
-
-                        // En imágenes o escritorio, abre el Lightbox
-                        openLightbox(idx);
+                        VisorUniversal.abrirGaleria(activeGallery, idx);
                     };
                     grid.appendChild(item);
                 });
             } else {
-                grid.innerHTML = '<p style="grid-column: 1/-1; color: var(--text-muted); font-size: 0.85rem;">No hay entregables multimedia anexos.</p>';
+                gallerySection.style.display = 'none';
             }
 
             if (window.lucide) lucide.createIcons();
@@ -2218,129 +1809,21 @@
             }
         }
 
-        function openLightbox(idx) {
-            if (!activeGallery || activeGallery.length === 0) return;
-            const scrollContainer = document.getElementById('modalScrollContent');
-            if (scrollContainer) lastScrollTop = scrollContainer.scrollTop;
-
-            currentImgIdx = idx;
-            updateLightbox();
-            const lb = document.getElementById('lightbox-modal');
-            if (lb) {
-                lb.classList.add('active');
-                history.pushState({ level: 'lightbox' }, "");
-            }
-        }
-
-        function closeLightboxInternal() {
-            const lb = document.getElementById('lightbox-modal');
-            const v = document.getElementById('lbVideo');
-            const ifr = document.getElementById('lbIframe');
-            if (v) { v.pause(); v.src = ''; v.style.display = 'none'; }
-            if (ifr) { ifr.src = ''; ifr.style.display = 'none'; }
-            if (lb) lb.classList.remove('active');
-
-            if (activeModalId) {
-                document.body.style.overflow = 'hidden';
-                const scrollContainer = document.getElementById('modalScrollContent');
-                if (scrollContainer) scrollContainer.scrollTop = lastScrollTop;
-            } else {
-                document.body.style.overflow = 'auto';
-            }
-        }
-
-        function closeLightbox() {
-            if (history.state && history.state.level === 'lightbox') {
-                history.back();
-            } else {
-                closeLightboxInternal();
-            }
-        }
-
-        function updateLightbox() {
-            const url = activeGallery[currentImgIdx];
-            if (!url) return;
-            const img = document.getElementById('lbImg');
-            const video = document.getElementById('lbVideo');
-            const iframe = document.getElementById('lbIframe');
-            const caption = document.getElementById('lbCaption');
-            const isVid = isVideoResource(url);
-
-            if (isVid) {
-                img.style.display = 'none';
-                img.src = '';
-                const fileId = getDriveId(url);
-                if (fileId || url.includes('drive.google.com')) {
-                    if (video) { video.pause(); video.style.display = 'none'; }
-                    iframe.src = fileId ? `https://drive.google.com/file/d/${fileId}/preview` : url;
-                    iframe.style.display = 'block';
-                } else {
-                    iframe.style.display = 'none';
-                    video.src = url;
-                    video.style.display = 'block';
-                    video.play().catch(e => console.log(e));
-                }
-                caption.innerText = `Video ${currentImgIdx + 1} de ${activeGallery.length}`;
-            } else {
-                if (video) { video.pause(); video.style.display = 'none'; }
-                iframe.style.display = 'none';
-                img.src = url;
-                img.style.display = 'block';
-                caption.innerText = `Entregable ${currentImgIdx + 1} de ${activeGallery.length}`;
-            }
-        }
-
-        function nextLightbox() {
-            currentImgIdx = (currentImgIdx + 1) % activeGallery.length;
-            updateLightbox();
-        }
-
-        function prevLightbox() {
-            currentImgIdx = (currentImgIdx - 1 + activeGallery.length) % activeGallery.length;
-            updateLightbox();
-        }
-
-        /* NAVEGACIÓN TÁCTIL (SWIPE) PARA EL LIGHTBOX EN FOTOS */
-        function setupLightboxSwipe() {
-            const lb = document.getElementById('lightbox-modal');
-            if (!lb) return;
-
-            let startX = 0;
-            let endX = 0;
-
-            lb.addEventListener('touchstart', (e) => {
-                if (e.touches.length > 1) return;
-                startX = e.touches[0].clientX;
-            }, { passive: true });
-
-            lb.addEventListener('touchend', (e) => {
-                if (e.changedTouches.length > 1) return;
-                endX = e.changedTouches[0].clientX;
-                const diff = startX - endX;
-
-                if (Math.abs(diff) > 45) {
-                    if (diff > 0) {
-                        nextLightbox();
-                    } else {
-                        prevLightbox();
-                    }
-                }
-            }, { passive: true });
-        }
-
         function isVideoResource(url) {
-            return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.includes('video');
+            if (typeof url !== 'string') return false;
+            return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.toLowerCase().includes('video');
         }
 
         function getDriveId(url) {
-            let match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (!url || typeof url !== 'string') return null;
+            const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
             return match ? match[1] : null;
         }
 
         window.addEventListener('popstate', () => {
-            const lb = document.getElementById('lightbox-modal');
-            if (lb && lb.classList.contains('active')) {
-                closeLightboxInternal();
+            const vuOverlay = document.getElementById('vu-universal-overlay');
+            if (vuOverlay && vuOverlay.classList.contains('active')) {
+                VisorUniversal.cerrar();
                 return;
             }
             if (activeModalId) {
@@ -2352,14 +1835,17 @@
         });
 
         window.addEventListener('keydown', (e) => {
-            const lb = document.getElementById('lightbox-modal');
-            const isLbActive = lb && lb.classList.contains('active');
-            if (e.key === 'Escape') {
-                if (isLbActive) closeLightbox();
-                else if (activeModalId) closeModal(activeModalId);
-            } else if (isLbActive) {
-                if (e.key === 'ArrowRight') nextLightbox();
-                else if (e.key === 'ArrowLeft') prevLightbox();
+            const vuOverlay = document.getElementById('vu-universal-overlay');
+            if (vuOverlay && vuOverlay.classList.contains('active')) return;
+
+            if (e.key === 'Escape' && activeModalId) {
+                closeModal(activeModalId);
+            }
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal(event.target.id);
             }
         });
 

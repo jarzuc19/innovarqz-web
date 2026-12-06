@@ -340,12 +340,14 @@
   },
   {
     "id": "proj-1787720510039",
+    "alcancePerfil": "ambos",
+    "destacado": false,
     "title": "Infraestructura Habitacional, Hídrica & Finca Agroecológica Awá Su",
     "subtitle": "Tumaco — Asistente de Diseño UNIPA",
     "year": "2015",
     "category": "bim",
     "standard": "NSR-10",
-    "software": "Archicad + Lumion",
+    "software": "Autocad + Sketchup",
     "coverUrl": "https://lh3.googleusercontent.com/d/1R6Y-nehxVo6nuMlVPT6nBH-XSkstiBL7",
     "galleryUrls": [
       "https://lh3.googleusercontent.com/d/1Sr50MWNOEDECdUwNkF0vPLnA5CbrJiIE",

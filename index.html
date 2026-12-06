@@ -14,7 +14,7 @@
     <link rel="prefetch" href="portafolio.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="assets/css/global.css">
     <link rel="stylesheet" href="assets/css/visor-universal.css">
@@ -36,7 +36,7 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
         }
 
         .logo {
@@ -58,6 +58,7 @@
             color: var(--text-muted);
             text-transform: uppercase;
             margin-top: 3px;
+            font-family: var(--font-sans);
         }
 
         .nav-container {
@@ -114,7 +115,7 @@
             top: 70px;
             left: 0;
             width: 100%;
-            background-color: var(--bg-card);
+            background-color: var(--bg-card-solid);
             border-bottom: 1px solid var(--border-color);
             padding: 1.5rem 5%;
             display: flex;
@@ -142,17 +143,20 @@
            BANNER PROMOCIONAL SUPERIOR ADMINISTRABLE (data/promo.json)
            ========================================================= */
         .promo-banner-wrapper {
-            padding: 1.25rem 5% 0;
+            padding: 1.5rem 5% 0;
             max-width: 1200px;
             margin: 0 auto;
             display: none;
+            position: relative;
+            z-index: 2;
         }
 
         .promo-banner-card {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, rgba(217, 119, 6, 0.24) 100%);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.92) 65%, rgba(217, 119, 6, 0.28) 100%);
             border: 1px solid rgba(217, 119, 6, 0.45);
+            backdrop-filter: blur(12px);
             border-radius: 16px;
-            padding: 1.6rem 2.25rem;
+            padding: 1.65rem 2.25rem;
             display: grid;
             grid-template-columns: 1.55fr 1fr;
             gap: 2rem;
@@ -173,7 +177,7 @@
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background: rgba(15, 23, 42, 0.7);
+            background: rgba(15, 23, 42, 0.75);
             border: 1px solid rgba(255, 255, 255, 0.15);
             color: #cbd5e1;
             display: flex;
@@ -207,7 +211,7 @@
         }
 
         .promo-banner-title {
-            font-size: 1.45rem;
+            font-size: 1.48rem;
             font-weight: 800;
             color: #ffffff;
             line-height: 1.25;
@@ -232,27 +236,20 @@
             box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
         }
 
-        .hero {
-            position: relative;
-            padding: 4.5rem 5% 4rem;
-            text-align: center;
-            max-width: 100%;
+        /* =========================================================
+           SECCIONES CONTINUAS LIMPIAS (SIN CORTES NI BORDES)
+           ========================================================= */
+        section {
+            padding: 5.5rem 5%;
+            max-width: 1200px;
             margin: 0 auto;
-            overflow: hidden;
+            position: relative;
+            z-index: 2;
         }
 
-        .hero-3d-bg {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 1; pointer-events: none;
-        }
-
-        .hero-3d-bg svg { width: 100%; height: 100%; object-fit: cover; }
-
-        .hero-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, transparent 20%, var(--bg-dark) 90%);
+        .hero {
+            padding: 5.5rem 5% 4.5rem;
+            text-align: center;
         }
 
         .hero-content {
@@ -263,16 +260,16 @@
         }
 
         .hero h1 {
-            font-size: 2.8rem;
+            font-size: 2.95rem;
             font-weight: 800;
-            line-height: 1.2;
+            line-height: 1.18;
             margin-bottom: 1.5rem;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.6px;
         }
 
         .sliding-text-container {
             display: inline-block;
-            height: 2.8em;
+            height: 2.7em;
             overflow: hidden;
             vertical-align: top;
             margin-top: 0.3rem;
@@ -287,8 +284,9 @@
 
         .slide-item {
             color: var(--accent-copper);
-            height: 2.8em;
-            line-height: 1.3em;
+            font-family: var(--font-display);
+            height: 2.7em;
+            line-height: 1.25em;
             white-space: normal;
             display: flex;
             align-items: center;
@@ -310,6 +308,9 @@
             font-size: 1.15rem;
             color: var(--text-muted);
             margin-bottom: 2rem;
+            max-width: 780px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .search-box-container {
@@ -327,15 +328,16 @@
             align-items: center;
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 0.35rem 0.35rem 0.35rem 1.25rem;
-            backdrop-filter: blur(8px);
+            border-radius: 10px;
+            padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px var(--shadow-color);
             transition: border-color 0.3s, box-shadow 0.3s;
         }
 
         .search-input-wrapper:focus-within {
             border-color: var(--accent-copper);
-            box-shadow: 0 0 20px rgba(217, 119, 6, 0.2);
+            box-shadow: 0 0 24px rgba(217, 119, 6, 0.22);
         }
 
         .search-icon {
@@ -359,9 +361,9 @@
             background-color: var(--accent-copper);
             color: #fff;
             border: none;
-            padding: 0.75rem 1.4rem;
-            border-radius: 6px;
-            font-weight: 600;
+            padding: 0.78rem 1.45rem;
+            border-radius: 7px;
+            font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -496,7 +498,7 @@
         .fab-tooltip {
             position: absolute;
             right: 62px;
-            background-color: var(--bg-card);
+            background-color: var(--bg-card-solid);
             color: var(--text-main);
             padding: 0.3rem 0.75rem;
             border-radius: 4px;
@@ -511,21 +513,16 @@
 
         .fab-btn:hover .fab-tooltip { opacity: 1; }
 
-        section {
-            padding: 5rem 5%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
         .section-title {
             text-align: center;
             margin-bottom: 3rem;
         }
 
         .section-title h2 {
-            font-size: 2.2rem;
-            font-weight: 700;
+            font-size: 2.3rem;
+            font-weight: 800;
             color: var(--text-main);
+            letter-spacing: -0.4px;
         }
 
         .section-title p {
@@ -534,33 +531,7 @@
             font-size: 1.05rem;
         }
 
-        .tech-section {
-            background-color: var(--bg-section-alt);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-            position: relative;
-            padding: 4.5rem 5%;
-            overflow: hidden;
-            max-width: 100%;
-        }
-
-        .topo-bg {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 1; pointer-events: none;
-        }
-
-        .topo-bg svg { width: 100%; height: 100%; object-fit: cover; }
-
-        .topo-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, transparent 30%, var(--bg-section-alt) 95%);
-        }
-
         .tech-container {
-            position: relative;
-            z-index: 2;
             max-width: 1120px;
             margin: 0 auto;
         }
@@ -571,6 +542,7 @@
         .featured-showcase-box {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
             border-radius: 18px;
             overflow: hidden;
             display: grid;
@@ -603,7 +575,7 @@
         .featured-visual-gradient {
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, rgba(15, 23, 42, 0.05) 60%, rgba(15, 23, 42, 0.45) 100%);
+            background: linear-gradient(90deg, rgba(11, 17, 32, 0.05) 60%, rgba(11, 17, 32, 0.45) 100%);
             pointer-events: none;
         }
 
@@ -612,7 +584,6 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            background-color: var(--bg-card);
         }
 
         .featured-meta-tag {
@@ -632,7 +603,7 @@
         }
 
         .featured-project-title {
-            font-size: 1.55rem;
+            font-size: 1.6rem;
             font-weight: 800;
             color: var(--text-main);
             line-height: 1.25;
@@ -675,7 +646,7 @@
             height: 6px;
             width: 24px;
             border-radius: 3px;
-            background-color: var(--border-color);
+            background-color: var(--border-strong);
             border: none;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -744,7 +715,7 @@
             transition: border-color 0.3s, transform 0.3s, opacity 0.3s, box-shadow 0.3s;
             opacity: 0.65;
             transform: scale(0.96);
-            background-color: var(--bg-card);
+            background-color: var(--bg-card-solid);
             cursor: pointer;
         }
 
@@ -793,7 +764,7 @@
         }
 
         .slide-content h3 {
-            font-size: 1.35rem;
+            font-size: 1.38rem;
             color: #fff;
             font-weight: 700;
             line-height: 1.25;
@@ -859,7 +830,7 @@
             justify-content: center;
             cursor: pointer;
             z-index: 10;
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(8px);
             transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
         }
 
@@ -883,7 +854,7 @@
         .indicator-pill {
             width: 36px;
             height: 4px;
-            background-color: var(--border-color);
+            background-color: var(--border-strong);
             border: none;
             border-radius: 2px;
             cursor: pointer;
@@ -911,31 +882,10 @@
             font-weight: 600;
         }
 
-        .bim-section {
-            position: relative;
-            background-color: var(--bg-dark);
-            padding: 5rem 5%;
-            overflow: hidden;
-            max-width: 100%;
-        }
-
-        .bim-3d-bg {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 1; pointer-events: none;
-        }
-
-        .bim-3d-bg svg { width: 100%; height: 100%; object-fit: cover; }
-
-        .bim-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, transparent 30%, var(--bg-dark) 95%);
-        }
-
+        /* =========================================================
+           ECOSISTEMA METODOLÓGICO BIM / CIM
+           ========================================================= */
         .bim-container {
-            position: relative;
-            z-index: 2;
             max-width: 1100px;
             margin: 0 auto;
         }
@@ -1013,7 +963,7 @@
             border-left: 4px solid var(--accent-copper);
             border-radius: 14px;
             padding: 2rem 2.25rem;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             min-height: 450px;
             display: flex;
             flex-direction: column;
@@ -1035,7 +985,7 @@
             align-self: flex-start;
         }
 
-        .dim-panel h3 { font-size: 1.35rem; color: var(--text-main); margin-bottom: 0.5rem; font-weight: 700; line-height: 1.3; }
+        .dim-panel h3 { font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.5rem; font-weight: 700; line-height: 1.3; }
         .dim-panel p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.25rem; }
         .dim-benefits h4 { font-size: 0.92rem; color: var(--text-main); margin-bottom: 0.6rem; font-weight: 700; }
         .dim-benefits ul { list-style: none; }
@@ -1091,6 +1041,9 @@
         .dim-bar-fill.trad { background: linear-gradient(90deg, #b91c1c, var(--trad-color)); }
         .dim-bar-fill.bim { background: linear-gradient(90deg, #059669, var(--bim-color)); }
 
+        /* =========================================================
+           MODALES COMPARTIDOS
+           ========================================================= */
         .modal-header { margin-bottom: 1.5rem; }
         .modal-header h3 { font-size: 1.8rem; margin-bottom: 0.25rem; color: var(--text-main); }
         .modal-subtitle { color: var(--accent-copper); font-weight: 600; font-size: 1.05rem; margin-bottom: 0.75rem; }
@@ -1138,7 +1091,7 @@
 
         .gallery-item-badge {
             position: relative; z-index: 2;
-            background: var(--bg-card);
+            background: var(--bg-card-solid);
             border: 1px solid var(--border-color);
             padding: 4px 10px; border-radius: 6px;
             font-size: 0.78rem; font-weight: 600;
@@ -1191,31 +1144,12 @@
         .modal-description { color: var(--text-muted); font-size: 0.98rem; line-height: 1.7; }
         .modal-description h5 { color: var(--text-main); font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
 
-        .about-section {
-            position: relative;
-            background-color: var(--bg-dark);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-            padding: 5rem 5%;
-            overflow: hidden;
-            max-width: 100%;
-        }
-
-        .about-3d-bg {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 1; pointer-events: none;
-        }
-
-        .about-3d-bg svg { width: 100%; height: 100%; object-fit: cover; }
-
-        .about-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, transparent 20%, var(--bg-dark) 92%);
-        }
-
+        /* =========================================================
+           NOSOTROS & ESENCIA DIGITAL
+           ========================================================= */
         .about-container {
-            position: relative; z-index: 2;
-            max-width: 1200px; margin: 0 auto;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .standards-pills {
@@ -1229,7 +1163,7 @@
             color: var(--text-muted);
             font-size: 0.8rem; font-weight: 600;
             padding: 0.35rem 0.9rem; border-radius: 20px;
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(8px);
             display: inline-flex; align-items: center; gap: 0.4rem;
         }
 
@@ -1241,7 +1175,7 @@
             border: 1px solid var(--border-color);
             overflow: hidden; box-shadow: 0 20px 40px var(--shadow-color);
             position: relative; aspect-ratio: 21 / 9;
-            background-color: var(--bg-card);
+            background-color: var(--bg-card-solid);
         }
 
         .esencia-banner-media {
@@ -1268,7 +1202,7 @@
         .dash-header-block { margin-bottom: 1.25rem; }
 
         .dash-header-block h3 {
-            font-size: 1.45rem;
+            font-size: 1.48rem;
             color: var(--text-main);
             display: flex;
             align-items: center;
@@ -1285,9 +1219,9 @@
 
         .esencia-card-2x2 {
             background-color: var(--bg-card);
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(12px);
             padding: 1.6rem 1.35rem;
-            border-radius: 12px;
+            border-radius: 14px;
             border: 1px solid var(--border-color);
             position: relative;
             overflow: hidden;
@@ -1348,8 +1282,8 @@
 
         .team-card-proportioned {
             background-color: var(--bg-card);
-            backdrop-filter: blur(8px);
-            border-radius: 14px;
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
             border: 1px solid var(--border-color);
             overflow: hidden;
             display: flex;
@@ -1376,7 +1310,7 @@
 
         .team-avatar-bg-full {
             width: 100%; height: 100%;
-            background: linear-gradient(135deg, var(--bg-card), var(--bg-dark));
+            background: linear-gradient(135deg, var(--bg-card-solid), var(--bg-dark));
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             color: var(--accent-copper);
         }
@@ -1431,11 +1365,11 @@
         .team-round-nav-btn {
             width: 38px; height: 38px;
             border-radius: 50%;
-            background-color: var(--bg-card);
+            background-color: var(--bg-dark);
             border: 1px solid var(--border-color);
             color: var(--text-main);
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer; backdrop-filter: blur(4px);
+            cursor: pointer;
             transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
         }
 
@@ -1448,17 +1382,18 @@
 
         .adn-digital-box {
             background-color: var(--bg-card);
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 2.25rem;
             display: grid;
             grid-template-columns: 1fr auto 1fr;
             gap: 2.5rem;
             align-items: center;
+            box-shadow: 0 15px 35px var(--shadow-color);
         }
 
-        .adn-column h3 { font-size: 1.35rem; color: var(--text-main); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+        .adn-column h3 { font-size: 1.38rem; color: var(--text-main); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
         .adn-column h3 i { color: var(--accent-copper); }
         .adn-column p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
 
@@ -1467,30 +1402,12 @@
             background: linear-gradient(180deg, transparent, var(--accent-copper), transparent);
         }
 
-        .contact-section {
-            position: relative;
-            background-color: var(--bg-section-alt);
-            border-top: 1px solid var(--border-color);
-            padding: 5rem 5%;
-            overflow: hidden;
-            max-width: 100%;
-        }
-
-        .contact-vector-bg {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 1; pointer-events: none; transform: scaleX(-1);
-        }
-
-        .contact-vector-bg svg { width: 100%; height: 100%; object-fit: cover; }
-
-        .contact-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, transparent 20%, var(--bg-section-alt) 92%);
-        }
-
+        /* =========================================================
+           CONTACTO
+           ========================================================= */
         .contact-container {
-            position: relative; z-index: 2;
-            max-width: 1150px; margin: 0 auto;
+            max-width: 1150px;
+            margin: 0 auto;
         }
 
         .contact-grid {
@@ -1503,12 +1420,12 @@
         .contact-info h3 { font-size: 1.6rem; color: var(--text-main); margin-bottom: 1rem; }
 
         .contact-collab-phrase {
+            font-family: var(--font-display);
             color: var(--accent-copper);
-            font-size: 1.65rem; font-weight: 800; line-height: 1.3;
+            font-size: 1.7rem; font-weight: 800; line-height: 1.3;
             margin-bottom: 1.5rem; padding-left: 1.25rem;
             border-left: 4px solid var(--accent-copper);
             letter-spacing: -0.3px;
-            text-shadow: 0 0 20px rgba(217, 119, 6, 0.25);
         }
 
         .contact-info p { color: var(--text-muted); font-size: 1rem; line-height: 1.65; }
@@ -1539,18 +1456,20 @@
             position: relative; border-radius: 16px;
             border: 1px solid var(--border-color); overflow: hidden;
             box-shadow: 0 20px 45px var(--shadow-color);
-            background-color: var(--bg-card); width: 100%; max-width: 480px; margin: 0 auto;
+            background-color: var(--bg-card);
+            backdrop-filter: blur(12px);
+            width: 100%; max-width: 480px; margin: 0 auto;
         }
 
         .form-bg-img {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            object-fit: cover; object-position: center; z-index: 1; opacity: 0.18;
+            object-fit: cover; object-position: center; z-index: 1; opacity: 0.14;
         }
 
         .form-overlay-dark {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-dark) 100%);
-            z-index: 2; opacity: 0.9;
+            z-index: 2; opacity: 0.88;
         }
 
         .contact-form-inner { position: relative; z-index: 3; padding: 2.25rem; }
@@ -1574,11 +1493,11 @@
         }
 
         .form-group textarea { resize: vertical; min-height: 110px; }
-        .form-group select option { background-color: var(--bg-dark); color: var(--text-main); }
+        .form-group select option { background-color: var(--bg-card-solid); color: var(--text-main); }
 
         footer {
             padding: 3rem 5%; text-align: center; color: var(--text-muted);
-            font-size: 0.9rem; background-color: var(--bg-section-alt); border-top: 1px solid var(--border-color);
+            font-size: 0.9rem; position: relative; z-index: 2;
         }
 
         footer a { color: var(--accent-copper); text-decoration: none; }
@@ -1597,7 +1516,7 @@
             .promo-banner-card { grid-template-columns: 1fr; padding: 1.35rem 1.5rem; }
             .promo-banner-media { height: 140px; transform: none; }
             .bim-interactive-grid { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 2.2rem; }
+            .hero h1 { font-size: 2.25rem; }
             .sliding-text-container { padding: 0; height: 3.2em; }
             .slide-item {
                 height: 3.2em; line-height: 1.25em; white-space: normal;
@@ -1618,6 +1537,9 @@
     </style>
 </head>
 <body>
+
+    <!-- LIENZO VECTORIAL CONTINUO ÚNICO -->
+    <div class="unified-ambient-bg" aria-hidden="true"></div>
 
     <header>
         <div class="logo">
@@ -1678,27 +1600,6 @@
     </div>
 
     <section class="hero" id="inicio">
-        <div class="hero-3d-bg">
-            <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="wireframe-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#d97706" stop-opacity="0.25" />
-                        <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.15" />
-                        <stop offset="100%" stop-color="#334155" stop-opacity="0.05" />
-                    </linearGradient>
-                </defs>
-                <g stroke="url(#wireframe-grad)" stroke-width="1" fill="none">
-                    <path d="M-100,500 L500,-100 M100,600 L700,-100 M300,600 L900,0 M500,600 L1100,0" />
-                    <path d="M1100,500 L500,-100 M900,600 L300,-100 M700,600 L100,-100 M500,600 L-100,0" />
-                    <polygon points="500,180 650,250 650,420 500,350" />
-                    <polygon points="500,180 350,250 350,420 500,350" />
-                    <polygon points="500,180 650,250 500,320 350,250" />
-                    <line x1="500" y1="0" x2="500" y2="600" stroke-dasharray="4,4" />
-                </g>
-            </svg>
-            <div class="hero-overlay"></div>
-        </div>
-
         <div class="hero-content">
             <h1>
                 Innovación Tecnológica y Control Técnico en<br>
@@ -1754,25 +1655,7 @@
     </div>
 
     <!-- VITRINA EJECUTIVA DE PROYECTOS DESTACADOS -->
-    <section id="portafolio" class="tech-section">
-        <div class="topo-bg">
-            <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="topo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#d97706" stop-opacity="0.18" />
-                        <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.12" />
-                        <stop offset="100%" stop-color="#334155" stop-opacity="0.05" />
-                    </linearGradient>
-                </defs>
-                <g stroke="url(#topo-grad)" stroke-width="1.2" fill="none">
-                    <path d="M-100,150 C250,100 450,250 750,130 C1050,10 1150,200 1300,150" />
-                    <path d="M-100,250 C300,180 500,350 800,230 C1100,110 1200,300 1300,250" />
-                    <path d="M-100,350 C350,280 550,450 850,330 C1150,210 1250,400 1300,350" />
-                </g>
-            </svg>
-            <div class="topo-overlay"></div>
-        </div>
-
+    <section id="portafolio">
         <div class="tech-container">
             <div class="section-title" style="margin-bottom: 2.25rem;">
                 <h2>Proyectos Destacados</h2>
@@ -1819,26 +1702,7 @@
         </div>
     </section>
 
-    <section id="bim-cim" class="bim-section">
-        <div class="bim-3d-bg">
-            <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="bim-wireframe-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#d97706" stop-opacity="0.2" />
-                        <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.1" />
-                        <stop offset="100%" stop-color="#334155" stop-opacity="0.03" />
-                    </linearGradient>
-                </defs>
-                <g stroke="url(#bim-wireframe-grad)" stroke-width="1" fill="none">
-                    <path d="M-100,500 L500,-100 M100,600 L700,-100 M300,600 L900,0 M500,600 L1100,0" />
-                    <path d="M1100,500 L500,-100 M900,600 L300,-100 M700,600 L100,-100 M500,600 L-100,0" />
-                    <polygon points="500,180 650,250 650,420 500,350" />
-                    <line x1="500" y1="0" x2="500" y2="600" stroke-dasharray="4,4" />
-                </g>
-            </svg>
-            <div class="bim-overlay"></div>
-        </div>
-
+    <section id="bim-cim">
         <div class="bim-container">
             <div class="section-title">
                 <h2>Ecosistema Metodológico BIM / CIM</h2>
@@ -1860,43 +1724,43 @@
 
                         <g class="gear-item" id="gear-0" onclick="selectDimension(0)">
                             <circle cx="95" cy="180" r="48" fill="none" stroke="var(--accent-copper)" stroke-width="9" stroke-dasharray="9, 11" />
-                            <circle cx="95" cy="180" r="43" fill="var(--bg-card)" stroke="var(--accent-copper)" stroke-width="2" />
-                            <circle cx="95" cy="180" r="16" fill="var(--bg-dark)" stroke="var(--border-color)" stroke-width="1.5" />
+                            <circle cx="95" cy="180" r="43" fill="var(--bg-card-solid)" stroke="var(--accent-copper)" stroke-width="2" />
+                            <circle cx="95" cy="180" r="16" fill="var(--bg-dark)" stroke="var(--border-strong)" stroke-width="1.5" />
                             <text x="95" y="184" text-anchor="middle" class="gear-text">1D / 2D</text>
                         </g>
 
                         <g class="gear-item" id="gear-1" onclick="selectDimension(1)">
                             <circle cx="178" cy="140" r="48" fill="none" stroke="var(--accent-copper)" stroke-width="9" stroke-dasharray="9, 11" />
-                            <circle cx="178" cy="140" r="43" fill="var(--bg-card)" stroke="var(--accent-copper)" stroke-width="2" />
-                            <circle cx="178" cy="140" r="16" fill="var(--bg-dark)" stroke="var(--border-color)" stroke-width="1.5" />
+                            <circle cx="178" cy="140" r="43" fill="var(--bg-card-solid)" stroke="var(--accent-copper)" stroke-width="2" />
+                            <circle cx="178" cy="140" r="16" fill="var(--bg-dark)" stroke="var(--border-strong)" stroke-width="1.5" />
                             <text x="178" y="144" text-anchor="middle" class="gear-text">3D</text>
                         </g>
 
                         <g class="gear-item" id="gear-2" onclick="selectDimension(2)">
                             <circle cx="235" cy="218" r="48" fill="none" stroke="var(--accent-copper)" stroke-width="9" stroke-dasharray="9, 11" />
-                            <circle cx="235" cy="218" r="43" fill="var(--bg-card)" stroke="var(--accent-copper)" stroke-width="2" />
-                            <circle cx="235" cy="218" r="16" fill="var(--bg-dark)" stroke="var(--border-color)" stroke-width="1.5" />
+                            <circle cx="235" cy="218" r="43" fill="var(--bg-card-solid)" stroke="var(--accent-copper)" stroke-width="2" />
+                            <circle cx="235" cy="218" r="16" fill="var(--bg-dark)" stroke="var(--border-strong)" stroke-width="1.5" />
                             <text x="235" y="222" text-anchor="middle" class="gear-text">4D</text>
                         </g>
 
                         <g class="gear-item" id="gear-3" onclick="selectDimension(3)">
                             <circle cx="310" cy="285" r="48" fill="none" stroke="var(--accent-copper)" stroke-width="9" stroke-dasharray="9, 11" />
-                            <circle cx="310" cy="285" r="43" fill="var(--bg-card)" stroke="var(--accent-copper)" stroke-width="2" />
-                            <circle cx="310" cy="285" r="16" fill="var(--bg-dark)" stroke="var(--border-color)" stroke-width="1.5" />
+                            <circle cx="310" cy="285" r="43" fill="var(--bg-card-solid)" stroke="var(--accent-copper)" stroke-width="2" />
+                            <circle cx="310" cy="285" r="16" fill="var(--bg-dark)" stroke="var(--border-strong)" stroke-width="1.5" />
                             <text x="310" y="289" text-anchor="middle" class="gear-text">5D</text>
                         </g>
 
                         <g class="gear-item" id="gear-4" onclick="selectDimension(4)">
                             <circle cx="380" cy="225" r="48" fill="none" stroke="var(--accent-copper)" stroke-width="9" stroke-dasharray="9, 11" />
-                            <circle cx="380" cy="225" r="43" fill="var(--bg-card)" stroke="var(--accent-copper)" stroke-width="2" />
-                            <circle cx="380" cy="225" r="16" fill="var(--bg-dark)" stroke="var(--border-color)" stroke-width="1.5" />
+                            <circle cx="380" cy="225" r="43" fill="var(--bg-card-solid)" stroke="var(--accent-copper)" stroke-width="2" />
+                            <circle cx="380" cy="225" r="16" fill="var(--bg-dark)" stroke="var(--border-strong)" stroke-width="1.5" />
                             <text x="380" y="229" text-anchor="middle" class="gear-text">6D</text>
                         </g>
 
                         <g class="gear-item" id="gear-5" onclick="selectDimension(5)">
                             <circle cx="425" cy="305" r="48" fill="none" stroke="var(--accent-copper)" stroke-width="9" stroke-dasharray="9, 11" />
-                            <circle cx="425" cy="305" r="43" fill="var(--bg-card)" stroke="var(--accent-copper)" stroke-width="2" />
-                            <circle cx="425" cy="305" r="16" fill="var(--bg-dark)" stroke="var(--border-color)" stroke-width="1.5" />
+                            <circle cx="425" cy="305" r="43" fill="var(--bg-card-solid)" stroke="var(--accent-copper)" stroke-width="2" />
+                            <circle cx="425" cy="305" r="16" fill="var(--bg-dark)" stroke="var(--border-strong)" stroke-width="1.5" />
                             <text x="425" y="309" text-anchor="middle" class="gear-text">7D</text>
                         </g>
                     </svg>
@@ -1913,26 +1777,7 @@
         </div>
     </section>
 
-    <section id="servicios" class="tech-section">
-        <div class="topo-bg">
-            <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="topo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#d97706" stop-opacity="0.18" />
-                        <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.12" />
-                        <stop offset="100%" stop-color="#334155" stop-opacity="0.05" />
-                    </linearGradient>
-                </defs>
-                <g stroke="url(#topo-grad)" stroke-width="1.2" fill="none">
-                    <path d="M-100,200 C200,150 400,300 700,180 C1000,60 1100,250 1300,200" />
-                    <path d="M-100,300 C250,220 450,400 750,280 C1050,160 1150,350 1300,300" />
-                    <path d="M-100,400 C300,300 500,500 800,380 C1100,260 1200,450 1300,400" />
-                    <path d="M-100,500 C350,380 550,600 850,480 C1150,360 1250,550 1300,500" />
-                </g>
-            </svg>
-            <div class="topo-overlay"></div>
-        </div>
-
+    <section id="servicios">
         <div class="tech-container">
             <div class="section-title">
                 <h2>Nuestros Pilares de Servicio</h2>
@@ -2100,26 +1945,7 @@
         </div>
     </div>
 
-    <section class="about-section" id="nosotros">
-        <div class="about-3d-bg">
-            <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="about-wireframe-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#d97706" stop-opacity="0.22" />
-                        <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.12" />
-                        <stop offset="100%" stop-color="#334155" stop-opacity="0.04" />
-                    </linearGradient>
-                </defs>
-                <g stroke="url(#about-wireframe-grad)" stroke-width="1" fill="none">
-                    <path d="M-100,500 L500,-100 M100,600 L700,-100 M300,600 L900,0 M500,600 L1100,0" />
-                    <path d="M1100,500 L500,-100 M900,600 L300,-100 M700,600 L100,-100 M500,600 L-100,0" />
-                    <polygon points="500,180 650,250 650,420 500,350" />
-                    <line x1="500" y1="0" x2="500" y2="600" stroke-dasharray="4,4" />
-                </g>
-            </svg>
-            <div class="about-overlay"></div>
-        </div>
-
+    <section id="nosotros">
         <div class="about-container">
             <div class="section-title" style="margin-bottom: 1rem;">
                 <h2>Nuestra Esencia Digital</h2>
@@ -2236,25 +2062,7 @@
         </div>
     </section>
 
-    <section class="contact-section" id="contacto">
-        <div class="contact-vector-bg">
-            <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="contact-vector-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.45" />
-                        <stop offset="50%" stop-color="#d97706" stop-opacity="0.55" />
-                        <stop offset="100%" stop-color="#334155" stop-opacity="0.1" />
-                    </linearGradient>
-                </defs>
-                <g stroke="url(#contact-vector-grad)" stroke-width="1.8" fill="none">
-                    <path d="M50,150 Q200,80 350,200 T650,150 T950,250" stroke-dasharray="8,8" />
-                    <path d="M50,300 Q250,400 450,250 T750,350 T950,150" />
-                    <path d="M50,450 Q180,520 380,400 T680,450 T950,400" stroke-dasharray="6,6" />
-                </g>
-            </svg>
-            <div class="contact-overlay"></div>
-        </div>
-
+    <section id="contacto">
         <div class="contact-container">
             <div class="section-title">
                 <h2>Hablemos de su Próximo Proyecto</h2>
@@ -2504,9 +2312,6 @@
             setupTeamSwipe();
         });
 
-        // =====================================================================
-        // CARGA DEL BANNER PROMOCIONAL SUPERIOR (data/promo.json)
-        // =====================================================================
         async function cargarBannerPromocional() {
             if (sessionStorage.getItem('innovarqz_promo_closed') === '1') return;
 
@@ -2554,9 +2359,6 @@
             sessionStorage.setItem('innovarqz_promo_closed', '1');
         }
 
-        // =====================================================================
-        // VITRINA DE PROYECTOS DESTACADOS (data/proyectos.json)
-        // =====================================================================
         async function cargarPortafolioDestacado() {
             try {
                 const res = await fetch('data/proyectos.json?v=' + Date.now());
@@ -2565,10 +2367,8 @@
                 proyectosGlobales = await res.json();
                 proyectosGlobales.sort((a, b) => parseInt(b.year || 0) - parseInt(a.year || 0));
 
-                // Filtrar marcados como destacado: true (máximo 3)
                 proyectosDestacados = proyectosGlobales.filter(p => p.destacado === true).slice(0, 3);
 
-                // Respaldo automático: 3 proyectos empresariales o ambos más recientes
                 if (proyectosDestacados.length === 0) {
                     proyectosDestacados = proyectosGlobales
                         .filter(p => (p.alcancePerfil || 'ambos') !== 'personal')
@@ -2653,9 +2453,6 @@
             }, { passive: true });
         }
 
-        // =====================================================================
-        // EQUIPO INTEGRAL (data/personal.json)
-        // =====================================================================
         async function cargarPersonalDinamico() {
             try {
                 const res = await fetch('data/personal.json?v=' + Date.now());

@@ -1216,7 +1216,7 @@
                 <button type="button" class="cat-btn active" onclick="setCategoryFilter('all', this)">Todos</button>
                 <button type="button" class="cat-btn" onclick="setCategoryFilter('bim', this)">Diseño & BIM</button>
                 <button type="button" class="cat-btn" onclick="setCategoryFilter('obra', this)">Infraestructura & Obra</button>
-                <button type="button" class="cat-btn" id="btnCatInterventoria" style="display: none;" onclick="setCategoryFilter('interventoria', this)">Interventoría</button>
+                <button type="button" class="cat-btn" onclick="setCategoryFilter('interventoria', this)">Interventoría</button>
                 <button type="button" class="cat-btn" onclick="setCategoryFilter('cim', this)">Planificación Urbana (CIM)</button>
             </div>
         </div>
@@ -1419,16 +1419,10 @@
             currentCategory = 'all';
             currentPage = 1;
 
-            // Resetear selección visual de filtros de categoría y año
             document.querySelectorAll('.cat-btn').forEach((b, idx) => {
                 if (idx === 0) b.classList.add('active');
                 else b.classList.remove('active');
             });
-
-            const btnInt = document.getElementById('btnCatInterventoria');
-            if (btnInt) {
-                btnInt.style.display = mode === 'corp' ? 'inline-block' : 'none';
-            }
 
             const btnCorp = document.getElementById('btnFaceCorp');
             const btnIndep = document.getElementById('btnFaceIndep');

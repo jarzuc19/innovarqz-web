@@ -228,12 +228,14 @@
   },
   {
     "id": "proj-1787726993434",
+    "alcancePerfil": "personal",
+    "destacado": false,
     "title": "Asistencia Técnica en Obras Civiles & Equipamiento Municipal",
     "subtitle": "Ricaurte, Nariño — Secretaría de Obras Públicas",
     "year": "2021",
     "category": "bim",
     "standard": "NSR-10",
-    "software": "Archicad + Twinmotion",
+    "software": "Autocad + Sketchup",
     "coverUrl": "https://lh3.googleusercontent.com/d/1D8MRis_VUuQguUUHIeEKsPbe7G5xsnTu",
     "galleryUrls": [
       "https://lh3.googleusercontent.com/d/1VcGgJlRpoX6Sn4rbMzRkJHDaswgzGld7",
@@ -248,7 +250,7 @@
       "https://lh3.googleusercontent.com/d/1zZgiGs03mr7uwASO2RSWQrvHdcrMijaL"
     ],
     "scope": "Prestación de servicios de apoyo a la gestión en la Secretaría de Obras Públicas. Formulación, diseño arquitectónico, memorias de cálculo y estructuración de presupuestos APU para proyectos urbanos y rurales.",
-    "tools": "• Desarrollo Dibujo: AutoCAD 2D/3D - Sketchup - Archicad - Twinmotion\n• Presupuestación: Análisis de Precios Unitarios (APUs)\n• Documentación: Memorias de Cálculo y Fichas MGA\n"
+    "tools": "• Desarrollo Dibujo: AutoCAD 2D/3D - Sketchup - Archicad - Twinmotion\n• Presupuestación: Análisis de Precios Unitarios (APUs)\n• Documentación: Memorias de Cálculo y Fichas MGA"
   },
   {
     "id": "proj-1787726450073",

@@ -138,9 +138,103 @@
             justify-content: space-between;
         }
 
+        /* =========================================================
+           BANNER PROMOCIONAL SUPERIOR ADMINISTRABLE (data/promo.json)
+           ========================================================= */
+        .promo-banner-wrapper {
+            padding: 1.25rem 5% 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .promo-banner-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, rgba(217, 119, 6, 0.24) 100%);
+            border: 1px solid rgba(217, 119, 6, 0.45);
+            border-radius: 16px;
+            padding: 1.6rem 2.25rem;
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 14px 32px var(--shadow-color);
+        }
+
+        .promo-banner-card.no-image {
+            grid-template-columns: 1fr;
+        }
+
+        .promo-close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            transition: all 0.25s ease;
+        }
+
+        .promo-close-btn:hover {
+            background: var(--accent-copper);
+            color: #ffffff;
+            border-color: var(--accent-copper);
+        }
+
+        .promo-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(217, 119, 6, 0.2);
+            border: 1px solid var(--accent-copper);
+            color: var(--accent-copper);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 0.28rem 0.75rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            margin-bottom: 0.65rem;
+        }
+
+        .promo-banner-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.25;
+            margin-bottom: 0.45rem;
+        }
+
+        .promo-banner-sub {
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 1.15rem;
+            max-width: 620px;
+        }
+
+        .promo-banner-media {
+            height: 165px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.14);
+            background-size: cover;
+            background-position: center;
+            transform: rotate(-1.5deg);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+        }
+
         .hero {
             position: relative;
-            padding: 6rem 5% 4rem;
+            padding: 4.5rem 5% 4rem;
             text-align: center;
             max-width: 100%;
             margin: 0 auto;
@@ -360,91 +454,6 @@
             margin-top: 2px;
         }
 
-        .launch-modal-card-bg {
-            position: relative;
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            max-width: 600px;
-            width: 100%;
-            overflow: hidden;
-            background-size: cover;
-            background-position: center;
-            box-shadow: 0 25px 50px var(--shadow-color);
-        }
-
-        .launch-modal-overlay-dark {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.50) 0%, rgba(15, 23, 42, 0.75) 100%);
-            backdrop-filter: blur(2px);
-            z-index: 1;
-        }
-
-        .launch-modal-inner {
-            position: relative;
-            z-index: 2;
-            padding: 2.5rem 2.25rem;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .launch-particles-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        .launch-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            background-color: rgba(217, 119, 6, 0.2);
-            border: 1px solid rgba(217, 119, 6, 0.4);
-            color: var(--accent-copper);
-            padding: 0.35rem 0.9rem;
-            border-radius: 20px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 1.1rem;
-        }
-
-        .launch-title {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #fff;
-            margin-bottom: 1rem;
-            line-height: 1.25;
-            letter-spacing: -0.3px;
-        }
-
-        .launch-body-text {
-            color: #cbd5e1;
-            font-size: 1.02rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-            max-width: 500px;
-        }
-
-        .launch-body-text strong {
-            color: var(--accent-copper);
-            font-weight: 700;
-        }
-
-        .launch-buttons-row {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            width: 100%;
-        }
-
         .floating-actions {
             position: fixed;
             bottom: 2rem;
@@ -552,10 +561,159 @@
         .tech-container {
             position: relative;
             z-index: 2;
-            max-width: 1000px;
+            max-width: 1120px;
             margin: 0 auto;
         }
 
+        /* =========================================================
+           BANNER VITRINA EJECUTIVO DE PROYECTOS DESTACADOS (2 COLUMNAS)
+           ========================================================= */
+        .featured-showcase-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            min-height: 410px;
+            box-shadow: 0 20px 45px var(--shadow-color);
+            position: relative;
+        }
+
+        .featured-visual-col {
+            position: relative;
+            background-color: var(--bg-dark);
+            overflow: hidden;
+            min-height: 320px;
+            cursor: pointer;
+        }
+
+        .featured-visual-img {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.7s ease, opacity 0.4s ease;
+        }
+
+        .featured-visual-col:hover .featured-visual-img {
+            transform: scale(1.04);
+        }
+
+        .featured-visual-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(15, 23, 42, 0.05) 60%, rgba(15, 23, 42, 0.45) 100%);
+            pointer-events: none;
+        }
+
+        .featured-details-col {
+            padding: 2.5rem 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: var(--bg-card);
+        }
+
+        .featured-meta-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(217, 119, 6, 0.14);
+            color: var(--accent-copper);
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+
+        .featured-project-title {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+            margin-bottom: 0.85rem;
+        }
+
+        .featured-project-desc {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .featured-actions-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .featured-controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.15rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .featured-dots-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .featured-dot-btn {
+            height: 6px;
+            width: 24px;
+            border-radius: 3px;
+            background-color: var(--border-color);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .featured-dot-btn.active {
+            width: 44px;
+            background-color: var(--accent-copper);
+        }
+
+        .featured-arrows-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .featured-nav-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .featured-nav-btn:hover {
+            background-color: var(--accent-copper);
+            border-color: var(--accent-copper);
+            color: #ffffff;
+        }
+
+        /* =========================================================
+           CARRUSEL PILARES DE SERVICIO
+           ========================================================= */
         .carousel-wrapper {
             position: relative;
             width: 100%;
@@ -571,7 +729,7 @@
             width: 100%;
         }
 
-        .service-slide, .portfolio-slide {
+        .service-slide {
             flex: 0 0 52%;
             box-sizing: border-box;
             border-radius: 16px;
@@ -590,14 +748,14 @@
             cursor: pointer;
         }
 
-        .service-slide.active-slide, .portfolio-slide.active-slide {
+        .service-slide.active-slide {
             opacity: 1;
             transform: scale(1);
             border-color: rgba(217, 119, 6, 0.7);
             box-shadow: 0 15px 35px var(--shadow-color);
         }
 
-        .service-slide:hover, .portfolio-slide:hover {
+        .service-slide:hover {
             border-color: var(--accent-copper);
         }
 
@@ -607,17 +765,6 @@
             background-size: cover; background-position: center;
             z-index: 1; transition: transform 0.6s ease;
         }
-
-        .slide-card-placeholder {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 1;
-            background: linear-gradient(135deg, var(--bg-card), var(--bg-dark));
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            color: var(--accent-copper); opacity: 0.4;
-        }
-
-        .portfolio-slide:hover .slide-card-bg { transform: scale(1.06); }
 
         .slide-card-overlay {
             position: absolute;
@@ -746,199 +893,6 @@
         .indicator-pill.active {
             background-color: var(--accent-copper);
             width: 56px;
-        }
-
-        .portfolio-counter-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.6rem;
-            margin-top: 1.75rem;
-        }
-
-        .portfolio-counter-badge {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            font-size: 0.85rem;
-            font-weight: 700;
-            padding: 0.3rem 0.9rem;
-            border-radius: 20px;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .portfolio-counter-badge span { color: var(--accent-copper); }
-
-        .portfolio-counter-badge input[type="number"] {
-            background: transparent;
-            border: none;
-            border-bottom: 1.5px dashed var(--accent-copper);
-            color: var(--accent-copper);
-            font-size: 0.85rem;
-            font-weight: 800;
-            width: 2.2rem;
-            text-align: center;
-            outline: none;
-            font-family: inherit;
-            padding: 0;
-            margin: 0 0.15rem;
-            transition: border-color 0.3s, background-color 0.3s;
-            border-radius: 2px;
-        }
-
-        .portfolio-counter-badge input[type="number"]:focus {
-            background-color: rgba(217, 119, 6, 0.2);
-            border-bottom-style: solid;
-        }
-
-        .portfolio-counter-badge input[type="number"]::-webkit-inner-spin-button,
-        .portfolio-counter-badge input[type="number"]::-webkit-outer-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-
-        .portfolio-counter-badge input[type="number"] { -moz-appearance: textfield; }
-
-        .portfolio-progress-bar {
-            width: 100%;
-            max-width: 220px;
-            height: 4px;
-            background-color: var(--border-color);
-            border-radius: 2px;
-            overflow: hidden;
-        }
-
-        .portfolio-progress-fill {
-            height: 100%;
-            width: 0%;
-            background-color: var(--accent-copper);
-            transition: width 0.4s ease;
-        }
-
-        .timeline-container {
-            margin: 2rem 0 2.5rem;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-        }
-
-        .timeline-track-line {
-            position: absolute;
-            top: 50%; left: 5%; right: 5%;
-            height: 2px;
-            background-color: var(--border-color);
-            z-index: 1;
-            transform: translateY(-50%);
-        }
-
-        .timeline-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            width: 100%;
-            max-width: 720px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .timeline-fixed-node { flex-shrink: 0; }
-
-        .timeline-nav-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: all 0.3s ease;
-        }
-
-        .timeline-nav-btn:hover {
-            background-color: var(--accent-copper);
-            border-color: var(--accent-copper);
-            color: #fff;
-        }
-
-        .timeline-viewport {
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            width: calc(5 * 95px);
-            max-width: 100%;
-        }
-
-        .timeline-viewport::-webkit-scrollbar { display: none; }
-        .timeline-track-inner { display: flex; gap: 0.6rem; }
-        .timeline-track-inner .time-node { flex-shrink: 0; width: 85px; justify-content: center; }
-
-        .time-node {
-            background-color: var(--bg-card);
-            border: 2px solid var(--border-color);
-            color: var(--text-muted);
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .time-node:hover, .time-node.active {
-            border-color: var(--accent-copper);
-            color: var(--text-main);
-            background-color: rgba(217, 119, 6, 0.15);
-            box-shadow: 0 0 12px rgba(217, 119, 6, 0.3);
-        }
-
-        .time-node.active .node-dot { background-color: var(--accent-copper); }
-
-        .node-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--border-color);
-            transition: background-color 0.3s;
-        }
-
-        .portfolio-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 0.6rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            background-color: var(--bg-card);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            padding: 0.5rem 1.1rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .tab-btn.active, .tab-btn:hover {
-            background-color: var(--accent-copper);
-            color: #fff;
-            border-color: var(--accent-copper);
         }
 
         .portfolio-tags {
@@ -1630,7 +1584,8 @@
         footer a { color: var(--accent-copper); text-decoration: none; }
 
         @media (max-width: 1024px) {
-            .about-dual-grid { grid-template-columns: 1fr; }
+            .about-dual-grid, .featured-showcase-box { grid-template-columns: 1fr; }
+            .featured-visual-col { min-height: 260px; }
             .adn-digital-box, .contact-grid { grid-template-columns: 1fr; }
             .adn-divider { display: none; }
             .adn-cards-2x2 { margin-top: 0; }
@@ -1639,6 +1594,8 @@
         @media (max-width: 900px) {
             nav { display: none; }
             .mobile-menu-btn { display: flex; }
+            .promo-banner-card { grid-template-columns: 1fr; padding: 1.35rem 1.5rem; }
+            .promo-banner-media { height: 140px; transform: none; }
             .bim-interactive-grid { grid-template-columns: 1fr; }
             .hero h1 { font-size: 2.2rem; }
             .sliding-text-container { padding: 0; height: 3.2em; }
@@ -1646,11 +1603,10 @@
                 height: 3.2em; line-height: 1.25em; white-space: normal;
                 word-break: break-word; text-align: center; font-size: 0.85em;
             }
-            .service-slide, .portfolio-slide { flex: 0 0 100%; aspect-ratio: auto; min-height: 360px; }
+            .service-slide { flex: 0 0 100%; aspect-ratio: auto; min-height: 360px; }
             .carousel-track { gap: 0; }
             .prev-arrow { left: 0.2rem; }
             .next-arrow { right: 0.2rem; }
-            .timeline-wrapper { max-width: 100%; }
             .modal-gallery-grid { grid-template-columns: 1fr; }
             .gallery-item { height: 180px; }
             .contact-buttons-group { flex-direction: column; }
@@ -1672,7 +1628,8 @@
         <div class="nav-container">
             <nav>
                 <a href="#inicio" class="nav-active" onclick="cerrarCapasPorNavegacion()">Inicio</a>
-                <a href="#portafolio" onclick="cerrarCapasPorNavegacion()">Portafolio</a>
+                <a href="#portafolio" onclick="cerrarCapasPorNavegacion()">Destacados</a>
+                <a href="portafolio.html">Portafolio Completo ↗</a>
                 <a href="#bim-cim" onclick="cerrarCapasPorNavegacion()">Metodología BIM/CIM</a>
                 <a href="#servicios" onclick="cerrarCapasPorNavegacion()">Servicios</a>
                 <a href="#nosotros" onclick="cerrarCapasPorNavegacion()">Nosotros</a>
@@ -1691,11 +1648,33 @@
 
     <div class="mobile-nav-drawer" id="mobileNavDrawer">
         <a href="#inicio" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Inicio</span> <i data-lucide="chevron-right"></i></a>
-        <a href="#portafolio" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Portafolio</span> <i data-lucide="chevron-right"></i></a>
+        <a href="#portafolio" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Proyectos Destacados</span> <i data-lucide="chevron-right"></i></a>
+        <a href="portafolio.html"><span>Portafolio Completo</span> <i data-lucide="external-link"></i></a>
         <a href="#bim-cim" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Metodología BIM/CIM</span> <i data-lucide="chevron-right"></i></a>
         <a href="#servicios" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Servicios</span> <i data-lucide="chevron-right"></i></a>
         <a href="#nosotros" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Nosotros</span> <i data-lucide="chevron-right"></i></a>
         <a href="#contacto" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Contacto</span> <i data-lucide="chevron-right"></i></a>
+    </div>
+
+    <!-- BANNER PROMOCIONAL SUPERIOR ADMINISTRABLE (data/promo.json) -->
+    <div class="promo-banner-wrapper" id="promoBannerWrapper">
+        <div class="promo-banner-card" id="promoBannerCard">
+            <button type="button" class="promo-close-btn" onclick="cerrarBannerPromo()" title="Ocultar anuncio">
+                <i data-lucide="x" style="width: 15px; height: 15px;"></i>
+            </button>
+            <div>
+                <div class="promo-badge-pill">
+                    <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i>
+                    <span id="promoBadgeText">LANZAMIENTO OFICIAL</span>
+                </div>
+                <h2 class="promo-banner-title" id="promoTitleText">Diagnóstico BIM / CIM sin costo para tu proyecto</h2>
+                <p class="promo-banner-sub" id="promoSubText">Agenda una sesión ejecutiva de 20 minutos para evaluar la viabilidad técnica y normativa de tu obra.</p>
+                <a href="#contacto" class="btn-primary" id="promoActionBtn" style="padding: 0.65rem 1.35rem; font-size: 0.88rem;">
+                    <span>Agendar Valoración</span> <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+                </a>
+            </div>
+            <div class="promo-banner-media" id="promoMediaBox"></div>
+        </div>
     </div>
 
     <section class="hero" id="inicio">
@@ -1747,35 +1726,6 @@
         </div>
     </section>
 
-    <!-- MODAL DE LANZAMIENTO -->
-    <div class="modal-overlay" id="modal-launch">
-        <div class="launch-modal-card-bg" style="background-image: url('assets/media/esencia-digital-innovarqz.jpg');">
-            <div class="launch-modal-overlay-dark"></div>
-            <canvas id="launchCanvas" class="launch-particles-canvas"></canvas>
-            <button class="modal-close" onclick="closeModal('modal-launch')"><i data-lucide="x"></i></button>
-            
-            <div class="launch-modal-inner">
-                <div class="launch-badge">
-                    <i data-lucide="sparkles" style="width:14px; height:14px;"></i> LANZAMIENTO OFICIAL 2026
-                </div>
-                <h3 class="launch-title">¡Bienvenido al Futuro de la Transformación Digital Arquitectónica!</h3>
-                
-                <p class="launch-body-text">
-                    Por motivo de nuestro lanzamiento, agende una <strong>sesión de valoración técnica de 20 minutos</strong> sin costo para la estructuración BIM de su próximo proyecto o licitación pública.
-                </p>
-
-                <div class="launch-buttons-row">
-                    <a href="https://wa.me/573158505885?text=Hola,%20deseo%20aprovechar%20la%20sesión%20de%20valoración%20técnica%20gratuita%20por%20lanzamiento" target="_blank" class="btn-whatsapp" onclick="closeModal('modal-launch')">
-                        <i data-lucide="message-square"></i> Asesoría por WhatsApp
-                    </a>
-                    <button type="button" class="btn-primary" onclick="irAFormularioContacto()">
-                        <i data-lucide="mail"></i> Asesoría Sin Costo
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- MODAL DEDICADO DE RESULTADOS DE BÚSQUEDA -->
     <div class="modal-overlay" id="modal-search-results">
         <div class="search-modal-content">
@@ -1803,6 +1753,7 @@
         </a>
     </div>
 
+    <!-- VITRINA EJECUTIVA DE PROYECTOS DESTACADOS -->
     <section id="portafolio" class="tech-section">
         <div class="topo-bg">
             <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -1823,60 +1774,45 @@
         </div>
 
         <div class="tech-container">
-            <div class="section-title">
-                <h2>Portafolio & Casos de Estudio</h2>
-                <p>Historial cronológico de proyectos, consultorías e intervenciones técnicas.</p>
+            <div class="section-title" style="margin-bottom: 2.25rem;">
+                <h2>Proyectos Destacados</h2>
+                <p>Selección ejecutiva de intervenciones técnicas, consultorías BIM/CIM y gerencia de infraestructura.</p>
             </div>
 
-            <div class="portfolio-tabs">
-                <button class="tab-btn active" onclick="filterCategory('all', this)">Todos</button>
-                <button class="tab-btn" onclick="filterCategory('bim', this)">Diseño & BIM</button>
-                <button class="tab-btn" onclick="filterCategory('obra', this)">Infraestructura & Obra</button>
-                <button class="tab-btn" onclick="filterCategory('interventoria', this)">Interventoría</button>
-                <button class="tab-btn" onclick="filterCategory('cim', this)">Planificación Urbana (CIM)</button>
-            </div>
-
-            <div class="timeline-container">
-                <div class="timeline-track-line"></div>
-                <div class="timeline-wrapper">
-                    <div class="timeline-fixed-node">
-                        <div class="time-node active" onclick="filterYear('all', this)">
-                            <span class="node-dot"></span><span>Todos</span>
-                        </div>
-                    </div>
-
-                    <button class="timeline-nav-btn" onclick="scrollTimeline('left')" type="button" aria-label="Año anterior">
-                        <i data-lucide="chevron-left" style="width: 16px; height: 16px;"></i>
-                    </button>
-
-                    <div class="timeline-viewport" id="timelineViewport">
-                        <div class="timeline-track-inner" id="timelineTrackInner"></div>
-                    </div>
-
-                    <button class="timeline-nav-btn" onclick="scrollTimeline('right')" type="button" aria-label="Año siguiente">
-                        <i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i>
-                    </button>
+            <div class="featured-showcase-box" id="featuredShowcaseBox" onmouseenter="pausarAutoplayDestacados()" onmouseleave="iniciarAutoplayDestacados()">
+                <div class="featured-visual-col" id="featuredVisualCol">
+                    <div class="featured-visual-img" id="featuredVisualImg"></div>
+                    <div class="featured-visual-gradient"></div>
                 </div>
-            </div>
 
-            <div class="carousel-wrapper" id="portfolioWrapper">
-                <button class="nav-arrow prev-arrow" onclick="detenerAutoplayCarruseles(); prevSlide('portfolioTrack', 'portfolio-slide');" aria-label="Anterior">
-                    <i data-lucide="chevron-left"></i>
-                </button>
-                <button class="nav-arrow next-arrow" onclick="detenerAutoplayCarruseles(); nextSlide('portfolioTrack', 'portfolio-slide');" aria-label="Siguiente">
-                    <i data-lucide="chevron-right"></i>
-                </button>
-                
-                <div class="carousel-track" id="portfolioTrack"></div>
-
-                <div class="portfolio-counter-container" id="portfolioIndicators">
-                    <div class="portfolio-counter-badge">
-                        PROYECTO 
-                        <input type="number" id="portfolioActiveInput" min="1" value="01" aria-label="Número de proyecto activo" onfocus="this.select()" onchange="detenerAutoplayCarruseles(); jumpToPortfolioInput(this.value);" onkeydown="if(event.key==='Enter') this.blur()">
-                        / <span id="portfolioTotalCount">01</span>
+                <div class="featured-details-col">
+                    <div>
+                        <div class="featured-meta-tag" id="featuredMetaTag">2026 • DISEÑO & BIM</div>
+                        <h3 class="featured-project-title" id="featuredProjectTitle">Cargando proyectos destacados...</h3>
+                        <p class="featured-project-desc" id="featuredProjectDesc">Sincronizando casos de estudio desde el repositorio institucional.</p>
                     </div>
-                    <div class="portfolio-progress-bar">
-                        <div class="portfolio-progress-fill" id="portfolioProgressFill"></div>
+
+                    <div>
+                        <div class="featured-actions-stack">
+                            <button type="button" class="btn-secondary" id="btnFeaturedDetail" style="width: 100%; justify-content: center;">
+                                <i data-lucide="file-text" style="width: 16px; height: 16px;"></i> Ver Ficha Técnica
+                            </button>
+                            <a href="portafolio.html" class="btn-primary" style="width: 100%; justify-content: center;">
+                                <span>Explorar Portafolio Completo</span> <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+                            </a>
+                        </div>
+
+                        <div class="featured-controls-bar">
+                            <div class="featured-dots-row" id="featuredDotsRow"></div>
+                            <div class="featured-arrows-group">
+                                <button type="button" class="featured-nav-btn" onclick="cambiarDestacado(-1)" aria-label="Proyecto destacado anterior">
+                                    <i data-lucide="chevron-left" style="width: 18px; height: 18px;"></i>
+                                </button>
+                                <button type="button" class="featured-nav-btn" onclick="cambiarDestacado(1)" aria-label="Siguiente proyecto destacado">
+                                    <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2004,10 +1940,10 @@
             </div>
 
             <div class="carousel-wrapper" id="servicesWrapper">
-                <button class="nav-arrow prev-arrow" onclick="detenerAutoplayCarruseles(); prevSlide('servicesTrack', 'service-slide');" aria-label="Anterior">
+                <button class="nav-arrow prev-arrow" onclick="detenerAutoplayServicios(); prevSlide('servicesTrack', 'service-slide');" aria-label="Anterior">
                     <i data-lucide="chevron-left"></i>
                 </button>
-                <button class="nav-arrow next-arrow" onclick="detenerAutoplayCarruseles(); nextSlide('servicesTrack', 'service-slide');" aria-label="Siguiente">
+                <button class="nav-arrow next-arrow" onclick="detenerAutoplayServicios(); nextSlide('servicesTrack', 'service-slide');" aria-label="Siguiente">
                     <i data-lucide="chevron-right"></i>
                 </button>
                 
@@ -2406,18 +2342,17 @@
     <script src="assets/js/visor-universal.js"></script>
     <script>
         let proyectosGlobales = [];
+        let proyectosDestacados = [];
+        let featuredIndex = 0;
+        let autoPlayDestacados = null;
+
         let personalGlobal = [];
-        let activeCategory = 'all';
-        let activeYear = 'all';
         let isIsoStateActive = true;
         let activeModalId = null;
         let selectedSearchIndex = -1;
-
         let autoPlayServices = null;
-        let autoPlayPortfolio = null;
-        let particlesAnimationId = null;
 
-        const carouselIndices = { 'servicesTrack': 0, 'portfolioTrack': 0 };
+        const carouselIndices = { 'servicesTrack': 0 };
 
         const teamMembersDefault = [
             {
@@ -2512,7 +2447,7 @@
 
         const seccionesEstructura = [
             { id: 'inicio', title: 'Inicio / Presentación Principal', icon: 'home', snippet: 'Innovación Tecnológica y Control Técnico en Arquitectura e Ingeniería' },
-            { id: 'portafolio', title: 'Portafolio de Proyectos', icon: 'box', snippet: 'Casos de estudio, licitaciones y consultorías técnicas' },
+            { id: 'portafolio', title: 'Proyectos Destacados', icon: 'box', snippet: 'Vitrina ejecutiva y acceso al portafolio completo' },
             { id: 'bim-cim', title: 'Metodología BIM / CIM', icon: 'cpu', snippet: 'Dimensiones del modelo virtual (1D a 7D) y simulación' },
             { id: 'servicios', title: 'Nuestros Pilares de Servicio', icon: 'layers', snippet: 'OpenBIM ISO 19650, Interventoría de Obra, FM y Suministros' },
             { id: 'nosotros', title: 'Esencia Digital & ADN InnovArqZ', icon: 'dna', snippet: 'Misión, Visión 2031 y Equipo Directivo' },
@@ -2555,113 +2490,180 @@
                 bimObserver.observe(bimSection);
             }
 
-            const carouselSectionObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) {
-                        iniciarAutoplayCarruseles();
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            const secServicios = document.getElementById('servicios');
-            const secPortafolio = document.getElementById('portafolio');
-            if (secServicios) carouselSectionObserver.observe(secServicios);
-            if (secPortafolio) carouselSectionObserver.observe(secPortafolio);
-
-            document.addEventListener('click', (e) => {
-                const insideServices = e.target.closest('#servicesWrapper');
-                const insidePortfolio = e.target.closest('#portfolioWrapper');
-                const insideTimeline = e.target.closest('.timeline-container');
-                const insideTabs = e.target.closest('.portfolio-tabs');
-
-                if (!insideServices && !insidePortfolio && !insideTimeline && !insideTabs) {
-                    iniciarAutoplayCarruseles();
-                }
-            });
-
             goToSlide('servicesTrack', 'service-slide', 0);
-            cargarPortafolioDinamico().then(() => {
+            iniciarAutoplayServicios();
+
+            cargarBannerPromocional();
+            cargarPortafolioDestacado().then(() => {
                 cargarPersonalDinamico();
             });
             selectDimension('iso');
 
             setupSwipe('servicesWrapper', 'servicesTrack', 'service-slide');
-            setupSwipe('portfolioWrapper', 'portfolioTrack', 'portfolio-slide');
+            setupFeaturedSwipe();
             setupTeamSwipe();
-
-            iniciarAutoplayCarruseles();
-
-            setTimeout(() => {
-                openModal('modal-launch');
-                iniciarParticulasLanzamiento();
-            }, 1500);
         });
 
-        function iniciarParticulasLanzamiento() {
-            const canvas = document.getElementById('launchCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            
-            canvas.width = canvas.parentElement.clientWidth;
-            canvas.height = canvas.parentElement.clientHeight;
+        // =====================================================================
+        // CARGA DEL BANNER PROMOCIONAL SUPERIOR (data/promo.json)
+        // =====================================================================
+        async function cargarBannerPromocional() {
+            if (sessionStorage.getItem('innovarqz_promo_closed') === '1') return;
 
-            const particles = [];
-            const colors = ['#d97706', '#3b82f6', '#f59e0b', '#60a5fa', '#ffffff'];
+            try {
+                const res = await fetch('data/promo.json?v=' + Date.now());
+                if (!res.ok) return;
+                const promo = await res.json();
 
-            for (let i = 0; i < 45; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height * 0.5,
-                    r: Math.random() * 3 + 1,
-                    vx: (Math.random() - 0.5) * 1.5,
-                    vy: Math.random() * 1.5 + 0.8,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    alpha: Math.random() * 0.8 + 0.2
-                });
-            }
+                if (!promo || promo.activo === false) return;
 
-            let startTime = Date.now();
+                const wrapper = document.getElementById('promoBannerWrapper');
+                const card = document.getElementById('promoBannerCard');
+                const mediaBox = document.getElementById('promoMediaBox');
 
-            function render() {
-                if (Date.now() - startTime > 4000) {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    cancelAnimationFrame(particlesAnimationId);
-                    return;
+                document.getElementById('promoBadgeText').textContent = promo.etiqueta || 'NOVEDAD';
+                document.getElementById('promoTitleText').textContent = promo.titulo || '';
+                document.getElementById('promoSubText').textContent = promo.subtitulo || '';
+
+                const btn = document.getElementById('promoActionBtn');
+                btn.querySelector('span').textContent = promo.textoBoton || 'Más Información';
+                btn.href = promo.enlaceBoton || '#contacto';
+                if (promo.enlaceBoton && promo.enlaceBoton.startsWith('http')) {
+                    btn.target = '_blank';
                 }
 
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                if (promo.imagenUrl && promo.imagenUrl.trim() !== '') {
+                    card.classList.remove('no-image');
+                    mediaBox.style.display = 'block';
+                    mediaBox.style.backgroundImage = `url('${promo.imagenUrl}')`;
+                } else {
+                    card.classList.add('no-image');
+                    mediaBox.style.display = 'none';
+                }
 
-                particles.forEach(p => {
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.alpha -= 0.003;
-
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = p.color;
-                    ctx.globalAlpha = Math.max(p.alpha, 0);
-                    ctx.fill();
-                });
-
-                particlesAnimationId = requestAnimationFrame(render);
+                wrapper.style.display = 'block';
+                if (window.lucide) lucide.createIcons();
+            } catch (err) {
+                console.warn('Banner promocional no configurado o inactivo:', err);
             }
-
-            render();
         }
 
+        function cerrarBannerPromo() {
+            const wrapper = document.getElementById('promoBannerWrapper');
+            if (wrapper) wrapper.style.display = 'none';
+            sessionStorage.setItem('innovarqz_promo_closed', '1');
+        }
+
+        // =====================================================================
+        // VITRINA DE PROYECTOS DESTACADOS (data/proyectos.json)
+        // =====================================================================
+        async function cargarPortafolioDestacado() {
+            try {
+                const res = await fetch('data/proyectos.json?v=' + Date.now());
+                if (!res.ok) throw new Error('No se pudo cargar data/proyectos.json');
+                
+                proyectosGlobales = await res.json();
+                proyectosGlobales.sort((a, b) => parseInt(b.year || 0) - parseInt(a.year || 0));
+
+                // Filtrar marcados como destacado: true (máximo 3)
+                proyectosDestacados = proyectosGlobales.filter(p => p.destacado === true).slice(0, 3);
+
+                // Respaldo automático: 3 proyectos empresariales o ambos más recientes
+                if (proyectosDestacados.length === 0) {
+                    proyectosDestacados = proyectosGlobales
+                        .filter(p => (p.alcancePerfil || 'ambos') !== 'personal')
+                        .slice(0, 3);
+                }
+
+                if (proyectosDestacados.length === 0) {
+                    proyectosDestacados = proyectosGlobales.slice(0, 3);
+                }
+
+                featuredIndex = 0;
+                renderizarDestacadoActual();
+                iniciarAutoplayDestacados();
+            } catch (err) {
+                console.warn('Error cargando proyectos destacados:', err);
+            }
+        }
+
+        function renderizarDestacadoActual() {
+            if (!proyectosDestacados.length) return;
+
+            const proj = proyectosDestacados[featuredIndex];
+            const catLabel = nombresCategorias[proj.category] || (proj.category || 'PROYECTO').toUpperCase();
+
+            document.getElementById('featuredMetaTag').textContent = `${proj.year || '2026'} • ${catLabel}`;
+            document.getElementById('featuredProjectTitle').textContent = proj.title || 'Proyecto Institucional';
+            document.getElementById('featuredProjectDesc').textContent = proj.subtitle || proj.scope || '';
+
+            const imgEl = document.getElementById('featuredVisualImg');
+            imgEl.style.backgroundImage = proj.coverUrl ? `url('${proj.coverUrl}')` : 'none';
+
+            const visualCol = document.getElementById('featuredVisualCol');
+            visualCol.onclick = () => openPortfolioModal(proj.id);
+
+            const detailBtn = document.getElementById('btnFeaturedDetail');
+            detailBtn.onclick = () => openPortfolioModal(proj.id);
+
+            const dotsRow = document.getElementById('featuredDotsRow');
+            dotsRow.innerHTML = proyectosDestacados.map((_, idx) => `
+                <button type="button" class="featured-dot-btn ${idx === featuredIndex ? 'active' : ''}" onclick="irADestacado(${idx})" aria-label="Proyecto ${idx + 1}"></button>
+            `).join('');
+        }
+
+        function cambiarDestacado(delta) {
+            if (!proyectosDestacados.length) return;
+            featuredIndex = (featuredIndex + delta + proyectosDestacados.length) % proyectosDestacados.length;
+            renderizarDestacadoActual();
+        }
+
+        function irADestacado(idx) {
+            featuredIndex = idx;
+            renderizarDestacadoActual();
+        }
+
+        function iniciarAutoplayDestacados() {
+            if (proyectosDestacados.length <= 1) return;
+            if (!autoPlayDestacados) {
+                autoPlayDestacados = setInterval(() => {
+                    cambiarDestacado(1);
+                }, 5000);
+            }
+        }
+
+        function pausarAutoplayDestacados() {
+            if (autoPlayDestacados) {
+                clearInterval(autoPlayDestacados);
+                autoPlayDestacados = null;
+            }
+        }
+
+        function setupFeaturedSwipe() {
+            const box = document.getElementById('featuredShowcaseBox');
+            if (!box) return;
+            let startX = 0;
+            box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+            box.addEventListener('touchend', e => {
+                const diff = startX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 40) {
+                    pausarAutoplayDestacados();
+                    cambiarDestacado(diff > 0 ? 1 : -1);
+                }
+            }, { passive: true });
+        }
+
+        // =====================================================================
+        // EQUIPO INTEGRAL (data/personal.json)
+        // =====================================================================
         async function cargarPersonalDinamico() {
             try {
                 const res = await fetch('data/personal.json?v=' + Date.now());
                 if (!res.ok) throw new Error('No se pudo cargar data/personal.json');
                 
                 const data = await res.json();
-                if (Array.isArray(data) && data.length > 0) {
-                    personalGlobal = data;
-                } else {
-                    personalGlobal = teamMembersDefault;
-                }
+                personalGlobal = (Array.isArray(data) && data.length > 0) ? data : teamMembersDefault;
             } catch (err) {
-                console.warn('Carga dinámica de personal omitida, usando datos por defecto:', err);
                 personalGlobal = teamMembersDefault;
             }
 
@@ -2784,14 +2786,9 @@
 
         function cambiarAModalPortafolio(projId) {
             const modalPerfil = document.getElementById('modal-perfil-dinamico');
-            if (modalPerfil) {
-                modalPerfil.classList.remove('active');
-            }
+            if (modalPerfil) modalPerfil.classList.remove('active');
             activeModalId = null;
-            
-            setTimeout(() => {
-                openPortfolioModal(projId);
-            }, 50);
+            setTimeout(() => openPortfolioModal(projId), 50);
         }
 
         function nextTeamMember() {
@@ -2811,16 +2808,9 @@
             if (!teamCard) return;
 
             let startX = 0;
-            let endX = 0;
-
-            teamCard.addEventListener('touchstart', (e) => {
-                startX = e.touches[0].clientX;
-            }, { passive: true });
-
+            teamCard.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
             teamCard.addEventListener('touchend', (e) => {
-                endX = e.changedTouches[0].clientX;
-                const diff = startX - endX;
-
+                const diff = startX - e.changedTouches[0].clientX;
                 if (Math.abs(diff) > 40) {
                     if (diff > 0) nextTeamMember();
                     else prevTeamMember();
@@ -2828,41 +2818,19 @@
             }, { passive: true });
         }
 
-        function iniciarAutoplayCarruseles() {
+        function iniciarAutoplayServicios() {
             if (!autoPlayServices) {
                 autoPlayServices = setInterval(() => {
                     nextSlide('servicesTrack', 'service-slide');
-                }, 3000);
-            }
-
-            if (!autoPlayPortfolio) {
-                autoPlayPortfolio = setInterval(() => {
-                    nextSlide('portfolioTrack', 'portfolio-slide');
-                }, 3000);
+                }, 3500);
             }
         }
 
-        function detenerAutoplayCarruseles() {
+        function detenerAutoplayServicios() {
             if (autoPlayServices) {
                 clearInterval(autoPlayServices);
                 autoPlayServices = null;
             }
-            if (autoPlayPortfolio) {
-                clearInterval(autoPlayPortfolio);
-                autoPlayPortfolio = null;
-            }
-        }
-
-        function irAFormularioContacto() {
-            closeModal('modal-launch');
-            setTimeout(() => {
-                const contactEl = document.getElementById('contacto');
-                if (contactEl) {
-                    contactEl.scrollIntoView({ behavior: 'smooth' });
-                    const inputNombre = document.getElementById('nombre');
-                    if (inputNombre) inputNombre.focus();
-                }
-            }, 180);
         }
 
         function cerrarCapasPorNavegacion() {
@@ -3109,49 +3077,28 @@
             if (!wrapper) return;
 
             let startX = 0;
-            let endX = 0;
-
-            wrapper.addEventListener('touchstart', (e) => {
-                startX = e.touches[0].clientX;
-            }, { passive: true });
-
+            wrapper.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
             wrapper.addEventListener('touchend', (e) => {
-                endX = e.changedTouches[0].clientX;
-                const diff = startX - endX;
-
+                const diff = startX - e.changedTouches[0].clientX;
                 if (Math.abs(diff) > 40) {
-                    detenerAutoplayCarruseles();
+                    detenerAutoplayServicios();
                     if (diff > 0) nextSlide(trackId, slideClass);
                     else prevSlide(trackId, slideClass);
                 }
             }, { passive: true });
         }
 
-        function normalizeClass(slideClass) {
-            if (slideClass === 'serviceSlide') return 'service-slide';
-            if (slideClass === 'portfolioSlide') return 'portfolio-slide';
-            return slideClass;
-        }
-
-        function goToSlide(trackId, rawSlideClass, slideIndex) {
+        function goToSlide(trackId, slideClass, slideIndex) {
             const track = document.getElementById(trackId);
             if (!track) return;
 
-            const slideClass = normalizeClass(rawSlideClass);
             const slides = Array.from(track.getElementsByClassName(slideClass));
-            const visibleSlides = slides.filter(s => window.getComputedStyle(s).display !== 'none');
-            
-            if (visibleSlides.length === 0) return;
+            if (slides.length === 0) return;
 
             let activeIdx = carouselIndices[trackId] || 0;
-
-            if (slideIndex >= visibleSlides.length) {
-                activeIdx = 0;
-            } else if (slideIndex < 0) {
-                activeIdx = visibleSlides.length - 1;
-            } else {
-                activeIdx = slideIndex;
-            }
+            if (slideIndex >= slides.length) activeIdx = 0;
+            else if (slideIndex < 0) activeIdx = slides.length - 1;
+            else activeIdx = slideIndex;
 
             carouselIndices[trackId] = activeIdx;
             const isMobile = window.innerWidth <= 900;
@@ -3165,54 +3112,19 @@
             }
 
             slides.forEach(s => s.classList.remove('active-slide'));
-            if (visibleSlides[activeIdx]) {
-                visibleSlides[activeIdx].classList.add('active-slide');
+            if (slides[activeIdx]) slides[activeIdx].classList.add('active-slide');
+
+            const indicatorContainer = document.getElementById('servicesIndicators');
+            if (indicatorContainer) {
+                indicatorContainer.innerHTML = '';
+                slides.forEach((_, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `indicator-pill ${idx === activeIdx ? 'active' : ''}`;
+                    btn.type = 'button';
+                    btn.onclick = () => { detenerAutoplayServicios(); goToSlide(trackId, slideClass, idx); };
+                    indicatorContainer.appendChild(btn);
+                });
             }
-
-            if (trackId === 'servicesTrack') {
-                const indicatorContainer = document.getElementById('servicesIndicators');
-                if (indicatorContainer) {
-                    indicatorContainer.innerHTML = '';
-                    visibleSlides.forEach((_, idx) => {
-                        const btn = document.createElement('button');
-                        btn.className = `indicator-pill ${idx === activeIdx ? 'active' : ''}`;
-                        btn.type = 'button';
-                        btn.onclick = () => { detenerAutoplayCarruseles(); goToSlide(trackId, slideClass, idx); };
-                        indicatorContainer.appendChild(btn);
-                    });
-                }
-            } else if (trackId === 'portfolioTrack') {
-                const inputEl = document.getElementById('portfolioActiveInput');
-                const totalEl = document.getElementById('portfolioTotalCount');
-                const fillEl = document.getElementById('portfolioProgressFill');
-
-                if (inputEl && totalEl && fillEl) {
-                    const currentNum = String(activeIdx + 1).padStart(2, '0');
-                    const totalNum = String(visibleSlides.length).padStart(2, '0');
-                    const progressPercent = ((activeIdx + 1) / visibleSlides.length) * 100;
-
-                    inputEl.value = currentNum;
-                    inputEl.max = visibleSlides.length;
-                    totalEl.innerText = totalNum;
-                    fillEl.style.width = `${progressPercent}%`;
-                }
-            }
-        }
-
-        function jumpToPortfolioInput(val) {
-            const track = document.getElementById('portfolioTrack');
-            if (!track) return;
-
-            const slides = Array.from(track.getElementsByClassName('portfolio-slide'));
-            const visibleSlides = slides.filter(s => window.getComputedStyle(s).display !== 'none');
-            
-            if (visibleSlides.length === 0) return;
-
-            let parsedVal = parseInt(val, 10);
-            if (isNaN(parsedVal) || parsedVal < 1) parsedVal = 1;
-            else if (parsedVal > visibleSlides.length) parsedVal = visibleSlides.length;
-
-            goToSlide('portfolioTrack', 'portfolio-slide', parsedVal - 1);
         }
 
         function nextSlide(trackId, slideClass) {
@@ -3225,56 +3137,14 @@
             goToSlide(trackId, slideClass, current - 1);
         }
 
-        function filterCategory(category, btnElement) {
-            detenerAutoplayCarruseles();
-            activeCategory = category;
-            const buttons = btnElement.parentElement.querySelectorAll('.tab-btn');
-            buttons.forEach(b => b.classList.remove('active'));
-            btnElement.classList.add('active');
-            applyPortfolioFilters();
-        }
-
-        function filterYear(year, btnElement) {
-            detenerAutoplayCarruseles();
-            activeYear = year;
-            const nodes = document.querySelectorAll('.time-node');
-            nodes.forEach(n => n.classList.remove('active'));
-            btnElement.classList.add('active');
-            applyPortfolioFilters();
-        }
-
-        function applyPortfolioFilters() {
-            const slides = document.querySelectorAll('.portfolio-slide');
-            
-            slides.forEach(slide => {
-                const slideYear = slide.getAttribute('data-year');
-                const slideCat = slide.getAttribute('data-category');
-
-                const matchYear = (activeYear === 'all' || slideYear === activeYear);
-                const matchCat = (activeCategory === 'all' || slideCat === activeCategory);
-
-                if (matchYear && matchCat) {
-                    slide.style.setProperty('display', 'flex', 'important');
-                } else {
-                    slide.style.setProperty('display', 'none', 'important');
-                }
-            });
-
-            carouselIndices['portfolioTrack'] = 0;
-            goToSlide('portfolioTrack', 'portfolio-slide', 0);
-        }
-
         const contactSection = document.getElementById('contacto');
         const floatingActions = document.getElementById('floatingActions');
 
         if (contactSection && floatingActions) {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        floatingActions.classList.add('hidden');
-                    } else {
-                        floatingActions.classList.remove('hidden');
-                    }
+                    if (entry.isIntersecting) floatingActions.classList.add('hidden');
+                    else floatingActions.classList.remove('hidden');
                 });
             }, { threshold: 0.2 });
 
@@ -3418,100 +3288,6 @@
                     `;
                 }
             }
-        }
-
-        async function cargarPortafolioDinamico() {
-            const contenedor = document.getElementById('portfolioTrack');
-            if (!contenedor) return;
-
-            try {
-                const res = await fetch('data/proyectos.json?v=' + Date.now());
-                if (!res.ok) throw new Error('No se pudo cargar data/proyectos.json');
-                
-                proyectosGlobales = await res.json();
-                proyectosGlobales.sort((a, b) => parseInt(b.year || 0) - parseInt(a.year || 0));
-
-                contenedor.innerHTML = '';
-
-                if (proyectosGlobales.length === 0) {
-                    contenedor.innerHTML = '<p style="color:var(--text-muted); text-align:center; width:100%; padding:2rem;">No hay proyectos publicados actualmente.</p>';
-                    return;
-                }
-
-                renderizarLineaTiempoDinamica();
-
-                proyectosGlobales.forEach((proj, idx) => {
-                    const slide = document.createElement('div');
-                    slide.className = `portfolio-slide ${idx === 0 ? 'active-slide' : ''}`;
-                    slide.setAttribute('data-year', proj.year || '');
-                    slide.setAttribute('data-category', proj.category || '');
-                    slide.setAttribute('onclick', `openPortfolioModal('${proj.id}')`);
-
-                    const hasCover = proj.coverUrl && proj.coverUrl.trim() !== '';
-                    const textoCategoria = proj.categoryLabel || proj.categoryName || nombresCategorias[proj.category] || proj.category || '';
-
-                    slide.innerHTML = `
-                        ${hasCover ? `<div class="slide-card-bg" style="background-image: url('${proj.coverUrl}');"></div>` : `
-                        <div class="slide-card-placeholder">
-                            <i data-lucide="box" style="width: 48px; height: 48px; stroke-width: 1.5;"></i>
-                            <span style="font-size: 0.8rem; margin-top: 0.5rem; letter-spacing: 1px;">[ RENDER / PROYECTO 3D ]</span>
-                        </div>`}
-                        <div class="slide-card-overlay"></div>
-                        <div class="slide-content">
-                            <div class="portfolio-tags">
-                                ${proj.year ? `<span class="tag">${proj.year}</span>` : ''}
-                                ${textoCategoria ? `<span class="tag">${textoCategoria}</span>` : ''}
-                                ${proj.standard ? `<span class="tag">${proj.standard}</span>` : ''}
-                                ${proj.software ? `<span class="tag">${proj.software}</span>` : ''}
-                            </div>
-                            <h3>${proj.title}</h3>
-                            <p style="font-size: 0.85rem; color: #cbd5e1; margin: 0.4rem 0 1rem;">${proj.subtitle || ''}</p>
-                            <button type="button" class="btn-slide-action">Ver Proyecto <i data-lucide="arrow-right"></i></button>
-                        </div>
-                    `;
-                    contenedor.appendChild(slide);
-                });
-
-                if (window.lucide) lucide.createIcons();
-                goToSlide('portfolioTrack', 'portfolio-slide', 0);
-
-            } catch (err) {
-                console.warn('Carga dinámica omitida o archivo de proyectos no detectado:', err);
-            }
-        }
-
-        function renderizarLineaTiempoDinamica() {
-            const trackInner = document.getElementById('timelineTrackInner');
-            if (!trackInner) return;
-
-            const anosUnicos = [...new Set(proyectosGlobales.map(p => p.year).filter(Boolean))]
-                                .sort((a, b) => parseInt(b) - parseInt(a));
-
-            let html = '';
-            anosUnicos.forEach(ano => {
-                html += `
-                    <div class="time-node" onclick="filterYear('${ano}', this)">
-                        <span class="node-dot"></span><span>${ano}</span>
-                    </div>
-                `;
-            });
-
-            trackInner.innerHTML = html;
-            const viewport = document.getElementById('timelineViewport');
-            if (viewport) viewport.scrollLeft = 0;
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function scrollTimeline(direction) {
-            detenerAutoplayCarruseles();
-            const viewport = document.getElementById('timelineViewport');
-            if (!viewport) return;
-
-            const scrollAmount = 140; 
-            viewport.scrollBy({
-                left: direction === 'right' ? scrollAmount : -scrollAmount,
-                behavior: 'smooth'
-            });
         }
 
         function getDriveId(url) {

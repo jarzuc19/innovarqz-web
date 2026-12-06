@@ -1192,7 +1192,7 @@
             <div class="timeline-track-line"></div>
             <div class="timeline-wrapper">
                 <div class="timeline-fixed-node">
-                    <div class="time-node active" onclick="filterYear('all', this)">
+                    <div class="time-node active" id="yearNodeAll" onclick="filterYear('all', this)">
                         <span class="node-dot"></span><span>Todos</span>
                     </div>
                 </div>
@@ -1212,10 +1212,11 @@
         </div>
 
         <div style="display: flex; justify-content: center; margin-bottom: 2.5rem; width: 100%;">
-            <div class="category-filter-pills">
+            <div class="category-filter-pills" id="categoryFilterPills">
                 <button type="button" class="cat-btn active" onclick="setCategoryFilter('all', this)">Todos</button>
                 <button type="button" class="cat-btn" onclick="setCategoryFilter('bim', this)">Diseño & BIM</button>
                 <button type="button" class="cat-btn" onclick="setCategoryFilter('obra', this)">Infraestructura & Obra</button>
+                <button type="button" class="cat-btn" id="btnCatInterventoria" style="display: none;" onclick="setCategoryFilter('interventoria', this)">Interventoría</button>
                 <button type="button" class="cat-btn" onclick="setCategoryFilter('cim', this)">Planificación Urbana (CIM)</button>
             </div>
         </div>
@@ -1388,7 +1389,7 @@
                 if (!res.ok) throw new Error('No se pudo cargar data/proyectos.json');
                 const rawData = await res.json();
 
-                allProjects = rawData.filter(p => p.category !== 'interventoria');
+                allProjects = Array.isArray(rawData) ? rawData : [];
                 allProjects.sort((a, b) => parseInt(b.year || 0) - parseInt(a.year || 0));
 
                 renderTimeline();
@@ -1399,8 +1400,36 @@
             }
         }
 
+        function getProjectsByPerspective() {
+            return allProjects.filter(p => {
+                const alcance = (p.alcancePerfil || 'ambos').toLowerCase();
+                if (currentPerspective === 'indep') {
+                    // Perfil Arq. James Zúñiga: Personal + Ambos
+                    return alcance === 'personal' || alcance === 'ambos';
+                } else {
+                    // Firma Empresarial: Empresarial + Ambos
+                    return alcance === 'empresarial' || alcance === 'ambos';
+                }
+            });
+        }
+
         function switchPerspective(mode) {
             currentPerspective = mode;
+            currentYear = 'all';
+            currentCategory = 'all';
+            currentPage = 1;
+
+            // Resetear selección visual de filtros de categoría y año
+            document.querySelectorAll('.cat-btn').forEach((b, idx) => {
+                if (idx === 0) b.classList.add('active');
+                else b.classList.remove('active');
+            });
+
+            const btnInt = document.getElementById('btnCatInterventoria');
+            if (btnInt) {
+                btnInt.style.display = mode === 'corp' ? 'inline-block' : 'none';
+            }
+
             const btnCorp = document.getElementById('btnFaceCorp');
             const btnIndep = document.getElementById('btnFaceIndep');
             const idBlock = document.getElementById('heroIdentityBlock');
@@ -1498,6 +1527,7 @@
             }
 
             if (window.lucide) lucide.createIcons();
+            renderTimeline();
             applyFilters();
         }
 
@@ -1565,8 +1595,14 @@
 
         function renderTimeline() {
             const trackInner = document.getElementById('timelineTrackInner');
+            const nodeAll = document.getElementById('yearNodeAll');
             if (!trackInner) return;
-            const anosUnicos = [...new Set(allProjects.map(p => p.year).filter(Boolean))]
+
+            document.querySelectorAll('.time-node').forEach(n => n.classList.remove('active'));
+            if (nodeAll) nodeAll.classList.add('active');
+
+            const perspectiveProjects = getProjectsByPerspective();
+            const anosUnicos = [...new Set(perspectiveProjects.map(p => p.year).filter(Boolean))]
                                 .sort((a, b) => parseInt(b) - parseInt(a));
             let html = '';
             anosUnicos.forEach(ano => {
@@ -1635,7 +1671,9 @@
         }
 
         function applyFilters() {
-            filteredProjects = allProjects.filter(p => {
+            const perspectiveList = getProjectsByPerspective();
+
+            filteredProjects = perspectiveList.filter(p => {
                 const matchCat = (currentCategory === 'all' || p.category === currentCategory);
                 const matchYear = (currentYear === 'all' || p.year === currentYear);
 
@@ -1654,7 +1692,7 @@
             grid.innerHTML = '';
 
             if (filteredProjects.length === 0) {
-                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">No hay proyectos coincidentes con los criterios de búsqueda.</p>';
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">No hay proyectos coincidentes con los criterios seleccionados en este perfil.</p>';
                 return;
             }
 

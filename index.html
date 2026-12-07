@@ -140,40 +140,40 @@
         }
 
         /* =========================================================
-           BANNER PROMOCIONAL PANTALLA DIGITAL (ANCHO COMPLETO SIN MARCO)
+           BANNER PROMOCIONAL CON IMAGEN SOBRESALIENTE + CINTA DERECHA→IZQUIERDA
            ========================================================= */
         .promo-banner-wrapper {
             width: 100%;
             max-width: 100%;
-            margin: 0;
-            padding: 1.15rem 5% 1.25rem;
-            background: linear-gradient(90deg, rgba(11, 17, 32, 0.72) 0%, rgba(217, 119, 6, 0.14) 50%, rgba(11, 17, 32, 0.72) 100%);
+            margin: 1.1rem 0 0;
+            padding: 0.95rem 4% 1rem;
+            background: linear-gradient(90deg, rgba(11, 17, 32, 0.78) 0%, rgba(217, 119, 6, 0.16) 50%, rgba(11, 17, 32, 0.78) 100%);
             backdrop-filter: blur(10px);
             display: none;
             position: relative;
-            z-index: 5;
-            overflow: hidden;
+            z-index: 6;
+            overflow: visible;
         }
 
         body.light-mode .promo-banner-wrapper {
-            background: linear-gradient(90deg, rgba(241, 245, 249, 0.85) 0%, rgba(217, 119, 6, 0.12) 50%, rgba(241, 245, 249, 0.85) 100%);
+            background: linear-gradient(90deg, rgba(241, 245, 249, 0.88) 0%, rgba(217, 119, 6, 0.14) 50%, rgba(241, 245, 249, 0.88) 100%);
         }
 
         .promo-close-btn {
             position: absolute;
             top: 10px;
-            right: 2.5%;
+            right: 1.75%;
             width: 28px;
             height: 28px;
             border-radius: 50%;
-            background: transparent;
+            background: var(--bg-card-solid);
             border: 1px solid var(--border-color);
             color: var(--text-muted);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            z-index: 10;
+            z-index: 15;
             transition: all 0.25s ease;
         }
 
@@ -183,9 +183,44 @@
             border-color: var(--accent-copper);
         }
 
+        .promo-inner-layout {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            width: 100%;
+            position: relative;
+        }
+
+        .promo-floating-visual {
+            width: 235px;
+            height: 152px;
+            margin-top: -18px;
+            margin-bottom: -18px;
+            border-radius: 12px;
+            border: 1px solid rgba(217, 119, 6, 0.45);
+            background-size: cover;
+            background-position: center;
+            background-color: var(--bg-card-solid);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 12;
+            display: none;
+        }
+
+        .promo-stream-column {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 4;
+        }
+
         .promo-top-center {
             text-align: center;
-            margin-bottom: 0.45rem;
+            margin-bottom: 0.35rem;
         }
 
         .promo-badge-pill {
@@ -204,24 +239,24 @@
             width: 100%;
             overflow: hidden;
             position: relative;
-            padding: 0.25rem 0;
-            mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+            padding: 0.2rem 0;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 96%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 96%, transparent 100%);
         }
 
         .promo-marquee-track {
             display: flex;
             width: max-content;
-            animation: marqueeLeftToRight 26s linear infinite;
+            animation: marqueeRightToLeft 26s linear infinite;
         }
 
         .promo-marquee-viewport:hover .promo-marquee-track {
             animation-play-state: paused;
         }
 
-        @keyframes marqueeLeftToRight {
-            0% { transform: translateX(-50%); }
-            100% { transform: translateX(0%); }
+        @keyframes marqueeRightToLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
         }
 
         .promo-marquee-item {
@@ -234,7 +269,7 @@
 
         .promo-banner-title {
             font-family: var(--font-display);
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 800;
             color: var(--text-main);
             letter-spacing: -0.3px;
@@ -242,7 +277,7 @@
         }
 
         .promo-banner-sub {
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             color: var(--text-muted);
             margin: 0;
         }
@@ -256,13 +291,14 @@
         .promo-bottom-right {
             display: flex;
             justify-content: flex-end;
-            margin-top: 0.55rem;
+            margin-top: 0.45rem;
+            padding-right: 1.5rem;
         }
 
         .btn-promo-clean {
             background-color: var(--accent-copper);
             color: #ffffff;
-            padding: 0.52rem 1.35rem;
+            padding: 0.5rem 1.3rem;
             border-radius: 6px;
             text-decoration: none;
             font-weight: 700;
@@ -316,9 +352,9 @@
 
         .sliding-text-container {
             display: block;
-            height: 1.35em;
+            height: 1.3em;
             overflow: hidden;
-            margin-top: 0.2rem;
+            margin-top: 0.18em;
             width: 100%;
         }
 
@@ -331,8 +367,8 @@
         .slide-item {
             color: var(--accent-copper);
             font-family: var(--font-display);
-            height: 1.35em;
-            line-height: 1.35em;
+            height: 1.3em;
+            line-height: 1.3em;
             white-space: nowrap;
             display: flex;
             align-items: center;
@@ -1559,6 +1595,9 @@
         @media (max-width: 900px) {
             nav { display: none; }
             .mobile-menu-btn { display: flex; }
+            .promo-inner-layout { flex-direction: column; gap: 0.85rem; }
+            .promo-floating-visual { width: 100%; height: 140px; margin: 0; }
+            .promo-bottom-right { padding-right: 0; justify-content: center; }
             .bim-interactive-grid { grid-template-columns: 1fr; }
             .hero h1 { font-size: 1.85rem; }
             .hero-line-static { white-space: normal; }
@@ -1624,38 +1663,46 @@
         <a href="#contacto" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Contacto</span> <i data-lucide="chevron-right"></i></a>
     </div>
 
-    <!-- BANNER PROMOCIONAL PANTALLA DIGITAL (ANCHO COMPLETO SIN MARCO) -->
+    <!-- BANNER PROMOCIONAL CON IMAGEN SOBRESALIENTE + CINTA DERECHA → IZQUIERDA -->
     <div class="promo-banner-wrapper" id="promoBannerWrapper">
         <button type="button" class="promo-close-btn" onclick="cerrarBannerPromo()" title="Ocultar anuncio">
             <i data-lucide="x" style="width: 14px; height: 14px;"></i>
         </button>
 
-        <div class="promo-top-center">
-            <span class="promo-badge-pill">
-                <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i>
-                <span id="promoBadgeText">LANZAMIENTO OFICIAL</span>
-            </span>
-        </div>
+        <div class="promo-inner-layout">
+            <!-- Imagen izquierda sobresaliente (las letras corren por detrás) -->
+            <div class="promo-floating-visual" id="promoFloatingVisual"></div>
 
-        <div class="promo-marquee-viewport">
-            <div class="promo-marquee-track" id="promoMarqueeTrack">
-                <div class="promo-marquee-item">
-                    <h2 class="promo-banner-title" id="promoTitleText1">Diagnóstico BIM / CIM sin costo para tu proyecto</h2>
-                    <span class="promo-separator-dot">•</span>
-                    <p class="promo-banner-sub" id="promoSubText1">Agenda una sesión ejecutiva de 20 minutos para evaluar la viabilidad técnica y normativa de tu obra.</p>
-                    <span class="promo-separator-dot">•</span>
+            <!-- Pista de texto y controles -->
+            <div class="promo-stream-column">
+                <div class="promo-top-center">
+                    <span class="promo-badge-pill">
+                        <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i>
+                        <span id="promoBadgeText">LANZAMIENTO OFICIAL</span>
+                    </span>
                 </div>
-                <div class="promo-marquee-item" aria-hidden="true">
-                    <h2 class="promo-banner-title" id="promoTitleText2">Diagnóstico BIM / CIM sin costo para tu proyecto</h2>
-                    <span class="promo-separator-dot">•</span>
-                    <p class="promo-banner-sub" id="promoSubText2">Agenda una sesión ejecutiva de 20 minutos para evaluar la viabilidad técnica y normativa de tu obra.</p>
-                    <span class="promo-separator-dot">•</span>
+
+                <div class="promo-marquee-viewport">
+                    <div class="promo-marquee-track" id="promoMarqueeTrack">
+                        <div class="promo-marquee-item">
+                            <h2 class="promo-banner-title" id="promoTitleText1">Diagnóstico BIM / CIM sin costo para tu proyecto</h2>
+                            <span class="promo-separator-dot">•</span>
+                            <p class="promo-banner-sub" id="promoSubText1">Agenda una sesión ejecutiva de 20 minutos para evaluar la viabilidad técnica y normativa de tu obra.</p>
+                            <span class="promo-separator-dot">•</span>
+                        </div>
+                        <div class="promo-marquee-item" aria-hidden="true">
+                            <h2 class="promo-banner-title" id="promoTitleText2">Diagnóstico BIM / CIM sin costo para tu proyecto</h2>
+                            <span class="promo-separator-dot">•</span>
+                            <p class="promo-banner-sub" id="promoSubText2">Agenda una sesión ejecutiva de 20 minutos para evaluar la viabilidad técnica y normativa de tu obra.</p>
+                            <span class="promo-separator-dot">•</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="promo-bottom-right">
+                    <a href="#contacto" class="btn-promo-clean" id="promoActionBtn">Agendar Valoración</a>
                 </div>
             </div>
-        </div>
-
-        <div class="promo-bottom-right">
-            <a href="#contacto" class="btn-promo-clean" id="promoActionBtn">Agendar Valoración</a>
         </div>
     </div>
 
@@ -2383,6 +2430,7 @@
                 if (!promo || promo.activo === false) return;
 
                 const wrapper = document.getElementById('promoBannerWrapper');
+                const visualBox = document.getElementById('promoFloatingVisual');
                 const badgeText = promo.etiqueta || 'NOVEDAD';
                 const titleText = promo.titulo || '';
                 const subText = promo.subtitulo || '';
@@ -2392,6 +2440,13 @@
                 document.getElementById('promoSubText1').textContent = subText;
                 document.getElementById('promoTitleText2').textContent = titleText;
                 document.getElementById('promoSubText2').textContent = subText;
+
+                if (promo.imagenUrl && promo.imagenUrl.trim() !== '') {
+                    visualBox.style.backgroundImage = `url('${promo.imagenUrl}')`;
+                    visualBox.style.display = 'block';
+                } else {
+                    visualBox.style.display = 'none';
+                }
 
                 const btn = document.getElementById('promoActionBtn');
                 btn.textContent = promo.textoBoton || 'Agendar Valoración';

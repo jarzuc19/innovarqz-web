@@ -2,19 +2,20 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Portafolio Oficial | Arq. James Zúñiga & InnovArqZ Soluciones Integrales</title>
-    <meta name="description" content="Portafolio técnico de proyectos, consultorías BIM/CIM, diseño arquitectónico e interventoría en Colombia por Arq. James Zúñiga e InnovArqZ Soluciones Integrales S.A.S.">
-    
-    <meta property="og:title" content="Portafolio Digital | InnovArqZ Soluciones Integrales">
-    <meta property="og:description" content="Casos de estudio, consultorías e intervenciones técnicas en Arquitectura, Ingeniería y BIM/CIM.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Completo | InnovArqZ Soluciones Integrales S.A.S.</title>
+    <meta name="description" content="Catálogo completo de proyectos arquitectónicos, ingeniería estructural, metodología BIM 5D/7D, interventoría y planificación territorial CIM de InnovArqZ.">
+
+    <meta property="og:title" content="Portafolio Completo | InnovArqZ Soluciones Integrales S.A.S.">
+    <meta property="og:description" content="Explora nuestro historial de proyectos de edificación, infraestructura y consultoría BIM/CIM.">
     <meta property="og:image" content="https://www.innovarqzsas.com/assets/media/esencia-digital-innovarqz.jpg">
     <meta property="og:url" content="https://www.innovarqzsas.com/portafolio.html">
+    <meta property="og:type" content="website">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="assets/css/global.css">
     <link rel="stylesheet" href="assets/css/visor-universal.css">
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -26,7 +27,7 @@
             position: relative;
         }
 
-        /* 1. ENCABEZADO */
+        /* 1. ENCABEZADO UNIFICADO */
         header {
             position: sticky;
             top: 0;
@@ -91,485 +92,152 @@
 
         .btn-nav-link:hover { color: var(--accent-copper); }
 
-        /* 2. HERO DUAL */
-        .hero-dual-section {
-            padding: 3rem 5% 1.5rem;
-            max-width: 1250px;
+        /* 2. CABECERA DE CATÁLOGO (100% ENFOCADA EN OBRAS Y PROYECTOS) */
+        .catalog-hero {
+            padding: 3.5rem 5% 2rem;
+            max-width: 1220px;
             margin: 0 auto;
             width: 100%;
+            text-align: center;
             position: relative;
             z-index: 2;
         }
 
-        .face-selector-container {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 2.25rem;
-            width: 100%;
-        }
-
-        .face-selector-pill {
-            display: inline-flex;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(12px);
-            padding: 5px;
-            border-radius: 40px;
-            box-shadow: 0 8px 25px var(--shadow-color);
-            max-width: 100%;
-        }
-
-        .face-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            padding: 0.65rem 1.6rem;
-            border-radius: 30px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            cursor: pointer;
+        .catalog-kicker {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-        }
-
-        .face-btn.active {
-            background-color: var(--accent-copper);
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.4);
-        }
-
-        .hero-editorial-card {
-            background: transparent;
-            border: none;
-            display: grid;
-            grid-template-columns: 1.25fr 0.95fr;
-            gap: 2.5rem;
-            position: relative;
-            box-shadow: none;
-            align-items: end;
-            width: 100%;
-        }
-
-        .hero-editorial-body {
-            padding: 1rem 0 1.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            width: 100%;
-        }
-
-        .hero-brand-block {
-            display: flex;
-            flex-direction: column;
-            line-height: 1;
-            margin-bottom: 1.2rem;
-        }
-
-        .hero-brand-logo {
-            font-size: 2.95rem;
-            font-weight: 900;
-            letter-spacing: -0.8px;
-            color: var(--text-main);
-            word-break: break-word;
-        }
-
-        .hero-brand-logo span { color: var(--accent-copper); }
-
-        .hero-brand-sub {
-            font-size: 0.85rem;
+            gap: 0.45rem;
+            font-family: var(--font-display);
+            font-size: 0.78rem;
             font-weight: 800;
             letter-spacing: 2px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            margin-top: 6px;
-        }
-
-        .hero-brand-focus {
-            font-size: 0.85rem;
-            font-weight: 700;
             color: var(--accent-copper);
-            letter-spacing: 0.4px;
-            margin-top: 6px;
+            text-transform: uppercase;
+            margin-bottom: 0.55rem;
         }
 
-        .hero-desc-lead {
-            font-size: 1.02rem;
+        .catalog-hero h1 {
+            font-size: clamp(2rem, 3.5vw, 2.9rem);
+            font-weight: 900;
+            letter-spacing: -0.7px;
+            line-height: 1.18;
+            margin-bottom: 0.85rem;
+        }
+
+        .catalog-hero h1 span { color: var(--accent-copper); }
+
+        .catalog-hero p {
             color: var(--text-muted);
-            line-height: 1.65;
-            margin-bottom: 1.8rem;
-            max-width: 580px;
+            max-width: 760px;
+            margin: 0 auto 2rem;
+            font-size: 1.03rem;
+            line-height: 1.6;
         }
 
-        .hero-action-row {
-            margin-bottom: 1.8rem;
+        /* BARRA DE FILTROS & BÚSQUEDA */
+        .filters-toolbar {
+            max-width: 1220px;
+            margin: 0 auto 2.25rem;
+            padding: 0 5%;
+            width: 100%;
+            position: relative;
+            z-index: 2;
             display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .toolbar-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             gap: 1rem;
             flex-wrap: wrap;
         }
 
-        .btn-hero-profile {
-            display: inline-flex;
-            align-items: center;
+        .profile-pills-group, .category-pills-group {
+            display: flex;
             gap: 0.5rem;
-            background-color: rgba(217, 119, 6, 0.15);
-            border: 1px solid var(--accent-copper);
-            color: var(--accent-copper);
-            padding: 0.7rem 1.5rem;
-            border-radius: 8px;
-            font-size: 0.88rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.5rem 1.05rem;
+            border-radius: 22px;
+            font-size: 0.83rem;
             font-weight: 700;
-            text-decoration: none;
             cursor: pointer;
             backdrop-filter: blur(8px);
-            transition: all 0.3s ease;
+            transition: all 0.22s ease;
         }
 
-        .btn-hero-profile:hover {
+        .filter-pill:hover, .filter-pill.active {
             background-color: var(--accent-copper);
+            border-color: var(--accent-copper);
             color: #ffffff;
-            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
         }
 
-        .hero-kpi-bar {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem;
-            padding-top: 1.6rem;
-            border-top: 1px solid var(--border-color);
-            width: 100%;
-        }
-
-        .kpi-unit { display: flex; flex-direction: column; }
-
-        .kpi-number {
-            font-size: 1.75rem;
-            font-weight: 900;
-            color: var(--text-main);
-            line-height: 1.1;
-        }
-
-        .kpi-number span { color: var(--accent-copper); }
-
-        .kpi-label {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-top: 3px;
-        }
-
-        /* ÁREA VISUAL HERO */
-        .hero-editorial-visual {
-            position: relative;
-            background: transparent;
+        .catalog-search-box {
             display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            overflow: hidden;
-            border: none;
-            height: 490px;
-            min-height: 490px;
-            width: 100%;
-        }
-
-        .hero-portrait-img {
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            height: 100%;
-            max-width: 450px;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-            z-index: 2;
-            filter: drop-shadow(0 20px 35px rgba(0,0,0,0.6));
-        }
-
-        .hero-visual-media {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
-            border-radius: 16px;
+            align-items: center;
+            background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            position: relative;
-            z-index: 2;
-            display: block;
-            box-shadow: 0 15px 35px var(--shadow-color);
+            border-radius: 10px;
+            padding: 0.45rem 0.9rem;
+            min-width: 280px;
+            flex: 1;
+            max-width: 380px;
+            backdrop-filter: blur(8px);
         }
 
-        .hero-visual-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 80px;
-            background: linear-gradient(180deg, transparent 0%, var(--bg-dark) 100%);
-            pointer-events: none;
-            z-index: 3;
+        .catalog-search-box:focus-within {
+            border-color: var(--accent-copper);
         }
 
-        /* 3. HABILIDADES TÉCNICAS */
-        .skills-section-wrapper {
-            max-width: 1250px;
-            margin: 1.5rem auto 2.5rem;
+        .catalog-search-box i {
+            color: var(--accent-copper);
+            margin-right: 0.55rem;
+            flex-shrink: 0;
+        }
+
+        .catalog-search-box input {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 0.88rem;
+            width: 100%;
+            outline: none;
+        }
+
+        .catalog-search-box input::placeholder { color: var(--text-muted); }
+
+        .results-counter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+
+        /* 3. GRILLA DE PROYECTOS */
+        .projects-grid-section {
+            max-width: 1220px;
+            margin: 0 auto 4.5rem;
             padding: 0 5%;
             width: 100%;
             position: relative;
             z-index: 2;
         }
 
-        .skills-card-container {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(12px);
-            border-radius: 16px;
-            padding: 1.85rem 2.25rem;
-            box-shadow: 0 14px 32px var(--shadow-color);
-        }
-
-        .skills-header-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .skills-main-title {
-            font-family: var(--font-display);
-            font-size: 1.2rem;
-            font-weight: 800;
-            letter-spacing: -0.3px;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .skills-grid-3cols {
+        .projects-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem 2.5rem;
-        }
-
-        .skill-item {
-            display: flex;
-            flex-direction: column;
-            gap: 0.45rem;
-        }
-
-        .skill-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .skill-percent {
-            color: var(--accent-copper);
-            font-weight: 800;
-            font-size: 0.82rem;
-        }
-
-        .skill-bar-track {
-            height: 7px;
-            background-color: var(--skill-bg);
-            border-radius: 10px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .skill-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #b45309, var(--accent-copper));
-            border-radius: 10px;
-            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        /* 4. LÍNEA DE TIEMPO */
-        .timeline-container {
-            margin: 1.5rem 0 2rem;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            z-index: 2;
-        }
-
-        .timeline-track-line {
-            position: absolute;
-            top: 50%; left: 5%; right: 5%;
-            height: 2px;
-            background-color: var(--border-color);
-            z-index: 1;
-            transform: translateY(-50%);
-        }
-
-        .timeline-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            width: 100%;
-            max-width: 720px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .timeline-fixed-node { flex-shrink: 0; }
-
-        .timeline-nav-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(8px);
-            color: var(--text-main);
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: all 0.3s ease;
-        }
-
-        .timeline-nav-btn:hover {
-            background-color: var(--accent-copper);
-            border-color: var(--accent-copper);
-            color: #fff;
-        }
-
-        .timeline-viewport {
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            width: calc(5 * 95px);
-            max-width: 100%;
-        }
-
-        .timeline-viewport::-webkit-scrollbar { display: none; }
-        .timeline-track-inner { display: flex; gap: 0.6rem; }
-        .timeline-track-inner .time-node { flex-shrink: 0; width: 85px; justify-content: center; }
-
-        .time-node {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(8px);
-            color: var(--text-muted);
-            padding: 0.42rem 0.85rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .time-node:hover, .time-node.active {
-            border-color: var(--accent-copper);
-            color: var(--text-main);
-            background-color: rgba(217, 119, 6, 0.16);
-            box-shadow: 0 0 12px rgba(217, 119, 6, 0.28);
-        }
-
-        .time-node.active .node-dot { background-color: var(--accent-copper); }
-
-        .node-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--border-strong);
-            transition: background-color 0.3s;
-        }
-
-        /* 5. BUSCADOR, CATEGORÍAS Y RETÍCULA */
-        .portfolio-main-area {
-            padding: 1rem 5% 4.5rem;
-            max-width: 1250px;
-            margin: 0 auto;
-            width: 100%;
-            flex-grow: 1;
-            position: relative;
-            z-index: 2;
-        }
-
-        .search-pill-wrapper {
-            display: flex;
-            align-items: center;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(10px);
-            border-radius: 30px;
-            padding: 0.6rem 1.3rem;
-            box-shadow: 0 8px 25px var(--shadow-color);
-            transition: border-color 0.25s, box-shadow 0.25s;
-        }
-
-        .search-pill-wrapper:focus-within {
-            border-color: var(--accent-copper);
-            box-shadow: 0 0 18px rgba(217, 119, 6, 0.22);
-        }
-
-        .search-pill-wrapper input {
-            background: transparent;
-            border: none;
-            outline: none;
-            color: var(--text-main);
-            font-size: 0.92rem;
-            width: 100%;
-            margin-left: 0.6rem;
-        }
-
-        .category-filter-pills {
-            display: flex;
-            gap: 0.55rem;
-            flex-wrap: wrap;
-        }
-
-        .cat-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(8px);
-            color: var(--text-muted);
-            padding: 0.48rem 1.15rem;
-            border-radius: 20px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .cat-btn.active, .cat-btn:hover {
-            background-color: var(--accent-copper);
-            color: #ffffff;
-            border-color: var(--accent-copper);
-        }
-
-        /* RETÍCULA 3x3 */
-        .projects-grid-3x3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            min-height: 480px;
-            width: 100%;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.85rem;
         }
 
         .project-card {
@@ -580,374 +248,214 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            cursor: pointer;
-            box-shadow: 0 12px 28px var(--shadow-color);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-            width: 100%;
+            box-shadow: 0 14px 34px var(--shadow-color);
+            transition: transform 0.3s ease, border-color 0.3s ease;
         }
 
         .project-card:hover {
             transform: translateY(-5px);
             border-color: var(--accent-copper);
-            box-shadow: 0 18px 38px rgba(217, 119, 6, 0.22);
         }
 
-        .card-cover-container {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 10;
+        .project-cover {
+            height: 220px;
             background-color: var(--bg-dark);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
             overflow: hidden;
         }
 
-        .card-cover-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
+        .project-cover::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11,17,32,0.08) 0%, rgba(11,17,32,0.58) 100%);
         }
 
-        .project-card:hover .card-cover-img { transform: scale(1.06); }
-
-        .card-placeholder-box {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent-copper);
-            opacity: 0.5;
-            background: linear-gradient(135deg, var(--bg-card-solid), var(--bg-dark));
-        }
-
-        .card-year-badge {
+        .project-year-badge {
             position: absolute;
             top: 12px;
-            right: 12px;
-            background: rgba(11, 17, 32, 0.85);
+            left: 12px;
+            z-index: 2;
+            background-color: rgba(15, 23, 42, 0.85);
             border: 1px solid var(--border-color);
             color: var(--accent-copper);
-            font-size: 0.72rem;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
             font-weight: 800;
-            padding: 3px 9px;
+            padding: 0.25rem 0.65rem;
             border-radius: 6px;
             backdrop-filter: blur(6px);
         }
 
-        .card-body {
-            padding: 1.4rem 1.45rem 1.55rem;
+        .project-featured-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            background-color: var(--accent-copper);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.24rem 0.62rem;
+            border-radius: 6px;
+        }
+
+        .project-body {
+            padding: 1.45rem 1.55rem;
             display: flex;
             flex-direction: column;
-            flex-grow: 1;
             justify-content: space-between;
+            flex: 1;
         }
 
-        .card-meta-tags {
-            display: flex;
-            gap: 0.4rem;
-            flex-wrap: wrap;
-            margin-bottom: 0.65rem;
-        }
-
-        .meta-tag {
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 4px;
-            background-color: rgba(217, 119, 6, 0.14);
-            color: var(--accent-copper);
-        }
-
-        .card-title {
-            font-family: var(--font-display);
-            font-size: 1.18rem;
+        .project-cat-label {
+            font-size: 0.74rem;
             font-weight: 800;
-            line-height: 1.3;
-            color: var(--text-main);
-            margin-bottom: 0.45rem;
+            color: var(--accent-copper);
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 0.4rem;
         }
 
-        .card-subtitle {
-            font-size: 0.84rem;
+        .project-body h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.3;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-subtitle {
+            font-size: 0.86rem;
             color: var(--text-muted);
-            line-height: 1.45;
-            margin-bottom: 1.25rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
 
-        .card-footer-action {
+        .project-tags-row {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 0.85rem;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--accent-copper);
-        }
-
-        /* 6. PAGINACIÓN NUMÉRICA */
-        .pagination-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 0.5rem;
-            margin-top: 3.5rem;
-            width: 100%;
-        }
-
-        .page-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(8px);
-            color: var(--text-main);
-            min-width: 40px;
-            height: 40px;
-            padding: 0 0.8rem;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.25s ease;
-        }
-
-        .page-btn:hover:not(:disabled) {
-            border-color: var(--accent-copper);
-            color: var(--accent-copper);
-        }
-
-        .page-btn.active {
-            background-color: var(--accent-copper);
-            border-color: var(--accent-copper);
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
-        }
-
-        .page-btn:disabled {
-            opacity: 0.35;
-            cursor: not-allowed;
-        }
-
-        /* 7. BANNER DE CONVERSIÓN CTA */
-        .cta-banner-container {
-            padding: 0 5%;
-            margin-bottom: 4.5rem;
-            max-width: 1250px;
-            margin-left: auto;
-            margin-right: auto;
-            width: 100%;
-            position: relative;
-            z-index: 2;
-        }
-
-        .cta-banner-box {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(12px);
-            border-radius: 16px;
-            padding: 2.5rem 2.75rem;
-            display: grid;
-            grid-template-columns: 1.1fr auto 1.3fr;
-            gap: 2.5rem;
-            align-items: center;
-            box-shadow: 0 18px 40px var(--shadow-color);
-            width: 100%;
-        }
-
-        .cta-left h3 {
-            font-size: 1.85rem;
-            font-weight: 900;
-            color: var(--text-main);
-            letter-spacing: -0.5px;
-            line-height: 1.2;
-        }
-
-        .cta-left h3 span { color: var(--accent-copper); }
-
-        .cta-left p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-top: 0.5rem;
-        }
-
-        .cta-divider {
-            width: 1px;
-            height: 100%;
-            min-height: 80px;
-            background-color: var(--border-color);
-        }
-
-        .cta-right {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            width: 100%;
-        }
-
-        .cta-btn-row-single {
-            display: flex;
-            gap: 0.8rem;
-            flex-wrap: nowrap;
-            justify-content: flex-end;
-            align-items: center;
-            width: 100%;
-        }
-
-        .btn-cta-action {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.8rem 1.4rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.88rem;
-            cursor: pointer;
-            border: none;
-            white-space: nowrap;
-            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
-        }
-
-        .btn-cta-action:hover { transform: translateY(-2px); }
-
-        .btn-cta-whatsapp {
-            background-color: var(--whatsapp-color);
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
-        }
-        .btn-cta-whatsapp:hover { background-color: #1da851; }
-
-        .btn-cta-email {
-            background-color: var(--accent-copper);
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
-        }
-        .btn-cta-email:hover { background-color: var(--accent-copper-hover); }
-
-        .btn-cta-share {
-            background-color: var(--bg-dark);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-        }
-        .btn-cta-share:hover {
-            border-color: var(--accent-copper);
-            color: var(--accent-copper);
-        }
-
-        /* 8. PIE DE PÁGINA */
-        footer {
-            padding: 3rem 5% 2.5rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            position: relative;
-            z-index: 2;
-            width: 100%;
-        }
-
-        .footer-grid {
-            max-width: 1250px;
-            margin: 0 auto 2.5rem;
-            display: grid;
-            grid-template-columns: 1.3fr 1fr 1fr;
-            gap: 3rem;
-            width: 100%;
-        }
-
-        .footer-col strong {
-            color: var(--text-main);
-            font-size: 0.95rem;
-            display: block;
-            margin-bottom: 0.6rem;
-        }
-
-        .footer-col p { line-height: 1.6; }
-
-        .footer-col a {
-            color: var(--accent-copper);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .footer-bottom-bar {
-            max-width: 1250px;
-            margin: 0 auto;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.78rem;
-            width: 100%;
+            gap: 0.4rem;
             flex-wrap: wrap;
-            gap: 0.75rem;
+            margin-bottom: 1.25rem;
         }
 
-        /* 9. GALERÍA INTERNA DE MODAL */
+        .tag {
+            background-color: rgba(217, 119, 6, 0.14);
+            color: var(--accent-copper);
+            font-size: 0.72rem;
+            padding: 0.18rem 0.55rem;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* MODALES */
+        .modal-header { margin-bottom: 1.5rem; }
+        .modal-header h3 { font-size: 1.75rem; margin-bottom: 0.25rem; color: var(--text-main); }
+        .modal-subtitle { color: var(--accent-copper); font-weight: 600; font-size: 1.02rem; margin-bottom: 0.75rem; }
+
+        .modal-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
         .modal-gallery-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 1.25rem;
-            margin: 1.25rem 0 1.75rem;
+            margin-bottom: 2rem;
         }
 
         .gallery-item {
-            height: 200px;
+            height: 220px;
             background-color: var(--bg-dark);
             border-radius: 10px;
             border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            padding: 0.75rem;
             background-size: cover;
             background-position: center;
-            position: relative;
             cursor: pointer;
+            position: relative;
             overflow: hidden;
-            display: flex;
-            align-items: flex-end;
-            padding: 0.75rem;
-            transition: transform 0.25s, border-color 0.25s;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .gallery-item:hover {
             transform: translateY(-3px);
             border-color: var(--accent-copper);
+            box-shadow: 0 10px 25px rgba(217, 119, 6, 0.25);
         }
 
         .gallery-item::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(15,23,42,0.1) 0%, rgba(15,23,42,0.85) 100%);
+            background: linear-gradient(180deg, rgba(15,23,42,0.1) 0%, rgba(15,23,42,0.88) 100%);
             z-index: 1;
         }
 
-        .gallery-badge {
+        .gallery-item-badge {
             position: relative;
             z-index: 2;
             background: var(--bg-card-solid);
             border: 1px solid var(--border-color);
-            padding: 4px 9px;
+            padding: 5px 10px;
             border-radius: 6px;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            color: var(--text-main);
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
+            color: var(--text-main);
+            max-width: 100%;
+            line-height: 1.3;
         }
 
-        /* Modal Compartir con QR */
+        .gallery-item-zoom-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 2;
+            background: rgba(217, 119, 6, 0.9);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-item-zoom-icon { opacity: 1; transform: scale(1); }
+
+        .modal-description { color: var(--text-muted); font-size: 0.96rem; line-height: 1.7; }
+        .modal-description h5 { color: var(--text-main); font-size: 1.08rem; margin: 1.25rem 0 0.5rem; }
+
         .share-card-preview {
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            overflow: hidden;
             margin: 1.25rem 0;
             background-color: var(--bg-dark);
             display: flex;
@@ -963,22 +471,9 @@
             padding: 6px;
             border-radius: 8px;
             flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
-        .share-qr-box img {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .share-card-info {
-            min-width: 0;
-            flex: 1;
-        }
-
+        .share-qr-box img { width: 100%; height: 100%; display: block; }
         .share-card-info h4 { font-size: 1.05rem; color: var(--text-main); margin-bottom: 0.3rem; }
         .share-card-info p { font-size: 0.8rem; color: var(--text-muted); word-break: break-all; }
 
@@ -996,73 +491,94 @@
             margin-top: 1rem;
         }
 
-        /* =========================================================
-           RESPONSIVE Y COMPACTACIÓN MÓVIL
-           ========================================================= */
-        @media (max-width: 1024px) {
-            .hero-editorial-card { grid-template-columns: 1fr; }
-            .hero-editorial-visual { height: 440px; min-height: 440px; }
-            .skills-grid-3cols { grid-template-columns: repeat(2, 1fr); }
-            .projects-grid-3x3 { grid-template-columns: repeat(2, 1fr); }
-            .cta-banner-box { grid-template-columns: 1fr; gap: 1.5rem; }
-            .cta-divider { display: none; }
-            .cta-right { align-items: flex-start; }
-            .cta-btn-row-single { justify-content: flex-start; flex-wrap: wrap; }
-            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+        /* BANNER CTA Y FOOTER */
+        .cta-banner-container {
+            padding: 0 5% 4rem;
+            max-width: 1220px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
         }
+
+        .cta-banner-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 2.35rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            box-shadow: 0 18px 40px var(--shadow-color);
+        }
+
+        .cta-banner-box h3 {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        .cta-banner-box h3 span { color: var(--accent-copper); }
+        .cta-banner-box p { color: var(--text-muted); font-size: 0.94rem; margin-top: 0.35rem; }
+
+        .cta-actions-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.78rem 1.35rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        .btn-cta-action:hover { transform: translateY(-2px); }
+        .btn-cta-whatsapp { background-color: var(--whatsapp-color); color: #ffffff; }
+        .btn-cta-email { background-color: var(--accent-copper); color: #ffffff; }
+        .btn-cta-share { background-color: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); }
+
+        footer {
+            padding: 2.75rem 5% 2.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer a { color: var(--accent-copper); text-decoration: none; font-weight: 600; }
 
         @media (max-width: 768px) {
             header { padding: 0.75rem 4%; }
             .brand-title { font-size: 1.35rem; }
-            .header-actions { gap: 0.75rem; }
-            .btn-nav-link { font-size: 0.8rem; gap: 0.35rem; }
-            .hero-dual-section { padding: 1.8rem 4% 1rem; }
-            .face-btn { padding: 0.55rem 1rem; font-size: 0.8rem; }
-            .hero-brand-logo { font-size: 2.15rem; }
-            .hero-editorial-visual { height: 400px; min-height: 400px; }
-            .hero-portrait-img { max-width: 100%; height: 100%; object-position: center top; }
-            .skills-card-container { padding: 1.4rem 1.35rem; }
-            .skills-grid-3cols { grid-template-columns: 1fr; gap: 1.2rem; }
-            .projects-grid-3x3 { grid-template-columns: 1fr; }
+            .header-actions { gap: 0.7rem; }
+            .btn-nav-link { font-size: 0.8rem; }
+            .projects-grid { grid-template-columns: 1fr; }
             .modal-gallery-grid { grid-template-columns: 1fr; }
-            .cta-banner-box { padding: 1.75rem 1.5rem; }
-            .cta-btn-row-single { flex-direction: column; width: 100%; }
-            .btn-cta-action { width: 100%; justify-content: center; }
+            .catalog-search-box { max-width: 100%; }
             .share-card-preview { flex-direction: column; text-align: center; }
-        }
-
-        @media (max-width: 480px) {
-            header { padding: 0.65rem 3.5%; }
-            .brand-title { font-size: 1.22rem; }
-            .brand-subtitle { font-size: 0.55rem; letter-spacing: 1.2px; }
-            .header-actions { gap: 0.5rem; }
-            .btn-nav-link { font-size: 0.75rem; padding: 0.3rem 0.4rem; }
-            .theme-toggle-btn { width: 34px; height: 34px; }
-            .face-selector-pill { width: 100%; justify-content: space-between; }
-            .face-btn { padding: 0.5rem 0.65rem; font-size: 0.74rem; flex: 1; }
-            .hero-brand-logo { font-size: 1.8rem; letter-spacing: -0.5px; }
-            .hero-desc-lead { font-size: 0.92rem; }
-            .hero-kpi-bar { gap: 0.6rem; }
-            .kpi-number { font-size: 1.35rem; }
-            .kpi-label { font-size: 0.62rem; }
-            .hero-editorial-visual { height: 360px; min-height: 360px; }
-            .hero-portrait-img { max-width: 100%; height: 100%; }
-            .portfolio-main-area { padding: 1rem 3.5% 3.5rem; }
-            .search-pill-wrapper { padding: 0.45rem 1rem; }
-            .category-filter-pills { justify-content: center; }
-            .cat-btn { font-size: 0.76rem; padding: 0.4rem 0.85rem; }
-            .cta-banner-container { padding: 0 3.5%; }
-            .cta-left h3 { font-size: 1.5rem; }
-            .modal-content { padding: 1.75rem 1.2rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- LIENZO VECTORIAL CONTINUO ÚNICO -->
     <div class="unified-ambient-bg" aria-hidden="true"></div>
 
-    <!-- 1. ENCABEZADO OFICIAL -->
+    <!-- 1. ENCABEZADO UNIFICADO -->
     <header>
         <a href="index.html" class="brand-logo">
             <div class="brand-title">Innov<span>ArqZ</span></div>
@@ -1075,8 +591,13 @@
                 <span>Sitio Principal</span>
             </a>
 
-            <button type="button" class="btn-nav-link" onclick="openCvModal()" title="Consultar Hoja de Vida Completa">
-                <i data-lucide="file-text" style="width: 16px; height: 16px; color: var(--accent-copper);"></i>
+            <a href="nosotros.html" class="btn-nav-link" title="Identidad Corporativa y Equipo">
+                <i data-lucide="compass" style="width: 16px; height: 16px; color: var(--accent-copper);"></i>
+                <span>Nosotros ↗</span>
+            </a>
+
+            <button type="button" class="btn-nav-link" onclick="openCvModal()" title="Consultar Hoja de Vida Técnica">
+                <i data-lucide="file-text" style="width: 16px; height: 16px;"></i>
                 <span>Hoja de Vida</span>
             </button>
 
@@ -1086,280 +607,131 @@
         </div>
     </header>
 
-    <!-- 2. HERO DUAL -->
-    <section class="hero-dual-section">
-        <div class="face-selector-container">
-            <div class="face-selector-pill">
-                <button type="button" class="face-btn active" id="btnFaceIndep" onclick="switchPerspective('indep')">
-                    <i data-lucide="user" style="width: 15px; height: 15px;"></i>
-                    <span>Arq. James Zúñiga</span>
-                </button>
-                <button type="button" class="face-btn" id="btnFaceCorp" onclick="switchPerspective('corp')">
-                    <i data-lucide="building-2" style="width: 15px; height: 15px;"></i>
-                    <span>Firma Empresarial</span>
-                </button>
-            </div>
+    <!-- 2. CABECERA DE CATÁLOGO (ENFOQUE 100% PROYECTOS) -->
+    <section class="catalog-hero">
+        <div class="catalog-kicker">
+            <i data-lucide="layers" style="width: 15px; height: 15px;"></i>
+            <span>Archivo Técnico & Casos de Estudio</span>
         </div>
-
-        <div class="hero-editorial-card">
-            <div class="hero-editorial-body">
-                <div id="heroIdentityBlock"></div>
-                <p class="hero-desc-lead" id="heroDesc"></p>
-                <div class="hero-action-row" id="heroActionRow"></div>
-                <div class="hero-kpi-bar" id="heroKpiArea"></div>
-            </div>
-
-            <div class="hero-editorial-visual" id="heroVisualContainer"></div>
-        </div>
+        <h1>Portafolio Integral de <span>Proyectos y Consultoría</span></h1>
+        <p>
+            Explora nuestras intervenciones en diseño arquitectónico, modelado BIM 3D–7D, planificación territorial CIM, interventoría y estructuración de infraestructura bajo estándares internacionales.
+        </p>
     </section>
 
-    <!-- 3. MATRIZ DE COMPETENCIAS Y HABILIDADES -->
-    <section class="skills-section-wrapper" id="skillsSection">
-        <div class="skills-card-container">
-            <div class="skills-header-row">
-                <div class="skills-main-title">
-                    <i data-lucide="layers" style="width: 18px; height: 18px; color: var(--accent-copper);"></i>
-                    <span>Competencias & Habilidades Clave</span>
-                </div>
-                <span style="font-size: 0.78rem; font-weight: 700; color: var(--accent-copper); letter-spacing: 0.5px;">ESTÁNDAR BIM / ISO 19650</span>
+    <!-- FILTROS Y BÚSQUEDA -->
+    <div class="filters-toolbar">
+        <div class="toolbar-top-row">
+            <div class="profile-pills-group" id="profileFilters">
+                <button type="button" class="filter-pill active" data-profile="todos" onclick="setProfileFilter('todos', this)">Todos los Proyectos</button>
+                <button type="button" class="filter-pill" data-profile="empresarial" onclick="setProfileFilter('empresarial', this)">Firma Empresarial</button>
+                <button type="button" class="filter-pill" data-profile="personal" onclick="setProfileFilter('personal', this)">Dirección Técnica (Arq. J. Zúñiga)</button>
             </div>
 
-            <div class="skills-grid-3cols">
-                <div class="skill-item">
-                    <div class="skill-meta">
-                        <span>Coordinación y Gestión BIM (3D, 4D, 5D)</span>
-                        <span class="skill-percent">95%</span>
-                    </div>
-                    <div class="skill-bar-track">
-                        <div class="skill-bar-fill" data-progress="95"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-meta">
-                        <span>Control Financiero, APUs y Cantidades</span>
-                        <span class="skill-percent">90%</span>
-                    </div>
-                    <div class="skill-bar-track">
-                        <div class="skill-bar-fill" data-progress="90"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-meta">
-                        <span>Residencia y Dirección de Obra</span>
-                        <span class="skill-percent">88%</span>
-                    </div>
-                    <div class="skill-bar-track">
-                        <div class="skill-bar-fill" data-progress="88"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-meta">
-                        <span>Gestión del Riesgo de Desastres</span>
-                        <span class="skill-percent">82%</span>
-                    </div>
-                    <div class="skill-bar-track">
-                        <div class="skill-bar-fill" data-progress="82"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-meta">
-                        <span>Estructuración Ordenamiento Territorial</span>
-                        <span class="skill-percent">85%</span>
-                    </div>
-                    <div class="skill-bar-track">
-                        <div class="skill-bar-fill" data-progress="85"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-meta">
-                        <span>Concertación Intercultural y Gestión Social</span>
-                        <span class="skill-percent">85%</span>
-                    </div>
-                    <div class="skill-bar-track">
-                        <div class="skill-bar-fill" data-progress="85"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. ÁREA PRINCIPAL DEL PORTAFOLIO -->
-    <main class="portfolio-main-area">
-        <div style="display: flex; justify-content: center; margin-bottom: 1.5rem; width: 100%;">
-            <div class="search-pill-wrapper" style="max-width: 620px; width: 100%;">
-                <i data-lucide="search" style="width: 18px; height: 18px; color: var(--accent-copper);"></i>
-                <input type="text" id="filterSearchInput" placeholder="Buscar por proyecto, alcance, software o norma..." oninput="handleSearchInput()">
+            <div class="catalog-search-box">
+                <i data-lucide="search" style="width: 17px; height: 17px;"></i>
+                <input type="text" id="catalogSearchInput" placeholder="Filtrar por nombre, normativa, software o año..." oninput="aplicarFiltros()">
             </div>
         </div>
 
-        <div class="timeline-container">
-            <div class="timeline-track-line"></div>
-            <div class="timeline-wrapper">
-                <div class="timeline-fixed-node">
-                    <div class="time-node active" id="yearNodeAll" onclick="filterYear('all', this)">
-                        <span class="node-dot"></span><span>Todos</span>
-                    </div>
-                </div>
-
-                <button class="timeline-nav-btn" onclick="scrollTimeline('left')" type="button" aria-label="Año anterior">
-                    <i data-lucide="chevron-left" style="width: 16px; height: 16px;"></i>
-                </button>
-
-                <div class="timeline-viewport" id="timelineViewport">
-                    <div class="timeline-track-inner" id="timelineTrackInner"></div>
-                </div>
-
-                <button class="timeline-nav-btn" onclick="scrollTimeline('right')" type="button" aria-label="Año siguiente">
-                    <i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i>
-                </button>
-            </div>
+        <div class="category-pills-group" id="categoryFilters">
+            <button type="button" class="filter-pill active" data-cat="todas" onclick="setCategoryFilter('todas', this)">Todas las Líneas</button>
+            <button type="button" class="filter-pill" data-cat="bim" onclick="setCategoryFilter('bim', this)">Diseño & BIM</button>
+            <button type="button" class="filter-pill" data-cat="obra" onclick="setCategoryFilter('obra', this)">Infraestructura & Obra</button>
+            <button type="button" class="filter-pill" data-cat="interventoria" onclick="setCategoryFilter('interventoria', this)">Interventoría</button>
+            <button type="button" class="filter-pill" data-cat="cim" onclick="setCategoryFilter('cim', this)">Planificación Urbana (CIM)</button>
         </div>
 
-        <div style="display: flex; justify-content: center; margin-bottom: 2.5rem; width: 100%;">
-            <div class="category-filter-pills" id="categoryFilterPills">
-                <button type="button" class="cat-btn active" onclick="setCategoryFilter('all', this)">Todos</button>
-                <button type="button" class="cat-btn" onclick="setCategoryFilter('bim', this)">Diseño & BIM</button>
-                <button type="button" class="cat-btn" onclick="setCategoryFilter('obra', this)">Infraestructura & Obra</button>
-                <button type="button" class="cat-btn" onclick="setCategoryFilter('interventoria', this)">Interventoría</button>
-                <button type="button" class="cat-btn" onclick="setCategoryFilter('cim', this)">Planificación Urbana (CIM)</button>
-            </div>
+        <div class="results-counter-bar">
+            <span id="catalogCountLabel">Mostrando proyectos...</span>
+            <span>Ordenado cronológicamente (más recientes primero)</span>
         </div>
+    </div>
 
-        <div class="projects-grid-3x3" id="projectsGrid"></div>
-        <div class="pagination-container" id="paginationBar"></div>
+    <!-- 3. GRILLA DE PROYECTOS -->
+    <main class="projects-grid-section">
+        <div class="projects-grid" id="projectsGrid"></div>
     </main>
 
-    <!-- 5. BANNER DE CONVERSIÓN CTA -->
+    <!-- BANNER CTA -->
     <div class="cta-banner-container" id="ctaBannerSection">
         <div class="cta-banner-box">
-            <div class="cta-left">
-                <h3>Háblame de tu próximo <span>proyecto</span></h3>
-                <p>Disponible para estructuración BIM, consultorías técnicas y coordinación interdisciplinaria de obra.</p>
+            <div>
+                <h3>¿Requieres respaldo técnico para tu <span>próximo proyecto</span>?</h3>
+                <p>Estructuración BIM/CIM, coordinación interdisciplinaria, interventoría y presupuestos 5D.</p>
             </div>
-            <div class="cta-divider"></div>
-            <div class="cta-right">
-                <div class="cta-btn-row-single">
-                    <a href="https://wa.me/573158505885?text=Hola,%20deseo%20solicitar%20información%20sobre%20el%20portafolio%20técnico" target="_blank" class="btn-cta-action btn-cta-whatsapp">
-                        <i data-lucide="message-square" style="width: 16px; height: 16px;"></i> WhatsApp
-                    </a>
-                    <a href="mailto:gerenciabim@innovarqzsas.com?subject=Solicitud%20de%20Cotización%20Técnica%20-%20Portafolio" class="btn-cta-action btn-cta-email">
-                        <i data-lucide="mail" style="width: 16px; height: 16px;"></i> Cotizar por Email
-                    </a>
-                    <button type="button" onclick="ejecutarCompartir()" class="btn-cta-action btn-cta-share" title="Compartir Portafolio">
-                        <i data-lucide="share-2" style="width: 16px; height: 16px;"></i> Compartir
-                    </button>
-                </div>
+            <div class="cta-actions-row">
+                <a href="https://wa.me/573158505885?text=Hola,%20deseo%20solicitar%20información%20sobre%20los%20proyectos%20de%20InnovArqZ" target="_blank" class="btn-cta-action btn-cta-whatsapp">
+                    <i data-lucide="message-square" style="width: 16px; height: 16px;"></i> WhatsApp
+                </a>
+                <a href="mailto:gerenciabim@innovarqzsas.com?subject=Consulta%20de%20Portafolio%20-%20InnovArqZ" class="btn-cta-action btn-cta-email">
+                    <i data-lucide="mail" style="width: 16px; height: 16px;"></i> Cotizar por Email
+                </a>
+                <button type="button" onclick="ejecutarCompartir()" class="btn-cta-action btn-cta-share">
+                    <i data-lucide="share-2" style="width: 16px; height: 16px;"></i> Compartir
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- 6. BOTONES FLOTANTES UNIFICADOS (ORDEN: WHATSAPP -> COTIZAR -> COMPARTIR) -->
+    <!-- BOTONES FLOTANTES UNIFICADOS -->
     <div class="floating-actions" id="fabFloatingBar">
-        <a href="https://wa.me/573158505885?text=Hola,%20deseo%20solicitar%20información%20sobre%20el%20portafolio%20técnico" target="_blank" class="fab-btn fab-whatsapp" title="WhatsApp Directo" aria-label="WhatsApp">
+        <a href="https://wa.me/573158505885?text=Hola,%20deseo%20solicitar%20información%20sobre%20InnovArqZ" target="_blank" class="fab-btn fab-whatsapp" title="WhatsApp Directo">
             <i data-lucide="message-square"></i>
             <span class="fab-tooltip">WhatsApp</span>
         </a>
-        <a href="mailto:gerenciabim@innovarqzsas.com?subject=Solicitud%20de%20Cotización%20Técnica%20-%20Portafolio" class="fab-btn fab-contact" title="Enviar Correo a Gerencia" aria-label="Cotizar">
+        <a href="mailto:gerenciabim@innovarqzsas.com" class="fab-btn fab-contact" title="Enviar Correo">
             <i data-lucide="mail"></i>
             <span class="fab-tooltip">Cotizar</span>
         </a>
-        <button type="button" onclick="ejecutarCompartir()" class="fab-btn fab-share" title="Compartir Enlace" aria-label="Compartir">
+        <button type="button" onclick="ejecutarCompartir()" class="fab-btn fab-share" title="Compartir Portafolio">
             <i data-lucide="share-2"></i>
             <span class="fab-tooltip">Compartir</span>
         </button>
     </div>
 
-    <!-- 7. PIE DE PÁGINA -->
     <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <strong>InnovArqZ Soluciones Integrales</strong>
-                <p style="font-style: italic; margin-bottom: 0.4rem;">"Construimos juntos el valor de tus espacios de principio a fin"</p>
-                <p><a href="https://www.innovarqzsas.com" target="_blank">www.innovarqzsas.com</a></p>
-            </div>
-
-            <div class="footer-col">
-                <strong>Dirección Técnica</strong>
-                <p>Arq. James Ramiro Zúñiga Caipe</p>
-                <p>M.P CPNAA No: A137812026-1122783013</p>
-                <p>buildingSMART Certified</p>
-            </div>
-
-            <div class="footer-col">
-                <strong>Contacto Oficial</strong>
-                <p>Email: <a href="mailto:gerenciabim@innovarqzsas.com">gerenciabim@innovarqzsas.com</a></p>
-                <p>WhatsApp: (+57) 315 850 5885</p>
-                <p>Ricaurte, Nariño — Colombia</p>
-            </div>
-        </div>
-
-        <div class="footer-bottom-bar">
-            <span>&copy; 2026 InnovArqZ Soluciones Integrales S.A.S. Todos los derechos reservados.</span>
-            <span>Portafolio Digital V2.0 • Metodología BIM/CIM</span>
-        </div>
+        <p><strong>InnovArqZ Soluciones Integrales S.A.S.</strong> • Ricaurte, Nariño — Colombia</p>
+        <p style="margin-top: 0.4rem;"><a href="index.html">Inicio</a> • <a href="nosotros.html">Nosotros</a> • <a href="mailto:gerenciabim@innovarqzsas.com">gerenciabim@innovarqzsas.com</a></p>
     </footer>
 
-    <!-- MODAL DE PROYECTO DETALLADO CON BOTÓN INAMOVIBLE -->
+    <!-- MODAL DETALLE DE PROYECTO CON PIE DE FOTO POR ENTREGABLE -->
     <div class="modal-overlay" id="modal-portfolio">
-        <div class="modal-content" id="modalScrollContent">
-            <button type="button" class="modal-share-fixed-btn" id="btnShareProjectDirect">
+        <div class="modal-content">
+            <button type="button" class="modal-share-fixed-btn" id="btnShareModalProject">
                 <i data-lucide="share-2" style="width: 14px; height: 14px;"></i> Enlace Directo
             </button>
             <button class="modal-close" onclick="closeModal('modal-portfolio')"><i data-lucide="x"></i></button>
-            
-            <h3 id="mTitle" class="modal-title-safe" style="font-size: 1.8rem; margin-bottom: 0.3rem;">Título del Proyecto</h3>
-            <div style="color: var(--accent-copper); font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem;" id="mSubtitle">Subtítulo</div>
-            
-            <div style="display: flex; gap: 1.2rem; font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
-                <span id="mYear"><i data-lucide="calendar" style="width:14px; height:14px;"></i> 2026</span>
-                <span id="mStandard"><i data-lucide="tag" style="width:14px; height:14px;"></i> ISO 19650</span>
-                <span id="mSoftware"><i data-lucide="cpu" style="width:14px; height:14px;"></i> Autodesk Revit</span>
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title-safe">Título del Proyecto</h3>
+                <div class="modal-subtitle" id="modalSubtitle">---</div>
+                <div class="modal-meta">
+                    <span id="modalMetaYear"><i data-lucide="calendar"></i> ---</span>
+                    <span id="modalMetaStandard"><i data-lucide="tag"></i> ---</span>
+                    <span id="modalMetaSoftware"><i data-lucide="cpu"></i> ---</span>
+                </div>
             </div>
 
-            <div id="mGallerySection" style="display: none;">
-                <div class="modal-gallery-grid" id="mGalleryGrid"></div>
+            <div id="modalGallerySection" style="display: none;">
+                <h5 style="color: var(--text-main); margin-bottom: 0.75rem;">Galería de Imágenes, Planos & Entregables</h5>
+                <div class="modal-gallery-grid" id="modalGalleryGrid"></div>
             </div>
 
-            <div style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
-                <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">Alcance & Desglose Técnico</h4>
-                <p id="mScope" style="margin-bottom: 1.2rem;">---</p>
-                <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">Herramientas & Ecosistema de Modelado</h4>
-                <p id="mTools">---</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL DE PERFIL DEL DIRECTOR -->
-    <div class="modal-overlay" id="modal-perfil-director">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('modal-perfil-director')"><i data-lucide="x"></i></button>
-            <div style="margin-bottom: 1.5rem;">
-                <h3 id="dirNombre" style="font-size: 1.8rem; margin-bottom: 0.25rem;">Arq. James Ramiro Zúñiga Caipe</h3>
-                <div id="dirCargo" style="color: var(--accent-copper); font-weight: 700; font-size: 1rem; margin-bottom: 0.75rem;">Director General & Coordinador BIM / CIM</div>
-                <div id="dirCredenciales" style="display: flex; gap: 0.75rem; flex-wrap: wrap;"></div>
-            </div>
-
-            <div style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
-                <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">Perfil Ejecutivo & Dirección Técnica</h4>
-                <p id="dirBio" style="margin-bottom: 1.25rem;">---</p>
-                
-                <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">Formación Académica & Certificaciones</h4>
-                <p id="dirEducacion">---</p>
+            <div class="modal-description">
+                <h5>Alcance del Proyecto & Desglose Técnico</h5>
+                <p id="modalScope">---</p>
+                <h5>Herramientas & Ecosistema Tecnológico</h5>
+                <p id="modalTools">---</p>
             </div>
         </div>
     </div>
 
-    <!-- MODAL RESPALDO COMPARTIR CON CÓDIGO QR -->
+    <!-- MODAL COMPARTIR CON QR -->
     <div class="modal-overlay" id="modal-share">
         <div class="modal-content" style="max-width: 520px;">
             <button class="modal-close" onclick="closeModal('modal-share')"><i data-lucide="x"></i></button>
-            <div style="margin-bottom: 0.5rem;">
-                <h3 id="shareModalTitle" style="font-size: 1.5rem; margin-bottom: 0.25rem;">Compartir Portafolio</h3>
+            <div class="modal-header" style="margin-bottom: 0.5rem;">
+                <h3 id="shareModalTitle">Compartir Portafolio</h3>
                 <p style="color: var(--text-muted); font-size: 0.9rem;">Escanea el código QR o copia el enlace directo.</p>
             </div>
 
@@ -1368,7 +740,7 @@
                     <img id="shareQrImg" src="" alt="Código QR">
                 </div>
                 <div class="share-card-info">
-                    <h4 id="shareCardHeading">Portafolio Oficial | InnovArqZ</h4>
+                    <h4 id="shareCardHeading">Portafolio | InnovArqZ Soluciones Integrales S.A.S.</h4>
                     <p id="shareCardUrl">https://www.innovarqzsas.com/portafolio.html</p>
                 </div>
             </div>
@@ -1382,199 +754,210 @@
 
     <script src="assets/js/visor-universal.js"></script>
     <script>
-        let allProjects = [];
-        let filteredProjects = [];
-        let currentPerspective = 'indep';
-        let currentCategory = 'all';
-        let currentYear = 'all';
-        let searchQuery = '';
-        let directorData = null;
-        
-        const ITEMS_PER_PAGE = 9;
-        let currentPage = 1;
+        let proyectosGlobales = [];
+        let activeProfile = 'todos';
+        let activeCategory = 'todas';
         let activeModalId = null;
+
+        const nombresCategorias = {
+            'bim': 'Diseño & BIM',
+            'obra': 'Infraestructura & Obra',
+            'interventoria': 'Interventoría',
+            'cim': 'Planificación Urbana (CIM)'
+        };
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
-            const params = new URLSearchParams(window.location.search);
-            const initialMode = params.get('perfil') === 'corp' ? 'corp' : 'indep';
-            switchPerspective(initialMode);
-            fetchProjects();
-            fetchDirectorData();
-            initSkillsObserver();
+            cargarProyectos();
             initFabObserver();
         });
 
-        async function fetchDirectorData() {
-            try {
-                const res = await fetch('data/personal.json?v=' + Date.now());
-                if (!res.ok) throw new Error('No se pudo cargar data/personal.json');
-                const personal = await res.json();
-                directorData = personal.find(p => p.id === 'james-zuniga' || (p.cargo && p.cargo.includes('Director')));
-            } catch (err) {
-                console.warn('Carga de data/personal.json omitida, usando respaldo local:', err);
-                directorData = {
-                    nombre: "Arq. James Ramiro Zúñiga Caipe",
-                    cargo: "Director General & Coordinador BIM / CIM",
-                    biografia: "Arquitecto egresado de la Universidad de Nariño, con amplia experiencia técnica en metodología BIM y gestión de proyectos de infraestructura y ordenamiento territorial.",
-                    educacion: "• Arquitecto: Universidad de Nariño (Grado: Junio de 2026)\n• buildingSMART Professional Certification — Entry Level (2026)\n• Diplomado en Metodología BIM (BIM Civil) — UDENAR (2026)",
-                    credenciales: [
-                        { icono: "award", texto: "M.P CPNAA No: A137812026-1122783013" },
-                        { icono: "shield-check", texto: "buildingSMART Certified" },
-                        { icono: "map-pin", texto: "Ricaurte, Nariño" }
-                    ]
-                };
-            }
-        }
-
-        async function fetchProjects() {
+        async function cargarProyectos() {
             try {
                 const res = await fetch('data/proyectos.json?v=' + Date.now());
-                if (!res.ok) throw new Error('No se pudo cargar data/proyectos.json');
-                const rawData = await res.json();
+                if (!res.ok) throw new Error('Error cargando proyectos.json');
+                proyectosGlobales = await res.json();
+                proyectosGlobales.sort((a, b) => parseInt(b.year || 0, 10) - parseInt(a.year || 0, 10));
 
-                allProjects = Array.isArray(rawData) ? rawData : [];
-                allProjects.sort((a, b) => parseInt(b.year || 0) - parseInt(a.year || 0));
+                aplicarFiltros();
 
-                renderTimeline();
-                applyFilters();
-
-                // Deep linking: abrir proyecto directo si viene ?proyecto=id en la URL
                 const params = new URLSearchParams(window.location.search);
-                const deepProjectId = params.get('proyecto');
-                if (deepProjectId) {
-                    const targetProj = allProjects.find(p => p.id === deepProjectId);
-                    if (targetProj) {
-                        openProjectModal(targetProj.id, false);
-                    }
+                const deepId = params.get('proyecto');
+                if (deepId && proyectosGlobales.some(p => p.id === deepId)) {
+                    openPortfolioModal(deepId);
                 }
             } catch (err) {
-                console.warn('Error al cargar datos:', err);
-                document.getElementById('projectsGrid').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">No se encontraron proyectos disponibles.</p>';
+                console.warn('Error cargando portafolio:', err);
+                document.getElementById('projectsGrid').innerHTML = `<p style="color:var(--text-muted); text-align:center; grid-column:1/-1; padding:3rem;">No se pudieron cargar los proyectos en este momento.</p>`;
             }
         }
 
-        function getProjectsByPerspective() {
-            return allProjects.filter(p => {
-                const alcance = (p.alcancePerfil || 'ambos').toLowerCase();
-                if (currentPerspective === 'indep') {
-                    return alcance === 'personal' || alcance === 'ambos';
-                } else {
-                    return alcance === 'empresarial' || alcance === 'ambos';
-                }
-            });
+        function setProfileFilter(profile, btn) {
+            activeProfile = profile;
+            document.querySelectorAll('#profileFilters .filter-pill').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            aplicarFiltros();
         }
 
-        function switchPerspective(mode) {
-            currentPerspective = mode;
-            currentYear = 'all';
-            currentCategory = 'all';
-            currentPage = 1;
+        function setCategoryFilter(cat, btn) {
+            activeCategory = cat;
+            document.querySelectorAll('#categoryFilters .filter-pill').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            aplicarFiltros();
+        }
 
-            document.querySelectorAll('.cat-btn').forEach((b, idx) => {
-                if (idx === 0) b.classList.add('active');
-                else b.classList.remove('active');
+        function aplicarFiltros() {
+            const query = (document.getElementById('catalogSearchInput').value || '').toLowerCase().trim();
+
+            const filtrados = proyectosGlobales.filter(p => {
+                const alcance = p.alcancePerfil || 'ambos';
+                const matchProfile =
+                    activeProfile === 'todos' ||
+                    (activeProfile === 'empresarial' && (alcance === 'empresarial' || alcance === 'ambos')) ||
+                    (activeProfile === 'personal' && (alcance === 'personal' || alcance === 'ambos'));
+
+                const matchCat = activeCategory === 'todas' || p.category === activeCategory;
+
+                const pool = `${p.title || ''} ${p.subtitle || ''} ${p.scope || ''} ${p.standard || ''} ${p.software || ''} ${p.year || ''}`.toLowerCase();
+                const matchQuery = query === '' || pool.includes(query);
+
+                return matchProfile && matchCat && matchQuery;
             });
 
-            const btnCorp = document.getElementById('btnFaceCorp');
-            const btnIndep = document.getElementById('btnFaceIndep');
-            const idBlock = document.getElementById('heroIdentityBlock');
-            const desc = document.getElementById('heroDesc');
-            const kpiArea = document.getElementById('heroKpiArea');
-            const visualContainer = document.getElementById('heroVisualContainer');
-            const actionRow = document.getElementById('heroActionRow');
+            renderProjectsGrid(filtrados);
+        }
 
-            if (!idBlock || !desc || !kpiArea || !visualContainer || !actionRow) return;
+        function renderProjectsGrid(lista) {
+            const grid = document.getElementById('projectsGrid');
+            const label = document.getElementById('catalogCountLabel');
+            if (!grid) return;
 
-            if (mode === 'corp') {
-                if (btnCorp) btnCorp.classList.add('active');
-                if (btnIndep) btnIndep.classList.remove('active');
+            if (label) {
+                label.innerText = `Mostrando ${lista.length} de ${proyectosGlobales.length} proyecto(s)`;
+            }
 
-                idBlock.innerHTML = `
-                    <div class="hero-brand-block">
-                        <div class="hero-brand-logo">Innov<span>ArqZ</span></div>
-                        <div class="hero-brand-sub">SOLUCIONES INTEGRALES</div>
-                        <div class="hero-brand-focus">Ingeniería, Arquitectura & Metodología BIM / CIM</div>
-                    </div>
+            if (lista.length === 0) {
+                grid.innerHTML = `<p style="color:var(--text-muted); text-align:center; grid-column:1/-1; padding:3rem;">No se encontraron proyectos con los filtros seleccionados.</p>`;
+                return;
+            }
+
+            grid.innerHTML = lista.map(p => {
+                const catName = nombresCategorias[p.category] || (p.category || 'PROYECTO').toUpperCase();
+                const coverStyle = p.coverUrl ? `background-image: url('${p.coverUrl}');` : '';
+
+                return `
+                    <article class="project-card">
+                        <div class="project-cover" style="${coverStyle}" onclick="openPortfolioModal('${p.id}')">
+                            <span class="project-year-badge">${p.year || '2026'}</span>
+                            ${p.destacado ? `<span class="project-featured-badge">★ Destacado</span>` : ''}
+                        </div>
+                        <div class="project-body">
+                            <div>
+                                <div class="project-cat-label">${catName}</div>
+                                <h3>${p.title}</h3>
+                                <p class="project-subtitle">${p.subtitle || p.scope || ''}</p>
+                                <div class="project-tags-row">
+                                    ${p.standard ? `<span class="tag">${p.standard}</span>` : ''}
+                                    ${p.software ? `<span class="tag">${p.software}</span>` : ''}
+                                </div>
+                            </div>
+                            <button type="button" class="btn-secondary" style="width: 100%; justify-content: center;" onclick="openPortfolioModal('${p.id}')">
+                                <i data-lucide="file-text" style="width: 15px; height: 15px;"></i> Ver Ficha & Entregables
+                            </button>
+                        </div>
+                    </article>
                 `;
+            }).join('');
 
-                desc.innerText = "Ecosistema metodológico OpenBIM (ISO 19650) aplicado al diseño computacional, estructuración técnica, interventoría y control integral de activos.";
+            if (window.lucide) lucide.createIcons();
+        }
 
-                actionRow.innerHTML = `
-                    <a href="index.html#bim-cim" class="btn-hero-profile">
-                        <i data-lucide="layers" style="width: 17px; height: 17px;"></i>
-                        <span>Explorar Ecosistema InnovArqZ</span>
-                        <i data-lucide="arrow-up-right" style="width: 15px; height: 15px;"></i>
-                    </a>
-                `;
+        function getDriveId(url) {
+            if (!url || typeof url !== 'string') return null;
+            const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : null;
+        }
 
-                kpiArea.innerHTML = `
-                    <div class="kpi-unit">
-                        <div class="kpi-number">100<span>%</span></div>
-                        <div class="kpi-label">Entorno OpenBIM</div>
-                    </div>
-                    <div class="kpi-unit">
-                        <div class="kpi-number">1D-7D<span>+</span></div>
-                        <div class="kpi-label">Dimensiones Activas</div>
-                    </div>
-                    <div class="kpi-unit">
-                        <div class="kpi-number">ISO<span>19650</span></div>
-                        <div class="kpi-label">Marco Rector</div>
-                    </div>
-                `;
+        function isVideoResource(url) {
+            if (typeof url !== 'string') return false;
+            return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.toLowerCase().includes('video');
+        }
 
-                visualContainer.innerHTML = `
-                    <video class="hero-visual-media" autoplay muted loop playsinline poster="assets/media/esencia-digital-innovarqz.jpg">
-                        <source src="assets/media/esencia-digital-innovarqz.mp4" type="video/mp4">
-                        <img src="assets/media/esencia-digital-innovarqz.jpg" alt="InnovArqZ Esencia Digital" class="hero-visual-media">
-                    </video>
-                    <div class="hero-visual-overlay"></div>
-                `;
+        function normalizeGalleryEntry(entry) {
+            if (typeof entry === 'string') return { url: entry, descripcion: '' };
+            if (entry && typeof entry === 'object') {
+                return {
+                    url: entry.url || '',
+                    descripcion: entry.descripcion || entry.desc || ''
+                };
+            }
+            return { url: '', descripcion: '' };
+        }
+
+        function openPortfolioModal(id) {
+            const proj = proyectosGlobales.find(p => p.id === id);
+            if (!proj) return;
+
+            document.getElementById('modalTitle').innerText = proj.title || 'Caso de Estudio';
+            document.getElementById('modalSubtitle').innerText = proj.subtitle || '';
+            document.getElementById('modalMetaYear').innerHTML = `<i data-lucide="calendar"></i> ${proj.year || '2026'}`;
+            document.getElementById('modalMetaStandard').innerHTML = `<i data-lucide="tag"></i> ${proj.standard || ''}`;
+            document.getElementById('modalMetaSoftware').innerHTML = `<i data-lucide="cpu"></i> ${proj.software || ''}`;
+
+            document.getElementById('modalScope').innerText = proj.scope || 'Sin descripción del alcance.';
+            document.getElementById('modalTools').innerText = proj.tools || 'Sin herramientas especificadas.';
+
+            const directUrl = `${window.location.origin}/portafolio.html?proyecto=${encodeURIComponent(proj.id)}`;
+            const btnShareModal = document.getElementById('btnShareModalProject');
+            if (btnShareModal) {
+                btnShareModal.onclick = () => ejecutarCompartir(directUrl, `${proj.title} | InnovArqZ`);
+            }
+
+            const gallerySection = document.getElementById('modalGallerySection');
+            const galleryGrid = document.getElementById('modalGalleryGrid');
+            galleryGrid.innerHTML = '';
+
+            const currentGallery = proj.galleryUrls || [];
+
+            if (currentGallery.length > 0) {
+                gallerySection.style.display = 'block';
+                currentGallery.forEach((rawEntry, i) => {
+                    const { url, descripcion } = normalizeGalleryEntry(rawEntry);
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+                    const isVid = isVideoResource(url);
+
+                    if (isVid) {
+                        const driveId = getDriveId(url);
+                        if (driveId) {
+                            item.style.backgroundImage = `url('https://lh3.googleusercontent.com/d/${driveId}')`;
+                        }
+                        const caption = descripcion || `Clip de Video ${i + 1}`;
+                        item.innerHTML = `
+                            <div class="gallery-item-zoom-icon" style="opacity: 1; transform: scale(1); z-index:3;"><i data-lucide="play" style="width:16px; height:16px;"></i></div>
+                            <span class="gallery-item-badge" style="z-index:3;"><i data-lucide="video" style="width:14px; height:14px; flex-shrink:0;"></i> <span>${caption}</span></span>
+                        `;
+                    } else {
+                        const caption = descripcion || `Entregable ${i + 1}`;
+                        item.style.backgroundImage = `url('${url}')`;
+                        item.innerHTML = `
+                            <div class="gallery-item-zoom-icon"><i data-lucide="maximize-2" style="width:16px; height:16px;"></i></div>
+                            <span class="gallery-item-badge"><i data-lucide="image" style="width:14px; height:14px; flex-shrink:0;"></i> <span>${caption}</span></span>
+                        `;
+                    }
+
+                    item.onclick = (e) => {
+                        e.stopPropagation();
+                        VisorUniversal.abrirGaleria(currentGallery, i);
+                    };
+                    galleryGrid.appendChild(item);
+                });
             } else {
-                if (btnIndep) btnIndep.classList.add('active');
-                if (btnCorp) btnCorp.classList.remove('active');
-
-                idBlock.innerHTML = `
-                    <div class="hero-brand-block">
-                        <div class="hero-brand-logo">ARQ. JAMES <span>ZÚÑIGA </span></div>
-                        <div class="hero-brand-sub">M.P CPNAA No: A137812026-1122783013</div>
-                        <div class="hero-brand-focus">buildingSMART Certified • Coordinador BIM / CIM</div>
-                    </div>
-                `;
-
-                desc.innerText = "Dirección arquitectónica, modelado de precisión y consultoría técnica independiente. Experiencia técnica en interoperabilidad IFC y cumplimiento normativo NSR-10.";
-
-                actionRow.innerHTML = `
-                    <button type="button" class="btn-hero-profile" onclick="openDirectorModal()">
-                        <i data-lucide="award" style="width: 17px; height: 17px;"></i>
-                        <span>Ver Perfil Profesional & Trayectoria</span>
-                    </button>
-                `;
-
-                kpiArea.innerHTML = `
-                    <div class="kpi-unit">
-                        <div class="kpi-number">CPNAA<span>✓</span></div>
-                        <div class="kpi-label">Matrícula Profesional</div>
-                    </div>
-                    <div class="kpi-unit">
-                        <div class="kpi-number">UDENAR<span>'26</span></div>
-                        <div class="kpi-label">Arquitectura</div>
-                    </div>
-                    <div class="kpi-unit">
-                        <div class="kpi-number">bSMART<span>Cert</span></div>
-                        <div class="kpi-label">Entry Level</div>
-                    </div>
-                `;
-
-                visualContainer.innerHTML = `
-                    <img src="https://lh3.googleusercontent.com/d/1wmvAIFE3NSKL9Lc0jFTUXlaolDcqVEMM" alt="Arq. James Ramiro Zúñiga Caipe" class="hero-portrait-img">
-                    <div class="hero-visual-overlay"></div>
-                `;
+                gallerySection.style.display = 'none';
             }
 
             if (window.lucide) lucide.createIcons();
-            renderTimeline();
-            applyFilters();
+            openModal('modal-portfolio');
         }
 
         function openCvModal() {
@@ -1584,51 +967,10 @@
             );
         }
 
-        function initSkillsObserver() {
-            const skillsSec = document.getElementById('skillsSection');
-            if (!skillsSec) return;
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    const fills = entry.target.querySelectorAll('.skill-bar-fill');
-                    if (entry.isIntersecting) {
-                        fills.forEach(bar => {
-                            const targetVal = bar.getAttribute('data-progress');
-                            bar.style.width = targetVal + '%';
-                        });
-                    } else {
-                        fills.forEach(bar => {
-                            bar.style.width = '0%';
-                        });
-                    }
-                });
-            }, { threshold: 0.25 });
-
-            observer.observe(skillsSec);
-        }
-
-        function initFabObserver() {
-            const banner = document.getElementById('ctaBannerSection');
-            const fab = document.getElementById('fabFloatingBar');
-            if (!banner || !fab) return;
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        fab.classList.add('hidden');
-                    } else {
-                        fab.classList.remove('hidden');
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            observer.observe(banner);
-        }
-
-        function ejecutarCompartir(customUrl = window.location.href, customTitle = 'Portafolio Oficial | InnovArqZ & Arq. James R. Zúñiga') {
+        function ejecutarCompartir(customUrl = window.location.href, customTitle = 'Portafolio | InnovArqZ Soluciones Integrales S.A.S.') {
             const shareData = {
                 title: customTitle,
-                text: 'Casos de estudio, consultorías e intervenciones técnicas en Arquitectura, Ingeniería y BIM/CIM.',
+                text: 'Portafolio de Ingeniería, Arquitectura & Metodología BIM/CIM de InnovArqZ.',
                 url: customUrl
             };
 
@@ -1647,252 +989,13 @@
             }
         }
 
-        function renderTimeline() {
-            const trackInner = document.getElementById('timelineTrackInner');
-            const nodeAll = document.getElementById('yearNodeAll');
-            if (!trackInner) return;
-
-            document.querySelectorAll('.time-node').forEach(n => n.classList.remove('active'));
-            if (nodeAll) nodeAll.classList.add('active');
-
-            const perspectiveProjects = getProjectsByPerspective();
-            const anosUnicos = [...new Set(perspectiveProjects.map(p => p.year).filter(Boolean))]
-                                .sort((a, b) => parseInt(b) - parseInt(a));
-            let html = '';
-            anosUnicos.forEach(ano => {
-                html += `
-                    <div class="time-node" onclick="filterYear('${ano}', this)">
-                        <span class="node-dot"></span><span>${ano}</span>
-                    </div>
-                `;
-            });
-            trackInner.innerHTML = html;
-        }
-
-        function scrollTimeline(direction) {
-            const viewport = document.getElementById('timelineViewport');
-            if (!viewport) return;
-            viewport.scrollBy({
-                left: direction === 'right' ? 140 : -140,
-                behavior: 'smooth'
-            });
-        }
-
-        function filterYear(year, btn) {
-            currentYear = year;
-            document.querySelectorAll('.time-node').forEach(n => n.classList.remove('active'));
-            btn.classList.add('active');
-            currentPage = 1;
-            applyFilters();
-        }
-
-        function openDirectorModal() {
-            if (!directorData) return;
-            document.getElementById('dirNombre').innerText = directorData.nombre || 'Arq. James Ramiro Zúñiga Caipe';
-            document.getElementById('dirCargo').innerText = directorData.cargo || 'Director General & Coordinador BIM / CIM';
-            document.getElementById('dirBio').innerText = directorData.biografia || '';
-            document.getElementById('dirEducacion').innerHTML = (directorData.educacion || '').replace(/\n/g, '<br>');
-
-            const credContainer = document.getElementById('dirCredenciales');
-            let credHtml = '';
-            if (Array.isArray(directorData.credenciales)) {
-                directorData.credenciales.forEach(c => {
-                    credHtml += `
-                        <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(217, 119, 6, 0.12); border: 1px solid rgba(217, 119, 6, 0.35); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.82rem; color: var(--text-main);">
-                            <i data-lucide="${c.icono || 'award'}" style="width: 15px; height: 15px; color: var(--accent-copper);"></i>
-                            <span>${c.texto || ''}</span>
-                        </div>
-                    `;
-                });
-            }
-            credContainer.innerHTML = credHtml;
-            if (window.lucide) lucide.createIcons();
-            openModal('modal-perfil-director');
-        }
-
-        function setCategoryFilter(cat, btn) {
-            currentCategory = cat;
-            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            currentPage = 1;
-            applyFilters();
-        }
-
-        function handleSearchInput() {
-            searchQuery = document.getElementById('filterSearchInput').value.toLowerCase().trim();
-            currentPage = 1;
-            applyFilters();
-        }
-
-        function applyFilters() {
-            const perspectiveList = getProjectsByPerspective();
-
-            filteredProjects = perspectiveList.filter(p => {
-                const matchCat = (currentCategory === 'all' || p.category === currentCategory);
-                const matchYear = (currentYear === 'all' || p.year === currentYear);
-
-                const searchPool = `${p.title || ''} ${p.subtitle || ''} ${p.software || ''} ${p.standard || ''} ${p.year || ''} ${p.scope || ''} ${p.tools || ''}`.toLowerCase();
-                const matchSearch = searchQuery === '' || searchPool.includes(searchQuery);
-
-                return matchCat && matchYear && matchSearch;
-            });
-
-            renderGrid();
-            renderPagination();
-        }
-
-        function renderGrid() {
-            const grid = document.getElementById('projectsGrid');
-            grid.innerHTML = '';
-
-            if (filteredProjects.length === 0) {
-                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">No hay proyectos coincidentes con los criterios seleccionados en este perfil.</p>';
-                return;
-            }
-
-            const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
-            const endIdx = startIdx + ITEMS_PER_PAGE;
-            const pageProjects = filteredProjects.slice(startIdx, endIdx);
-
-            pageProjects.forEach(proj => {
-                const card = document.createElement('div');
-                card.className = 'project-card';
-                card.onclick = () => openProjectModal(proj.id, true);
-
-                const hasCover = proj.coverUrl && proj.coverUrl.trim() !== '';
-
-                card.innerHTML = `
-                    <div class="card-cover-container">
-                        ${hasCover ? `<img src="${proj.coverUrl}" alt="${proj.title}" loading="lazy" decoding="async" class="card-cover-img">` : `
-                            <div class="card-placeholder-box">
-                                <i data-lucide="box" style="width: 36px; height: 36px;"></i>
-                                <span style="font-size: 0.72rem; margin-top: 4px;">[ MODELO 3D ]</span>
-                            </div>
-                        `}
-                        <div class="card-year-badge">${proj.year || '2026'}</div>
-                    </div>
-                    <div class="card-body">
-                        <div>
-                            <div class="card-meta-tags">
-                                ${proj.standard ? `<span class="meta-tag">${proj.standard}</span>` : ''}
-                                ${proj.software ? `<span class="meta-tag">${proj.software}</span>` : ''}
-                            </div>
-                            <div class="card-title">${proj.title}</div>
-                            <div class="card-subtitle">${proj.subtitle || ''}</div>
-                        </div>
-                        <div class="card-footer-action">
-                            <span>Explorar Ficha Técnica</span>
-                            <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
-                        </div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function renderPagination() {
-            const bar = document.getElementById('paginationBar');
-            bar.innerHTML = '';
-
-            const totalPages = Math.ceil(filteredProjects.length / ITEMS_PER_PAGE);
-            if (totalPages <= 1) return;
-
-            const prevBtn = document.createElement('button');
-            prevBtn.className = 'page-btn';
-            prevBtn.innerHTML = '<i data-lucide="chevron-left" style="width:16px;height:16px;"></i>';
-            prevBtn.disabled = (currentPage === 1);
-            prevBtn.onclick = () => goToPage(currentPage - 1);
-            bar.appendChild(prevBtn);
-
-            for (let i = 1; i <= totalPages; i++) {
-                const numBtn = document.createElement('button');
-                numBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
-                numBtn.innerText = i;
-                numBtn.onclick = () => goToPage(i);
-                bar.appendChild(numBtn);
-            }
-
-            const nextBtn = document.createElement('button');
-            nextBtn.className = 'page-btn';
-            nextBtn.innerHTML = '<i data-lucide="chevron-right" style="width:16px;height:16px;"></i>';
-            nextBtn.disabled = (currentPage === totalPages);
-            nextBtn.onclick = () => goToPage(currentPage + 1);
-            bar.appendChild(nextBtn);
-
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function goToPage(pageNum) {
-            currentPage = pageNum;
-            renderGrid();
-            renderPagination();
-            document.querySelector('.search-pill-wrapper').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function openProjectModal(id, updateUrl = true) {
-            const proj = allProjects.find(p => p.id === id);
-            if (!proj) return;
-
-            document.getElementById('mTitle').innerText = proj.title || 'Proyecto';
-            document.getElementById('mSubtitle').innerText = proj.subtitle || '';
-            document.getElementById('mYear').innerHTML = `<i data-lucide="calendar" style="width:14px;height:14px;"></i> ${proj.year || '2026'}`;
-            document.getElementById('mStandard').innerHTML = `<i data-lucide="tag" style="width:14px;height:14px;"></i> ${proj.standard || 'ISO 19650'}`;
-            document.getElementById('mSoftware').innerHTML = `<i data-lucide="cpu" style="width:14px;height:14px;"></i> ${proj.software || 'BIM'}`;
-            document.getElementById('mScope').innerText = proj.scope || 'Sin descripción técnica disponible.';
-            document.getElementById('mTools').innerText = proj.tools || 'Sin herramientas especificadas.';
-            document.title = `${proj.title} | Portafolio InnovArqZ`;
-
-            const directUrl = `${window.location.origin}${window.location.pathname}?proyecto=${encodeURIComponent(proj.id)}`;
-            const btnShareDirect = document.getElementById('btnShareProjectDirect');
-            if (btnShareDirect) {
-                btnShareDirect.onclick = () => ejecutarCompartir(directUrl, `${proj.title} | InnovArqZ`);
-            }
-
-            const gallerySection = document.getElementById('mGallerySection');
-            const grid = document.getElementById('mGalleryGrid');
-            grid.innerHTML = '';
-            const activeGallery = proj.galleryUrls || [];
-
-            if (activeGallery.length > 0) {
-                gallerySection.style.display = 'block';
-                activeGallery.forEach((url, idx) => {
-                    const item = document.createElement('div');
-                    item.className = 'gallery-item';
-                    const isVid = isVideoResource(url);
-
-                    if (isVid) {
-                        const driveId = getDriveId(url);
-                        if (driveId) item.style.backgroundImage = `url('https://lh3.googleusercontent.com/d/${driveId}')`;
-                        item.innerHTML = `<span class="gallery-badge"><i data-lucide="video" style="width:12px;height:12px;"></i> Video ${idx + 1}</span>`;
-                    } else {
-                        item.style.backgroundImage = `url('${url}')`;
-                        item.innerHTML = `<span class="gallery-badge"><i data-lucide="image" style="width:12px;height:12px;"></i> Imagen ${idx + 1}</span>`;
-                    }
-
-                    item.onclick = (e) => {
-                        e.stopPropagation();
-                        VisorUniversal.abrirGaleria(activeGallery, idx);
-                    };
-                    grid.appendChild(item);
-                });
-            } else {
-                gallerySection.style.display = 'none';
-            }
-
-            if (window.lucide) lucide.createIcons();
-            openModal('modal-portfolio', updateUrl ? `?proyecto=${encodeURIComponent(proj.id)}` : null);
-        }
-
-        function openModal(modalId, queryString = null) {
+        function openModal(modalId) {
             const m = document.getElementById(modalId);
             if (m) {
                 m.classList.add('active');
                 document.body.style.overflow = 'hidden';
                 activeModalId = modalId;
-                const nextUrl = queryString ? `${window.location.pathname}${queryString}` : window.location.pathname;
-                history.pushState({ level: 'modal', modalId }, "", nextUrl);
+                history.pushState({ level: 'modal', modalId }, '');
             }
         }
 
@@ -1902,24 +1005,22 @@
                 m.classList.remove('active');
                 if (activeModalId === modalId) activeModalId = null;
                 document.body.style.overflow = 'auto';
-                if (modalId === 'modal-portfolio') {
-                    document.title = 'Portafolio Oficial | Arq. James Zúñiga & InnovArqZ Soluciones Integrales';
-                }
-                if (window.location.search.includes('proyecto=')) {
-                    history.replaceState({}, "", window.location.pathname);
-                }
             }
         }
 
-        function isVideoResource(url) {
-            if (typeof url !== 'string') return false;
-            return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.toLowerCase().includes('video');
-        }
+        function initFabObserver() {
+            const banner = document.getElementById('ctaBannerSection');
+            const fab = document.getElementById('fabFloatingBar');
+            if (!banner || !fab) return;
 
-        function getDriveId(url) {
-            if (!url || typeof url !== 'string') return null;
-            const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-            return match ? match[1] : null;
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) fab.classList.add('hidden');
+                    else fab.classList.remove('hidden');
+                });
+            }, { threshold: 0.1 });
+
+            observer.observe(banner);
         }
 
         window.addEventListener('popstate', () => {
@@ -1937,9 +1038,6 @@
         });
 
         window.addEventListener('keydown', (e) => {
-            const vuOverlay = document.getElementById('vu-universal-overlay');
-            if (vuOverlay && vuOverlay.classList.contains('active')) return;
-
             if (e.key === 'Escape' && activeModalId) {
                 closeModal(activeModalId);
             }

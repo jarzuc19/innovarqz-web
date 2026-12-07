@@ -140,13 +140,13 @@
         }
 
         /* =========================================================
-           BANNER PROMOCIONAL CON IMAGEN SOBRESALIENTE + CINTA DERECHA→IZQUIERDA
+           BANNER PROMOCIONAL CON IMAGEN FUNDIDA + PESTAÑA INFERIOR
            ========================================================= */
         .promo-banner-wrapper {
             width: 100%;
             max-width: 100%;
-            margin: 1.35rem 0 0;
-            padding: 1.35rem 4% 1.4rem;
+            margin: 1.15rem 0 1.65rem;
+            padding: 0.9rem 4% 1.15rem;
             background: linear-gradient(90deg, rgba(11, 17, 32, 0.78) 0%, rgba(217, 119, 6, 0.16) 50%, rgba(11, 17, 32, 0.78) 100%);
             backdrop-filter: blur(10px);
             display: none;
@@ -186,26 +186,26 @@
         .promo-inner-layout {
             display: flex;
             align-items: center;
-            gap: 1.75rem;
+            gap: 1.5rem;
             width: 100%;
             position: relative;
         }
 
         .promo-floating-visual {
-            width: 265px;
-            height: 176px;
-            margin-top: -24px;
-            margin-bottom: -24px;
-            border-radius: 12px;
-            border: 1px solid rgba(217, 119, 6, 0.45);
+            width: 245px;
+            height: 158px;
+            margin-top: -22px;
+            margin-bottom: -22px;
+            border: none;
             background-size: cover;
             background-position: center;
-            background-color: var(--bg-card-solid);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+            background-color: transparent;
             flex-shrink: 0;
             position: relative;
             z-index: 12;
             display: none;
+            mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 58%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 58%, transparent 100%);
         }
 
         .promo-stream-column {
@@ -214,13 +214,14 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
+            padding-bottom: 0.35rem;
             position: relative;
             z-index: 4;
         }
 
         .promo-top-center {
             text-align: center;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.45rem;
         }
 
         .promo-badge-pill {
@@ -229,9 +230,9 @@
             gap: 0.4rem;
             color: var(--accent-copper);
             font-family: var(--font-display);
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 2.2px;
             text-transform: uppercase;
         }
 
@@ -239,7 +240,7 @@
             width: 100%;
             overflow: hidden;
             position: relative;
-            padding: 0.2rem 0;
+            padding: 0.25rem 0;
             mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 96%, transparent 100%);
             -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 96%, transparent 100%);
         }
@@ -269,7 +270,7 @@
 
         .promo-banner-title {
             font-family: var(--font-display);
-            font-size: 1.5rem;
+            font-size: 1.55rem;
             font-weight: 800;
             color: var(--text-main);
             letter-spacing: -0.3px;
@@ -277,7 +278,7 @@
         }
 
         .promo-banner-sub {
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             color: var(--text-muted);
             margin: 0;
         }
@@ -288,29 +289,31 @@
             font-size: 1.1rem;
         }
 
-        .promo-bottom-right {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 0.45rem;
-            padding-right: 1.5rem;
-        }
-
-        .btn-promo-clean {
+        .promo-hanging-tab {
+            position: absolute;
+            top: 100%;
+            right: 5%;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
             background-color: var(--accent-copper);
             color: #ffffff;
-            padding: 0.5rem 1.3rem;
-            border-radius: 6px;
+            padding: 0.42rem 1.35rem 0.52rem;
+            border-radius: 0 0 12px 12px;
             text-decoration: none;
+            font-family: var(--font-display);
             font-weight: 700;
-            font-size: 0.84rem;
-            letter-spacing: 0.2px;
-            transition: background-color 0.25s, transform 0.2s, box-shadow 0.25s;
+            font-size: 0.82rem;
+            letter-spacing: 0.4px;
+            box-shadow: 0 8px 20px rgba(217, 119, 6, 0.35);
+            z-index: 11;
+            transition: background-color 0.25s, padding-top 0.25s, box-shadow 0.25s;
         }
 
-        .btn-promo-clean:hover {
+        .promo-hanging-tab:hover {
             background-color: var(--accent-copper-hover);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+            padding-top: 0.58rem;
+            box-shadow: 0 10px 24px rgba(217, 119, 6, 0.48);
         }
 
         /* =========================================================
@@ -325,7 +328,7 @@
         }
 
         .hero {
-            padding: 4.5rem 5% 4.5rem;
+            padding: 3.75rem 5% 4.5rem;
             text-align: center;
             max-width: 100%;
         }
@@ -1595,9 +1598,10 @@
         @media (max-width: 900px) {
             nav { display: none; }
             .mobile-menu-btn { display: flex; }
-            .promo-inner-layout { flex-direction: column; gap: 0.85rem; }
-            .promo-floating-visual { width: 100%; height: 140px; margin: 0; }
-            .promo-bottom-right { padding-right: 0; justify-content: center; }
+            .promo-banner-wrapper { margin-bottom: 2.25rem; }
+            .promo-inner-layout { flex-direction: column; gap: 0.75rem; }
+            .promo-floating-visual { width: 100%; height: 140px; margin: 0; mask-image: none; -webkit-mask-image: none; border-radius: 10px; }
+            .promo-hanging-tab { right: 50%; transform: translateX(50%); }
             .bim-interactive-grid { grid-template-columns: 1fr; }
             .hero h1 { font-size: 1.85rem; }
             .hero-line-static { white-space: normal; }
@@ -1663,17 +1667,17 @@
         <a href="#contacto" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Contacto</span> <i data-lucide="chevron-right"></i></a>
     </div>
 
-    <!-- BANNER PROMOCIONAL CON IMAGEN SOBRESALIENTE + CINTA DERECHA → IZQUIERDA -->
+    <!-- BANNER PROMOCIONAL CON IMAGEN FUNDIDA + PESTAÑA INFERIOR -->
     <div class="promo-banner-wrapper" id="promoBannerWrapper">
         <button type="button" class="promo-close-btn" onclick="cerrarBannerPromo()" title="Ocultar anuncio">
             <i data-lucide="x" style="width: 14px; height: 14px;"></i>
         </button>
 
         <div class="promo-inner-layout">
-            <!-- Imagen izquierda sobresaliente (las letras corren por detrás) -->
+            <!-- Imagen izquierda sin borde, fundida con el fondo -->
             <div class="promo-floating-visual" id="promoFloatingVisual"></div>
 
-            <!-- Pista de texto y controles -->
+            <!-- Pista de texto elevada -->
             <div class="promo-stream-column">
                 <div class="promo-top-center">
                     <span class="promo-badge-pill">
@@ -1698,12 +1702,14 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="promo-bottom-right">
-                    <a href="#contacto" class="btn-promo-clean" id="promoActionBtn">Agendar Valoración</a>
-                </div>
             </div>
         </div>
+
+        <!-- Pestaña colgante inferior hacia Contacto -->
+        <a href="#contacto" class="promo-hanging-tab" id="promoActionBtn">
+            <span id="promoActionLabel">Agendar Valoración</span>
+            <i data-lucide="chevron-down" style="width: 15px; height: 15px;"></i>
+        </a>
     </div>
 
     <section class="hero" id="inicio">
@@ -2449,7 +2455,8 @@
                 }
 
                 const btn = document.getElementById('promoActionBtn');
-                btn.textContent = promo.textoBoton || 'Agendar Valoración';
+                const btnLabel = document.getElementById('promoActionLabel');
+                if (btnLabel) btnLabel.textContent = promo.textoBoton || 'Agendar Valoración';
                 btn.href = promo.enlaceBoton || '#contacto';
                 if (promo.enlaceBoton && promo.enlaceBoton.startsWith('http')) {
                     btn.target = '_blank';

@@ -140,51 +140,40 @@
         }
 
         /* =========================================================
-           BANNER PROMOCIONAL SUPERIOR ADMINISTRABLE (data/promo.json)
+           BANNER PROMOCIONAL PANTALLA DIGITAL (ANCHO COMPLETO SIN MARCO)
            ========================================================= */
         .promo-banner-wrapper {
-            padding: 1.5rem 5% 0;
-            max-width: 1200px;
-            margin: 0 auto;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 1.15rem 5% 1.25rem;
+            background: linear-gradient(90deg, rgba(11, 17, 32, 0.72) 0%, rgba(217, 119, 6, 0.14) 50%, rgba(11, 17, 32, 0.72) 100%);
+            backdrop-filter: blur(10px);
             display: none;
             position: relative;
-            z-index: 2;
-        }
-
-        .promo-banner-card {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.92) 65%, rgba(217, 119, 6, 0.28) 100%);
-            border: 1px solid rgba(217, 119, 6, 0.45);
-            backdrop-filter: blur(12px);
-            border-radius: 16px;
-            padding: 1.65rem 2.25rem;
-            display: grid;
-            grid-template-columns: 1.55fr 1fr;
-            gap: 2rem;
-            align-items: center;
-            position: relative;
+            z-index: 5;
             overflow: hidden;
-            box-shadow: 0 14px 32px var(--shadow-color);
         }
 
-        .promo-banner-card.no-image {
-            grid-template-columns: 1fr;
+        body.light-mode .promo-banner-wrapper {
+            background: linear-gradient(90deg, rgba(241, 245, 249, 0.85) 0%, rgba(217, 119, 6, 0.12) 50%, rgba(241, 245, 249, 0.85) 100%);
         }
 
         .promo-close-btn {
             position: absolute;
-            top: 12px;
-            right: 12px;
-            width: 30px;
-            height: 30px;
+            top: 10px;
+            right: 2.5%;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #cbd5e1;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            z-index: 5;
+            z-index: 10;
             transition: all 0.25s ease;
         }
 
@@ -194,46 +183,98 @@
             border-color: var(--accent-copper);
         }
 
+        .promo-top-center {
+            text-align: center;
+            margin-bottom: 0.45rem;
+        }
+
         .promo-badge-pill {
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            background: rgba(217, 119, 6, 0.2);
-            border: 1px solid var(--accent-copper);
             color: var(--accent-copper);
-            font-size: 0.72rem;
+            font-family: var(--font-display);
+            font-size: 0.76rem;
             font-weight: 800;
-            letter-spacing: 1px;
-            padding: 0.28rem 0.75rem;
-            border-radius: 20px;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            margin-bottom: 0.65rem;
+        }
+
+        .promo-marquee-viewport {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            padding: 0.25rem 0;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+        }
+
+        .promo-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeLeftToRight 26s linear infinite;
+        }
+
+        .promo-marquee-viewport:hover .promo-marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeLeftToRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        .promo-marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-right: 4rem;
+            white-space: nowrap;
         }
 
         .promo-banner-title {
-            font-size: 1.48rem;
+            font-family: var(--font-display);
+            font-size: 1.55rem;
             font-weight: 800;
-            color: #ffffff;
-            line-height: 1.25;
-            margin-bottom: 0.45rem;
+            color: var(--text-main);
+            letter-spacing: -0.3px;
+            margin: 0;
         }
 
         .promo-banner-sub {
-            font-size: 0.92rem;
-            color: #cbd5e1;
-            line-height: 1.5;
-            margin-bottom: 1.15rem;
-            max-width: 620px;
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            margin: 0;
         }
 
-        .promo-banner-media {
-            height: 165px;
-            border-radius: 12px;
-            border: 2px solid rgba(255, 255, 255, 0.14);
-            background-size: cover;
-            background-position: center;
-            transform: rotate(-1.5deg);
-            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+        .promo-separator-dot {
+            color: var(--accent-copper);
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        .promo-bottom-right {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 0.55rem;
+        }
+
+        .btn-promo-clean {
+            background-color: var(--accent-copper);
+            color: #ffffff;
+            padding: 0.52rem 1.35rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.84rem;
+            letter-spacing: 0.2px;
+            transition: background-color 0.25s, transform 0.2s, box-shadow 0.25s;
+        }
+
+        .btn-promo-clean:hover {
+            background-color: var(--accent-copper-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
         }
 
         /* =========================================================
@@ -248,31 +289,36 @@
         }
 
         .hero {
-            padding: 5.5rem 5% 4.5rem;
+            padding: 4.5rem 5% 4.5rem;
             text-align: center;
+            max-width: 100%;
         }
 
         .hero-content {
             position: relative;
             z-index: 2;
-            max-width: 950px;
+            max-width: 1120px;
             margin: 0 auto;
         }
 
         .hero h1 {
-            font-size: 2.95rem;
+            font-size: clamp(1.65rem, 3.1vw, 2.75rem);
             font-weight: 800;
-            line-height: 1.18;
-            margin-bottom: 1.5rem;
+            line-height: 1.25;
+            margin-bottom: 1.35rem;
             letter-spacing: -0.6px;
         }
 
+        .hero-line-static {
+            display: block;
+            white-space: nowrap;
+        }
+
         .sliding-text-container {
-            display: inline-block;
-            height: 2.7em;
+            display: block;
+            height: 1.35em;
             overflow: hidden;
-            vertical-align: top;
-            margin-top: 0.3rem;
+            margin-top: 0.2rem;
             width: 100%;
         }
 
@@ -285,9 +331,9 @@
         .slide-item {
             color: var(--accent-copper);
             font-family: var(--font-display);
-            height: 2.7em;
-            line-height: 1.25em;
-            white-space: normal;
+            height: 1.35em;
+            line-height: 1.35em;
+            white-space: nowrap;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1513,15 +1559,15 @@
         @media (max-width: 900px) {
             nav { display: none; }
             .mobile-menu-btn { display: flex; }
-            .promo-banner-card { grid-template-columns: 1fr; padding: 1.35rem 1.5rem; }
-            .promo-banner-media { height: 140px; transform: none; }
             .bim-interactive-grid { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 2.25rem; }
-            .sliding-text-container { padding: 0; height: 3.2em; }
+            .hero h1 { font-size: 1.85rem; }
+            .hero-line-static { white-space: normal; }
+            .sliding-text-container { height: 2.6em; }
             .slide-item {
-                height: 3.2em; line-height: 1.25em; white-space: normal;
-                word-break: break-word; text-align: center; font-size: 0.85em;
+                height: 2.6em; line-height: 1.25em; white-space: normal;
+                word-break: break-word; text-align: center; font-size: 0.92em;
             }
+            .promo-banner-title { font-size: 1.25rem; }
             .service-slide { flex: 0 0 100%; aspect-ratio: auto; min-height: 360px; }
             .carousel-track { gap: 0; }
             .prev-arrow { left: 0.2rem; }
@@ -1578,31 +1624,45 @@
         <a href="#contacto" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Contacto</span> <i data-lucide="chevron-right"></i></a>
     </div>
 
-    <!-- BANNER PROMOCIONAL SUPERIOR ADMINISTRABLE (data/promo.json) -->
+    <!-- BANNER PROMOCIONAL PANTALLA DIGITAL (ANCHO COMPLETO SIN MARCO) -->
     <div class="promo-banner-wrapper" id="promoBannerWrapper">
-        <div class="promo-banner-card" id="promoBannerCard">
-            <button type="button" class="promo-close-btn" onclick="cerrarBannerPromo()" title="Ocultar anuncio">
-                <i data-lucide="x" style="width: 15px; height: 15px;"></i>
-            </button>
-            <div>
-                <div class="promo-badge-pill">
-                    <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i>
-                    <span id="promoBadgeText">LANZAMIENTO OFICIAL</span>
+        <button type="button" class="promo-close-btn" onclick="cerrarBannerPromo()" title="Ocultar anuncio">
+            <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+        </button>
+
+        <div class="promo-top-center">
+            <span class="promo-badge-pill">
+                <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i>
+                <span id="promoBadgeText">LANZAMIENTO OFICIAL</span>
+            </span>
+        </div>
+
+        <div class="promo-marquee-viewport">
+            <div class="promo-marquee-track" id="promoMarqueeTrack">
+                <div class="promo-marquee-item">
+                    <h2 class="promo-banner-title" id="promoTitleText1">Diagnóstico BIM / CIM sin costo para tu proyecto</h2>
+                    <span class="promo-separator-dot">•</span>
+                    <p class="promo-banner-sub" id="promoSubText1">Agenda una sesión ejecutiva de 20 minutos para evaluar la viabilidad técnica y normativa de tu obra.</p>
+                    <span class="promo-separator-dot">•</span>
                 </div>
-                <h2 class="promo-banner-title" id="promoTitleText">Diagnóstico BIM / CIM sin costo para tu proyecto</h2>
-                <p class="promo-banner-sub" id="promoSubText">Agenda una sesión ejecutiva de 20 minutos para evaluar la viabilidad técnica y normativa de tu obra.</p>
-                <a href="#contacto" class="btn-primary" id="promoActionBtn" style="padding: 0.65rem 1.35rem; font-size: 0.88rem;">
-                    <span>Agendar Valoración</span> <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
-                </a>
+                <div class="promo-marquee-item" aria-hidden="true">
+                    <h2 class="promo-banner-title" id="promoTitleText2">Diagnóstico BIM / CIM sin costo para tu proyecto</h2>
+                    <span class="promo-separator-dot">•</span>
+                    <p class="promo-banner-sub" id="promoSubText2">Agenda una sesión ejecutiva de 20 minutos para evaluar la viabilidad técnica y normativa de tu obra.</p>
+                    <span class="promo-separator-dot">•</span>
+                </div>
             </div>
-            <div class="promo-banner-media" id="promoMediaBox"></div>
+        </div>
+
+        <div class="promo-bottom-right">
+            <a href="#contacto" class="btn-promo-clean" id="promoActionBtn">Agendar Valoración</a>
         </div>
     </div>
 
     <section class="hero" id="inicio">
         <div class="hero-content">
             <h1>
-                Innovación Tecnológica y Control Técnico en<br>
+                <span class="hero-line-static">Innovación Tecnológica y Control Técnico en</span>
                 <span class="sliding-text-container">
                     <span class="sliding-text-wrapper">
                         <span class="slide-item">Ingeniería, Arquitectura & BIM / CIM</span>
@@ -2323,27 +2383,21 @@
                 if (!promo || promo.activo === false) return;
 
                 const wrapper = document.getElementById('promoBannerWrapper');
-                const card = document.getElementById('promoBannerCard');
-                const mediaBox = document.getElementById('promoMediaBox');
+                const badgeText = promo.etiqueta || 'NOVEDAD';
+                const titleText = promo.titulo || '';
+                const subText = promo.subtitulo || '';
 
-                document.getElementById('promoBadgeText').textContent = promo.etiqueta || 'NOVEDAD';
-                document.getElementById('promoTitleText').textContent = promo.titulo || '';
-                document.getElementById('promoSubText').textContent = promo.subtitulo || '';
+                document.getElementById('promoBadgeText').textContent = badgeText;
+                document.getElementById('promoTitleText1').textContent = titleText;
+                document.getElementById('promoSubText1').textContent = subText;
+                document.getElementById('promoTitleText2').textContent = titleText;
+                document.getElementById('promoSubText2').textContent = subText;
 
                 const btn = document.getElementById('promoActionBtn');
-                btn.querySelector('span').textContent = promo.textoBoton || 'Más Información';
+                btn.textContent = promo.textoBoton || 'Agendar Valoración';
                 btn.href = promo.enlaceBoton || '#contacto';
                 if (promo.enlaceBoton && promo.enlaceBoton.startsWith('http')) {
                     btn.target = '_blank';
-                }
-
-                if (promo.imagenUrl && promo.imagenUrl.trim() !== '') {
-                    card.classList.remove('no-image');
-                    mediaBox.style.display = 'block';
-                    mediaBox.style.backgroundImage = `url('${promo.imagenUrl}')`;
-                } else {
-                    card.classList.add('no-image');
-                    mediaBox.style.display = 'none';
                 }
 
                 wrapper.style.display = 'block';

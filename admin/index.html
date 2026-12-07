@@ -3,2021 +3,1075 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Centro de Control Unificado | InnovArqZ</title>
-    
+    <title>Panel Administrativo | InnovArqZ S.A.S.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="../assets/css/global.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
     <style>
+        :root {
+            --bg-dark: #0b1120;
+            --bg-card: #1e293b;
+            --bg-input: #0f172a;
+            --accent-copper: #d97706;
+            --accent-copper-hover: #b45309;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(148, 163, 184, 0.22);
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
-            padding: 1.5rem 4% 4rem;
+            min-height: 100vh;
+            line-height: 1.5;
         }
 
         header {
+            background-color: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-bottom: 1.25rem;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 1.5rem;
             flex-wrap: wrap;
             gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
         }
 
-        .brand-area h1 {
-            font-size: 1.65rem;
-            font-weight: 900;
-            letter-spacing: -0.5px;
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
         }
 
-        .brand-area h1 span { color: var(--accent-copper); }
-        .brand-area p { color: var(--text-muted); font-size: 0.85rem; }
+        .brand span { color: var(--accent-copper); }
 
-        .header-controls {
+        .admin-tabs {
             display: flex;
-            align-items: center;
-            gap: 0.75rem;
+            gap: 0.5rem;
             flex-wrap: wrap;
         }
 
-        /* BARRA DE CONEXIÓN ÚNICA */
-        .auth-master-bar {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1rem 1.25rem;
-            display: flex;
-            gap: 0.85rem;
-            align-items: center;
-            margin-bottom: 1.75rem;
-            box-shadow: 0 10px 25px var(--shadow-color);
-            flex-wrap: wrap;
-        }
-
-        .auth-master-bar input {
-            background-color: var(--bg-section-alt);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 0.65rem 0.95rem;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            outline: none;
-            flex: 1;
-            min-width: 210px;
-        }
-
-        .auth-master-bar input:focus { border-color: var(--accent-copper); }
-
-        /* PESTAÑAS DE NAVEGACIÓN INTERNA */
-        .admin-nav-tabs {
-            display: flex;
-            gap: 0.6rem;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.75rem;
-            overflow-x: auto;
-        }
-
-        .tab-trigger {
-            background-color: var(--bg-card);
+        .tab-btn {
+            background-color: var(--bg-input);
             border: 1px solid var(--border-color);
             color: var(--text-muted);
-            padding: 0.75rem 1.4rem;
-            border-radius: 10px;
-            font-size: 0.9rem;
+            padding: 0.55rem 1.05rem;
+            border-radius: 8px;
             font-weight: 700;
+            font-size: 0.85rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 0.55rem;
-            transition: all 0.25s ease;
-            white-space: nowrap;
+            gap: 0.45rem;
+            transition: all 0.2s ease;
         }
 
-        .tab-trigger:hover {
-            border-color: var(--accent-copper);
-            color: var(--text-main);
-        }
-
-        .tab-trigger.active {
+        .tab-btn.active, .tab-btn:hover {
             background-color: var(--accent-copper);
             border-color: var(--accent-copper);
             color: #ffffff;
-            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 2rem auto;
+            padding: 0 5% 4rem;
+        }
+
+        .auth-card, .panel-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .auth-card {
+            max-width: 480px;
+            margin: 4rem auto;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.35rem;
+            margin-bottom: 0.4rem;
+        }
+
+        p.sub {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+        }
+
+        label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        input, select, textarea {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.68rem 0.9rem;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+            width: 100%;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent-copper);
+        }
+
+        textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .btn {
+            background-color: var(--accent-copper);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.7rem 1.25rem;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover { background-color: var(--accent-copper-hover); }
+
+        .btn-secondary {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-copper);
+            color: var(--accent-copper);
+            background-color: var(--bg-input);
+        }
+
+        .btn-danger {
+            background-color: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-sm {
+            padding: 0.42rem 0.75rem;
+            font-size: 0.78rem;
+        }
+
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .list-row {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .list-row-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .list-row-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .list-row-actions {
+            display: flex;
+            gap: 0.45rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .badge-copper {
+            display: inline-block;
+            background-color: rgba(217, 119, 6, 0.15);
+            color: var(--accent-copper);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.18rem 0.55rem;
+            border-radius: 5px;
+            margin-right: 0.4rem;
+        }
+
+        .icon-preview-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 0.85rem;
+            border-radius: 8px;
+            color: var(--accent-copper);
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background-color: var(--bg-card);
+            border: 1px solid var(--success);
+            color: var(--text-main);
+            padding: 0.85rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+            z-index: 999;
+            display: none;
         }
 
         .tab-panel { display: none; }
         .tab-panel.active { display: block; }
 
-        /* ALERTAS GLOBALES */
-        .global-status {
-            padding: 0.85rem 1.2rem;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            display: none;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .global-status.success {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--success-color);
-            border: 1px solid var(--success-color);
-            display: flex;
-        }
-
-        .global-status.error {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--danger-color);
-            border: 1px solid var(--danger-color);
-            display: flex;
-        }
-
-        .global-status.syncing {
-            background: rgba(217, 119, 6, 0.15);
-            color: var(--accent-copper);
-            border: 1px solid var(--accent-copper);
-            display: flex;
-        }
-
-        /* =========================================================
-           MÓDULO 1: PORTAFOLIO & PROYECTOS
-           ========================================================= */
-        .wysiwyg-wrapper {
-            max-width: 980px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .section-label {
-            font-size: 0.98rem;
-            color: var(--accent-copper);
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .card-preview {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-            min-height: 360px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-        }
-
-        .cover-dropzone {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            border: 2px dashed var(--border-color);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            cursor: pointer;
-            background-size: cover;
-            background-position: center;
-            transition: border-color 0.3s;
-        }
-
-        .cover-dropzone:hover { border-color: var(--accent-copper); }
-        .cover-dropzone.has-image { border: none; }
-
-        .cover-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(15,23,42,0.2) 0%, rgba(15,23,42,0.92) 80%);
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        .card-content { position: relative; z-index: 3; }
-
-        .selectors-row {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
-            align-items: center;
-        }
-
-        .select-custom {
-            background: rgba(15, 23, 42, 0.92);
-            color: var(--accent-copper);
-            border: 1px solid var(--border-color);
-            padding: 0.4rem 0.7rem;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            outline: none;
-        }
-
-        .highlight-toggle-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            background: rgba(15, 23, 42, 0.92);
-            border: 1px solid var(--accent-copper);
-            color: #fbbf24;
-            padding: 0.38rem 0.75rem;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .highlight-toggle-pill input {
-            accent-color: var(--accent-copper);
-            width: 15px;
-            height: 15px;
-            cursor: pointer;
-        }
-
-        .input-inline {
-            background: transparent;
-            border: none;
-            border-bottom: 1px dashed var(--border-color);
-            color: #ffffff;
-            width: 100%;
-            outline: none;
-            padding: 0.25rem 0;
-        }
-
-        .input-inline-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.4rem; }
-        .input-inline-sub { font-size: 0.92rem; color: #cbd5e1; }
-
-        .modal-editor-box {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 1.75rem;
-        }
-
-        .gallery-dropzone {
-            border: 2px dashed var(--border-color);
-            border-radius: 10px;
-            padding: 1.4rem;
-            text-align: center;
-            color: var(--text-muted);
-            cursor: pointer;
-            margin-bottom: 1.25rem;
-            transition: border-color 0.3s;
-        }
-
-        .gallery-dropzone:hover { border-color: var(--accent-copper); }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-            gap: 0.75rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .thumb-item {
-            position: relative;
-            height: 100px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-            background-size: cover;
-            background-position: center;
-            background-color: var(--bg-section-alt);
-        }
-
-        .thumb-item video { width: 100%; height: 100%; object-fit: cover; }
-
-        .thumb-item .video-badge {
-            position: absolute;
-            bottom: 4px;
-            left: 4px;
-            background: rgba(0,0,0,0.85);
-            color: var(--accent-copper);
-            font-size: 0.65rem;
-            font-weight: 800;
-            padding: 2px 6px;
-            border-radius: 4px;
-            z-index: 4;
-        }
-
-        .thumb-item .btn-remove {
-            position: absolute;
-            top: 4px;
-            right: 4px;
-            background: rgba(239, 68, 68, 0.9);
-            color: #ffffff;
-            border: none;
-            border-radius: 50%;
-            width: 22px;
-            height: 22px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
-            z-index: 5;
-        }
-
-        .field-stack { display: flex; flex-direction: column; gap: 1rem; }
-        .field-stack label { font-size: 0.85rem; font-weight: 700; color: var(--accent-copper); }
-        .field-stack textarea, .field-stack input, .field-stack select {
-            background: var(--bg-section-alt);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 0.75rem 0.9rem;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            outline: none;
-            width: 100%;
-        }
-        .field-stack textarea { resize: vertical; min-height: 95px; }
-
-        .projects-list-box {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 1.75rem;
-        }
-
-        .project-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--bg-section-alt);
-            border: 1px solid var(--border-color);
-            padding: 0.9rem 1rem;
-            border-radius: 10px;
-            margin-bottom: 0.75rem;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .project-row-info { display: flex; align-items: center; gap: 0.9rem; flex: 1; min-width: 250px; }
-        .project-row-thumb {
-            width: 56px;
-            height: 56px;
-            border-radius: 8px;
-            background-size: cover;
-            background-position: center;
-            border: 1px solid var(--border-color);
-            flex-shrink: 0;
-        }
-
-        .badge-scope {
-            display: inline-block;
-            font-size: 0.68rem;
-            font-weight: 800;
-            padding: 0.18rem 0.55rem;
-            border-radius: 4px;
-            text-transform: uppercase;
-            margin-right: 0.35rem;
-        }
-        .badge-scope.ambos { background: rgba(59, 130, 246, 0.18); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); }
-        .badge-scope.empresarial { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
-        .badge-scope.personal { background: rgba(168, 85, 247, 0.18); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); }
-        .badge-featured {
-            display: inline-block;
-            font-size: 0.68rem;
-            font-weight: 800;
-            padding: 0.18rem 0.55rem;
-            border-radius: 4px;
-            background: rgba(245, 158, 11, 0.2);
-            color: #fbbf24;
-            border: 1px solid rgba(245, 158, 11, 0.45);
-        }
-
-        /* =========================================================
-           MÓDULO PROMOCIONAL: BANNER SUPERIOR (data/promo.json)
-           ========================================================= */
-        .promo-preview-banner {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, rgba(217, 119, 6, 0.22) 100%);
-            border: 1px solid rgba(217, 119, 6, 0.45);
-            border-radius: 14px;
-            padding: 1.5rem 2rem;
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 1.5rem;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            margin-bottom: 1.5rem;
-        }
-
-        .promo-preview-banner.no-image {
-            grid-template-columns: 1fr;
-        }
-
-        .promo-preview-tag {
-            display: inline-block;
-            background: rgba(217, 119, 6, 0.2);
-            border: 1px solid var(--accent-copper);
-            color: var(--accent-copper);
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            padding: 0.25rem 0.7rem;
-            border-radius: 20px;
-            text-transform: uppercase;
-            margin-bottom: 0.65rem;
-        }
-
-        .promo-preview-img-box {
-            height: 150px;
-            border-radius: 10px;
-            border: 2px solid rgba(255,255,255,0.12);
-            background-size: cover;
-            background-position: center;
-            background-color: rgba(15, 23, 42, 0.6);
-            transform: rotate(-1.5deg);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.45);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
-
-        .promo-grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-
-        /* =========================================================
-           MÓDULO 2: EQUIPO INTEGRAL
-           ========================================================= */
-        .team-admin-grid {
-            display: grid;
-            grid-template-columns: 290px 1fr;
-            gap: 1.75rem;
-            align-items: start;
-        }
-
-        .team-sidebar {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-        }
-
-        .member-card-btn {
-            padding: 0.85rem 1rem;
-            border-radius: 8px;
-            background-color: var(--bg-section-alt);
-            border: 1px solid var(--border-color);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            text-align: left;
-            transition: all 0.2s;
-        }
-
-        .member-card-btn:hover, .member-card-btn.active {
-            border-color: var(--accent-copper);
-            background-color: rgba(217, 119, 6, 0.12);
-        }
-
-        .team-form-panel {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-
-        .profile-top-row {
-            display: grid;
-            grid-template-columns: 180px 1fr;
-            gap: 1.5rem;
-        }
-
-        .photo-drop-box {
-            border: 2px dashed var(--border-color);
-            border-radius: 12px;
-            background-color: var(--bg-section-alt);
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-        }
-
-        .photo-drop-box:hover { border-color: var(--accent-copper); }
-        .photo-drop-box img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: none;
-            z-index: 2;
-        }
-
-        .metadata-row {
-            display: grid;
-            grid-template-columns: 200px 1fr 40px;
-            gap: 0.6rem;
-            align-items: center;
-            margin-bottom: 0.5rem;
-        }
-
-        .proj-check-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.65rem;
-            background: var(--bg-section-alt);
-            border: 1px solid var(--border-color);
-            padding: 1rem;
-            border-radius: 8px;
-            max-height: 200px;
-            overflow-y: auto;
-        }
-
-        .proj-check-item {
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-            font-size: 0.85rem;
-            background: var(--bg-card);
-            padding: 0.5rem 0.7rem;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        /* =========================================================
-           MÓDULO 3: MANDO GERENCIAL & CDE SUPABASE
-           ========================================================= */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 1.2rem;
-            margin-bottom: 1.75rem;
-        }
-
-        .kpi-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.25rem 1.4rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .kpi-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 4px; height: 100%;
-            background-color: var(--accent-copper);
-        }
-
-        .kpi-card.amber::before { background-color: var(--warning-color); }
-        .kpi-card.green::before { background-color: var(--success-color); }
-        .kpi-card.blue::before { background-color: var(--accent-blue); }
-
-        .kpi-label { font-size: 0.76rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted); }
-        .kpi-value { font-size: 2.1rem; font-weight: 900; margin: 0.25rem 0; color: var(--text-main); }
-        .kpi-sub { font-size: 0.75rem; color: var(--text-muted); }
-
-        .gerencial-grid {
-            display: grid;
-            grid-template-columns: 1.8fr 1.2fr;
-            gap: 1.5rem;
-        }
-
-        .panel-box {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.5rem;
-        }
-
-        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
-        th { padding: 0.7rem 0.9rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); }
-        td { padding: 0.8rem 0.9rem; border-bottom: 1px solid rgba(51, 65, 85, 0.4); }
-
-        .badge-traffic {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0.25rem 0.6rem;
-            border-radius: 20px;
-            font-size: 0.72rem;
-            font-weight: 700;
-        }
-        .traffic-green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-        .traffic-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
-
-        .audit-feed { display: flex; flex-direction: column; gap: 0.75rem; max-height: 440px; overflow-y: auto; }
-        .audit-card {
-            background-color: var(--bg-section-alt);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 0.75rem 0.9rem;
-            font-size: 0.8rem;
-        }
-
-        .cat-bar-item { margin-bottom: 0.8rem; }
-        .cat-bar-track { height: 7px; background: var(--bg-section-alt); border-radius: 4px; overflow: hidden; margin-top: 4px; }
-        .cat-bar-fill { height: 100%; background: var(--accent-copper); }
-
-        .btn-danger-sm {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--danger-color);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            padding: 0.5rem 0.85rem;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-        .btn-danger-sm:hover { background: var(--danger-color); color: #ffffff; }
-
-        @media (max-width: 960px) {
-            .team-admin-grid, .gerencial-grid, .profile-top-row, .promo-preview-banner, .promo-grid-2 { grid-template-columns: 1fr; }
-            .metadata-row, .proj-check-grid { grid-template-columns: 1fr; }
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="brand-area">
-            <h1>Innov<span>ArqZ</span> — Centro de Control</h1>
-            <p>Administración Unificada: Portafolio, Banner Promocional, Equipo Integral y Supervisión CDE.</p>
-        </div>
+        <div class="brand">Innov<span>ArqZ</span> <small style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">ADMIN</small></div>
 
-        <div class="header-controls">
-            <a href="../index.html" class="btn-secondary" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
-                <i data-lucide="globe" style="width:15px;height:15px;"></i> Sitio Web
-            </a>
-            <a href="../portafolio.html" class="btn-secondary" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
-                <i data-lucide="briefcase" style="width:15px;height:15px;"></i> Portafolio
-            </a>
-            <button id="btnDriveAuth" type="button" class="btn-secondary" onclick="conectarGoogleDrive()" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
-                <i data-lucide="hard-drive" style="width:15px;height:15px; color: var(--accent-copper);"></i> Conectar Google Drive
+        <div class="admin-tabs" id="adminTabsBar" style="display: none;">
+            <button type="button" class="tab-btn active" onclick="switchTab('proyectos', this)">
+                <i data-lucide="folder-kanban" style="width: 15px; height: 15px;"></i> Proyectos
+            </button>
+            <button type="button" class="tab-btn" onclick="switchTab('equipo', this)">
+                <i data-lucide="users" style="width: 15px; height: 15px;"></i> Equipo
+            </button>
+            <button type="button" class="tab-btn" onclick="switchTab('hitos', this)">
+                <i data-lucide="milestone" style="width: 15px; height: 15px;"></i> Hitos
+            </button>
+            <button type="button" class="tab-btn" onclick="switchTab('promo', this)">
+                <i data-lucide="sparkles" style="width: 15px; height: 15px;"></i> Banner
+            </button>
+            <button type="button" class="tab-btn btn-secondary" onclick="cerrarSesionAdmin()">
+                <i data-lucide="log-out" style="width: 15px; height: 15px;"></i> Salir
             </button>
         </div>
     </header>
 
-    <!-- BARRA DE CONEXIÓN ÚNICA GITHUB -->
-    <div class="auth-master-bar">
-        <i data-lucide="github" style="color: var(--accent-copper); flex-shrink: 0;"></i>
-        <input type="password" id="ghToken" placeholder="GitHub Personal Access Token (ghp_...)" autocomplete="off">
-        <input type="text" id="ghRepo" placeholder="Usuario/Repositorio (ej. jarzuc19/innovarqz-web)">
-        <button type="button" class="btn-primary" onclick="sincronizarTodoDesdeGitHub()" style="padding: 0.65rem 1.3rem;">
-            <i data-lucide="refresh-cw" style="width:16px;height:16px;"></i> Conectar y Sincronizar Todo
-        </button>
+    <!-- LOGIN GITHUB TOKEN -->
+    <div class="container" id="authContainer">
+        <div class="auth-card">
+            <h2>Acceso Administrativo</h2>
+            <p class="sub">Ingresa tu Personal Access Token de GitHub para sincronizar directamente con <strong>jarzuc19/innovarqz-web</strong>.</p>
+            <div class="form-group">
+                <label for="ghTokenInput">GitHub Personal Access Token (PAT)</label>
+                <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+            </div>
+            <button type="button" class="btn" style="width: 100%;" onclick="iniciarSesionAdmin()">
+                <i data-lucide="key-round" style="width: 16px; height: 16px;"></i> Conectar Repositorio
+            </button>
+        </div>
     </div>
 
-    <div class="global-status" id="globalStatus"></div>
+    <!-- PANEL PRINCIPAL -->
+    <div class="container" id="mainAdminContainer" style="display: none;">
 
-    <!-- PESTAÑAS DEL DASHBOARD -->
-    <nav class="admin-nav-tabs">
-        <button type="button" class="tab-trigger active" onclick="cambiarPestana('tab-portafolio', this)">
-            <i data-lucide="folder-kanban" style="width:17px;height:17px;"></i> Portafolio & Destacados
-        </button>
-        <button type="button" class="tab-trigger" onclick="cambiarPestana('tab-promo', this)">
-            <i data-lucide="megaphone" style="width:17px;height:17px;"></i> Banner Promocional
-        </button>
-        <button type="button" class="tab-trigger" onclick="cambiarPestana('tab-personal', this)">
-            <i data-lucide="users" style="width:17px;height:17px;"></i> Equipo Integral
-        </button>
-        <button type="button" class="tab-trigger" onclick="cambiarPestana('tab-gerencial', this)">
-            <i data-lucide="activity" style="width:17px;height:17px;"></i> Mando Gerencial & CDE
-        </button>
-    </nav>
+        <!-- TAB 1: PROYECTOS -->
+        <div class="tab-panel active" id="panel-proyectos">
+            <div class="panel-card">
+                <h2 id="projFormTitle">Nuevo / Editar Proyecto</h2>
+                <p class="sub">Gestiona el catálogo publicado en <code>data/proyectos.json</code>.</p>
 
-    <!-- =====================================================================
-         PESTAÑA 1: PORTAFOLIO & PROYECTOS
-         ===================================================================== -->
-    <section id="tab-portafolio" class="tab-panel active">
-        <div class="wysiwyg-wrapper">
-            <div>
-                <div class="section-label"><i data-lucide="layout-template"></i> 1. Portada, Atribución y Metadatos del Proyecto</div>
-                <div class="card-preview">
-                    <div class="cover-dropzone" id="coverDropzone" onclick="document.getElementById('fileCover').click()">
-                        <i data-lucide="image-plus" style="width: 36px; height: 36px; margin-bottom:0.5rem;"></i>
-                        <span>Haz clic para seleccionar la imagen de Portada</span>
+                <input type="hidden" id="projEditIndex" value="-1">
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>ID Único (slug sin espacios)</label>
+                        <input type="text" id="projId" placeholder="ej. vivienda-rural-fase-1">
                     </div>
-                    <input type="file" id="fileCover" accept="image/*" style="display:none" onchange="previsualizarPortada(event)">
-                    <div class="cover-overlay"></div>
-
-                    <div class="card-content">
-                        <div class="selectors-row">
-                            <select id="selAlcance" class="select-custom" title="Dónde se mostrará este proyecto" style="border-color: var(--accent-copper);">
-                                <option value="ambos">Alcance: Empresarial + Personal (Ambos)</option>
-                                <option value="empresarial">Alcance: Solo Firma Empresarial</option>
-                                <option value="personal">Alcance: Solo Arq. James Zúñiga</option>
-                            </select>
-                            <label class="highlight-toggle-pill" title="Mostrar este proyecto en el banner rotativo de la página principal">
-                                <input type="checkbox" id="chkDestacado">
-                                <span>★ Destacar en Web Principal</span>
-                            </label>
-                        </div>
-
-                        <div class="selectors-row">
-                            <select id="selYear" class="select-custom" onchange="checkCustomOption(this)">
-                                <option value="2026">2026</option>
-                                <option value="2025">2025</option>
-                                <option value="2024">2024</option>
-                                <option value="2023">2023</option>
-                                <option value="custom">+ Nuevo Año</option>
-                            </select>
-                            <select id="selCategory" class="select-custom">
-                                <option value="bim">Diseño & BIM</option>
-                                <option value="obra">Infraestructura & Obra</option>
-                                <option value="interventoria">Interventoría</option>
-                                <option value="cim">Planificación Urbana (CIM)</option>
-                            </select>
-                            <select id="selStandard" class="select-custom" onchange="checkCustomOption(this)">
-                                <option value="ISO 19650">ISO 19650</option>
-                                <option value="NSR-10">NSR-10</option>
-                                <option value="BIM 5D">BIM 5D</option>
-                                <option value="BIM 6D">BIM 6D</option>
-                                <option value="BIM 7D">BIM 7D</option>
-                                <option value="EOT / GIS">EOT / GIS</option>
-                                <option value="custom">+ Nuevo Estándar</option>
-                            </select>
-                            <select id="selSoftware" class="select-custom" onchange="checkCustomOption(this)">
-                                <option value="Autodesk Revit">Autodesk Revit</option>
-                                <option value="Archicad + Revit">Archicad + Revit</option>
-                                <option value="AutoCAD Civil 3D">AutoCAD Civil 3D</option>
-                                <option value="Navisworks Manage">Navisworks Manage</option>
-                                <option value="ArcGIS / QGIS">ArcGIS / QGIS</option>
-                                <option value="Software APU">Software APU</option>
-                                <option value="custom">+ Nuevo Software</option>
-                            </select>
-                        </div>
-
-                        <input type="text" id="txtTitle" class="input-inline input-inline-title" placeholder="Título del Proyecto">
-                        <input type="text" id="txtSubtitle" class="input-inline input-inline-sub" placeholder="Ubicación — Alcance corto o Entidad">
+                    <div class="form-group">
+                        <label>Título del Proyecto</label>
+                        <input type="text" id="projTitle" placeholder="Ej. Vivienda Rural Fase 1">
                     </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Subtítulo / Ubicación</label>
+                        <input type="text" id="projSubtitle" placeholder="Ej. Ricaurte, Nariño — Diseño Arquitectónico">
+                    </div>
+                    <div class="form-group">
+                        <label>Año</label>
+                        <input type="text" id="projYear" value="2026">
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select id="projCategory">
+                            <option value="bim">Diseño & BIM</option>
+                            <option value="obra">Infraestructura & Obra</option>
+                            <option value="interventoria">Interventoría</option>
+                            <option value="cim">Planificación Urbana (CIM)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Perfil de Visualización</label>
+                        <select id="projAlcance">
+                            <option value="ambos">Ambos (Personal & Firma)</option>
+                            <option value="personal">Solo Arq. James Zúñiga</option>
+                            <option value="empresarial">Solo Firma Empresarial</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Destacado en Inicio</label>
+                        <select id="projDestacado">
+                            <option value="false">No</option>
+                            <option value="true">Sí (Vitrina Index)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Normativa / Estándar</label>
+                        <input type="text" id="projStandard" placeholder="Ej. ISO 19650 / NSR-10">
+                    </div>
+                    <div class="form-group">
+                        <label>Software Principal</label>
+                        <input type="text" id="projSoftware" placeholder="Ej. Autodesk Revit + Navisworks">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>URL Imagen de Portada</label>
+                    <input type="text" id="projCoverUrl" placeholder="https://lh3.googleusercontent.com/d/...">
+                </div>
+
+                <div class="form-group">
+                    <label>URLs de Galería (una por línea)</label>
+                    <textarea id="projGalleryUrls" placeholder="https://lh3.googleusercontent.com/d/..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Alcance Técnico</label>
+                    <textarea id="projScope" placeholder="Descripción detallada del alcance..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Herramientas & Metodología</label>
+                    <textarea id="projTools" placeholder="Detalle de entregables y software..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                    <button type="button" class="btn" onclick="guardarProyecto()">
+                        <i data-lucide="save" style="width: 16px; height: 16px;"></i> Guardar y Publicar Proyectos
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="limpiarFormProyecto()">Limpiar</button>
                 </div>
             </div>
 
-            <div>
-                <div class="section-label"><i data-lucide="file-text"></i> 2. Galería Multimedia y Ficha Técnica</div>
-                <div class="modal-editor-box">
-                    <div class="gallery-dropzone" onclick="document.getElementById('fileGallery').click()">
-                        <i data-lucide="upload-cloud" style="width: 28px; height: 28px;"></i>
-                        <p style="font-size:0.85rem; margin-top:0.3rem;">Haz clic para adjuntar renders, planos o videos cortos (MP4/WebM)</p>
-                    </div>
-                    <input type="file" id="fileGallery" accept="image/*,video/mp4,video/webm" multiple style="display:none" onchange="agregarArchivosGaleria(event)">
-
-                    <div class="gallery-grid" id="galleryGrid"></div>
-
-                    <div class="field-stack">
-                        <div>
-                            <label for="txtScope">Alcance del Proyecto & Desglose Técnico:</label>
-                            <textarea id="txtScope" placeholder="Describe la ejecución técnica, áreas, normatividad..."></textarea>
-                        </div>
-                        <div>
-                            <label for="txtTools">Herramientas & Ecosistema Tecnológico:</label>
-                            <textarea id="txtTools" placeholder="• Modelado: Autodesk Revit&#10;• Visualización: D5 Render"></textarea>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div style="display: flex; justify-content: flex-end; gap: 1rem; flex-wrap: wrap;">
-                <button type="button" class="btn-secondary" onclick="resetearFormularioProyecto()">
-                    <i data-lucide="plus-circle" style="width:16px;height:16px;"></i> Nuevo Proyecto
-                </button>
-                <button type="button" class="btn-primary" onclick="guardarYPublicarProyecto()">
-                    <i data-lucide="cloud-upload" style="width:16px;height:16px;"></i> Guardar y Publicar en GitHub
-                </button>
-            </div>
-
-            <div class="projects-list-box">
-                <div class="section-label"><i data-lucide="list-checks"></i> 3. Proyectos Publicados en data/proyectos.json</div>
-                <div id="projectsListContainer">
-                    <p style="color: var(--text-muted); font-size: 0.85rem;">Conecta tu Token de GitHub arriba para cargar los proyectos.</p>
-                </div>
+            <div class="panel-card">
+                <h2>Proyectos Registrados (<span id="projCountBadge">0</span>)</h2>
+                <div class="item-list" id="projListContainer" style="margin-top: 1rem;"></div>
             </div>
         </div>
-    </section>
 
-    <!-- =====================================================================
-         PESTAÑA NUEVA: BANNER PROMOCIONAL SUPERIOR (data/promo.json)
-         ===================================================================== -->
-    <section id="tab-promo" class="tab-panel">
-        <div class="wysiwyg-wrapper">
-            <div class="modal-editor-box">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
-                    <div class="section-label" style="margin-bottom: 0;">
-                        <i data-lucide="megaphone"></i> Campaña Promocional Superior (data/promo.json)
-                    </div>
-                    <label class="highlight-toggle-pill" style="padding: 0.55rem 1rem; font-size: 0.88rem;">
-                        <input type="checkbox" id="promoActivo" checked onchange="actualizarPreviewPromo()">
-                        <span>Mostrar Banner en la Web Principal</span>
-                    </label>
-                </div>
+        <!-- TAB 2: EQUIPO -->
+        <div class="tab-panel" id="panel-equipo">
+            <div class="panel-card">
+                <h2 id="teamFormTitle">Integrante del Equipo</h2>
+                <p class="sub">Gestiona los perfiles publicados en <code>data/personal.json</code>.</p>
 
-                <!-- VISTA PREVIA EN VIVO DEL BANNER -->
-                <div class="promo-preview-banner" id="promoPreviewBox">
-                    <div>
-                        <span class="promo-preview-tag" id="prevPromoTag">LANZAMIENTO OFICIAL</span>
-                        <h3 id="prevPromoTitle" style="font-size: 1.35rem; font-weight: 800; color: #ffffff; margin-bottom: 0.45rem;">
-                            Diagnóstico BIM / CIM sin costo para tu proyecto
-                        </h3>
-                        <p id="prevPromoSub" style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 1rem; line-height: 1.5;">
-                            Agenda una sesión ejecutiva de 20 minutos para evaluar la viabilidad técnica y normativa de tu obra.
-                        </p>
-                        <span class="btn-primary" style="display: inline-flex; padding: 0.55rem 1.15rem; font-size: 0.85rem; pointer-events: none;" id="prevPromoBtn">
-                            Agendar Valoración
-                        </span>
+                <input type="hidden" id="teamEditIndex" value="-1">
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>ID Integrante</label>
+                        <input type="text" id="teamId" placeholder="ej. james-zuniga">
                     </div>
-                    <div class="promo-preview-img-box" id="prevPromoImgBox">
-                        <span>Sin imagen promocional</span>
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" id="teamNombre" placeholder="Arq. James Ramiro Zúñiga Caipe">
                     </div>
                 </div>
 
-                <div class="field-stack">
-                    <div class="promo-grid-2">
-                        <div>
-                            <label for="promoEtiqueta">Etiqueta Superior (Badge)</label>
-                            <input type="text" id="promoEtiqueta" value="LANZAMIENTO OFICIAL" oninput="actualizarPreviewPromo()">
-                        </div>
-                        <div>
-                            <label for="promoTextoBoton">Texto del Botón</label>
-                            <input type="text" id="promoTextoBoton" value="Agendar Valoración" oninput="actualizarPreviewPromo()">
-                        </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Cargo Principal</label>
+                        <input type="text" id="teamCargo" placeholder="Director General & Coordinador BIM / CIM">
                     </div>
-
-                    <div>
-                        <label for="promoTitulo">Título Principal de la Promoción</label>
-                        <input type="text" id="promoTitulo" value="Diagnóstico BIM / CIM sin costo para tu proyecto" oninput="actualizarPreviewPromo()">
+                    <div class="form-group">
+                        <label>URL Fotografía</label>
+                        <input type="text" id="teamFoto" placeholder="https://lh3.googleusercontent.com/d/...">
                     </div>
+                </div>
 
-                    <div>
-                        <label for="promoSubtitulo">Descripción Corta</label>
-                        <textarea id="promoSubtitulo" style="min-height: 70px;" oninput="actualizarPreviewPromo()">Agenda una sesión ejecutiva de 20 minutos para evaluar la viabilidad técnica y normativa de tu obra.</textarea>
+                <div class="form-group">
+                    <label>Etiquetas (separadas por coma)</label>
+                    <input type="text" id="teamTags" placeholder="Arq. UDENAR, buildingSMART, BIM 5D">
+                </div>
+
+                <div class="form-group">
+                    <label>Biografía Profesional</label>
+                    <textarea id="teamBio" placeholder="Resumen ejecutivo..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Formación Académica y Certificaciones (una por línea)</label>
+                    <textarea id="teamEducacion" placeholder="• Arquitecto: Universidad de Nariño..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                    <button type="button" class="btn" onclick="guardarIntegrante()">
+                        <i data-lucide="save" style="width: 16px; height: 16px;"></i> Guardar y Publicar Equipo
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="limpiarFormEquipo()">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h2>Equipo Registrado (<span id="teamCountBadge">0</span>)</h2>
+                <div class="item-list" id="teamListContainer" style="margin-top: 1rem;"></div>
+            </div>
+        </div>
+
+        <!-- TAB 3: HITOS INSTITUCIONALES -->
+        <div class="tab-panel" id="panel-hitos">
+            <div class="panel-card">
+                <h2 id="hitoFormTitle">Nuevo / Editar Hito Institucional</h2>
+                <p class="sub">Administra la línea de tiempo horizontal de <code>nosotros.html</code> (<code>data/hitos.json</code>).</p>
+
+                <input type="hidden" id="hitoEditIndex" value="-1">
+
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label>Etiqueta de Fecha Visible</label>
+                        <input type="text" id="hitoYear" placeholder="Ej. 2026 • Consolidación">
                     </div>
+                    <div class="form-group">
+                        <label>Año Inicio (extremo barra)</label>
+                        <input type="text" id="hitoStartYear" placeholder="Ej. 2026">
+                    </div>
+                    <div class="form-group">
+                        <label>Año Fin (extremo barra)</label>
+                        <input type="text" id="hitoEndYear" placeholder="Ej. 2026">
+                    </div>
+                </div>
 
-                    <div class="promo-grid-2">
-                        <div>
-                            <label for="promoEnlace">Enlace del Botón (ej. #contacto o link de WhatsApp)</label>
-                            <input type="text" id="promoEnlace" value="#contacto">
-                        </div>
-                        <div>
-                            <label>Imagen / Pieza Gráfica Opcional</label>
-                            <div style="display: flex; gap: 0.5rem;">
-                                <input type="file" id="filePromoImg" accept="image/*" style="display:none" onchange="subirImagenPromoDrive(event)">
-                                <button type="button" class="btn-secondary" style="flex: 1; justify-content: center;" onclick="document.getElementById('filePromoImg').click()">
-                                    <i data-lucide="image-plus" style="width:16px;height:16px;"></i> Subir Imagen a Drive
-                                </button>
-                                <button type="button" class="btn-danger-sm" onclick="quitarImagenPromo()" title="Quitar imagen">
-                                    <i data-lucide="x" style="width:15px;height:15px;"></i>
-                                </button>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Título del Hito</label>
+                        <input type="text" id="hitoTitle" placeholder="Ej. InnovArqZ Soluciones Integrales S.A.S.">
+                    </div>
+                    <div class="form-group">
+                        <label>Ícono del Nodo en Línea de Tiempo</label>
+                        <div style="display: flex; gap: 0.65rem; align-items: center;">
+                            <select id="hitoIcon" onchange="actualizarPreviewIconoHito()">
+                                <option value="compass">compass (Brújula / Estructuración)</option>
+                                <option value="graduation-cap">graduation-cap (Académico / Grado)</option>
+                                <option value="building-2">building-2 (Empresa / Edificación)</option>
+                                <option value="cpu">cpu (Tecnología / BIM / CIM)</option>
+                                <option value="award">award (Certificación / Reconocimiento)</option>
+                                <option value="shield-check">shield-check (Normativa / Calidad)</option>
+                                <option value="milestone">milestone (Hito General)</option>
+                                <option value="rocket">rocket (Lanzamiento / Expansión)</option>
+                                <option value="briefcase">briefcase (Contrato / Consultoría)</option>
+                                <option value="globe">globe (Alianza / Cobertura Regional)</option>
+                            </select>
+                            <div class="icon-preview-box" id="hitoIconPreview">
+                                <i data-lucide="compass" style="width: 20px; height: 20px;"></i>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
-                    <button type="button" class="btn-primary" onclick="guardarPromoEnGitHub()">
-                        <i data-lucide="cloud-upload" style="width:16px;height:16px;"></i> Guardar y Publicar Banner Promocional
-                    </button>
+                <div class="form-group">
+                    <label>Descripción Detallada (visible al hacer clic en el modal flotante)</label>
+                    <textarea id="hitoDesc" placeholder="Describe el logro, alcance o proyección estratégica de este hito..."></textarea>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- =====================================================================
-         PESTAÑA 2: EQUIPO INTEGRAL (PERSONAL)
-         ===================================================================== -->
-    <section id="tab-personal" class="tab-panel">
-        <div class="team-admin-grid">
-            <div class="team-sidebar">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                    <span style="font-size: 0.85rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Integrantes</span>
-                    <button type="button" class="btn-primary" style="padding: 0.4rem 0.75rem; font-size: 0.78rem;" onclick="crearNuevoIntegrante()">
-                        <i data-lucide="plus" style="width:14px;height:14px;"></i> Nuevo
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                    <button type="button" class="btn" onclick="guardarHito()">
+                        <i data-lucide="save" style="width: 16px; height: 16px;"></i> Guardar y Publicar Hitos
                     </button>
-                </div>
-                <div id="membersListContainer" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                    <p style="color: var(--text-muted); font-size: 0.82rem; text-align: center; padding: 1rem;">Conecta GitHub para cargar perfiles.</p>
+                    <button type="button" class="btn btn-secondary" onclick="limpiarFormHito()">Limpiar</button>
                 </div>
             </div>
 
-            <div class="team-form-panel" id="teamFormPanel">
-                <div class="section-label"><i data-lucide="user"></i> Perfil del Profesional (data/personal.json)</div>
-
-                <div class="profile-top-row">
-                    <div>
-                        <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:0.4rem;">Fotografía (3:4)</label>
-                        <div class="photo-drop-box" onclick="document.getElementById('memberPhotoInput').click()">
-                            <input type="file" id="memberPhotoInput" accept="image/*" style="display:none" onchange="subirFotoIntegranteDrive(event)">
-                            <img id="memberPhotoPreview" alt="Foto perfil">
-                            <div id="memberPhotoPlaceholder" style="text-align:center; color:var(--text-muted); padding:0.75rem;">
-                                <i data-lucide="image-plus" style="width:26px;height:26px; color:var(--accent-copper);"></i>
-                                <span style="font-size:0.75rem; display:block; margin-top:4px;">Subir foto a Drive</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="field-stack">
-                        <div>
-                            <label for="memberId">ID Único (ej. james-zuniga)</label>
-                            <input type="text" id="memberId" oninput="sincronizarMemoriaIntegrante()">
-                        </div>
-                        <div>
-                            <label for="memberName">Nombre Completo</label>
-                            <input type="text" id="memberName" oninput="sincronizarMemoriaIntegrante()">
-                        </div>
-                        <div>
-                            <label for="memberRole">Cargo Principal (Tarjeta)</label>
-                            <input type="text" id="memberRole" oninput="sincronizarMemoriaIntegrante()">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="field-stack">
-                    <div>
-                        <label for="memberTags">Etiquetas (separadas por coma)</label>
-                        <input type="text" id="memberTags" placeholder="Arq. UDENAR, buildingSMART, BIM 5D" oninput="sincronizarMemoriaIntegrante()">
-                    </div>
-
-                    <div>
-                        <label for="modalSubtitle">Subtítulo en Modal</label>
-                        <input type="text" id="modalSubtitle" placeholder="Fundador & Principal Manager" oninput="sincronizarMemoriaIntegrante()">
-                    </div>
-
-                    <div>
-                        <label>Credenciales con Icono</label>
-                        <div id="metadataContainer"></div>
-                        <button type="button" class="btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.78rem; margin-top: 0.35rem;" onclick="agregarCredencial()">
-                            <i data-lucide="plus" style="width:14px;height:14px;"></i> Agregar Credencial
-                        </button>
-                    </div>
-
-                    <div>
-                        <label for="modalExecDesc">Perfil Ejecutivo & Dirección Técnica</label>
-                        <textarea id="modalExecDesc" oninput="sincronizarMemoriaIntegrante()"></textarea>
-                    </div>
-
-                    <div>
-                        <label for="modalEducation">Formación Académica & Certificaciones (una por línea)</label>
-                        <textarea id="modalEducation" oninput="sincronizarMemoriaIntegrante()"></textarea>
-                    </div>
-
-                    <div>
-                        <label>Proyectos Asociados (sincronizados con data/proyectos.json)</label>
-                        <div class="proj-check-grid" id="memberProjectsGrid"></div>
-                    </div>
-                </div>
-
-                <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border-color); flex-wrap: wrap; gap: 1rem;">
-                    <button type="button" class="btn-danger-sm" id="btnEliminarIntegrante" onclick="eliminarIntegranteActual()">
-                        <i data-lucide="trash-2" style="width:15px;height:15px;"></i> Eliminar Integrante
-                    </button>
-                    <button type="button" class="btn-primary" onclick="guardarPersonalEnGitHub()">
-                        <i data-lucide="cloud-upload" style="width:16px;height:16px;"></i> Guardar y Publicar Personal
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         PESTAÑA 3: MANDO GERENCIAL & CDE SUPABASE
-         ===================================================================== -->
-    <section id="tab-gerencial" class="tab-panel">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
-            <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--text-muted);">
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: var(--success-color); display: inline-block;"></span>
-                <span id="supabaseStatusText">Conectando a Supabase CDE...</span>
-            </div>
-
-            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                <a href="https://cde.innovarqzsas.com" target="_blank" class="btn-primary" style="padding: 0.55rem 1.1rem; font-size: 0.82rem;">
-                    <i data-lucide="box" style="width:15px;height:15px;"></i> Mesa CDE ISO 19650
-                </a>
-                <a href="https://cde.innovarqzsas.com/cde-admin.html" target="_blank" class="btn-secondary" style="padding: 0.55rem 1.1rem; font-size: 0.82rem;">
-                    <i data-lucide="key-round" style="width:15px;height:15px;"></i> Usuarios CDE
-                </a>
+            <div class="panel-card">
+                <h2>Hitos en Línea de Tiempo (<span id="hitoCountBadge">0</span>)</h2>
+                <p class="sub" style="margin-bottom: 1rem;">El primer hito define la fecha inicial de la barra y el último define la fecha final.</p>
+                <div class="item-list" id="hitoListContainer"></div>
             </div>
         </div>
 
-        <div class="kpi-grid">
-            <div class="kpi-card">
-                <div class="kpi-label">Proyectos Activos (CDE)</div>
-                <div class="kpi-value" id="kpiActiveProjects">--</div>
-                <div class="kpi-sub">Obras y contratos en Supabase</div>
-            </div>
-            <div class="kpi-card amber">
-                <div class="kpi-label">Aduana Técnica (SHARED)</div>
-                <div class="kpi-value" id="kpiSharedCount">--</div>
-                <div class="kpi-sub">Entregables en revisión</div>
-            </div>
-            <div class="kpi-card green">
-                <div class="kpi-label">Aprobaciones (PUBLISHED)</div>
-                <div class="kpi-value" id="kpiApprovedCount">--</div>
-                <div class="kpi-sub">Actas y modelos aprobados</div>
-            </div>
-            <div class="kpi-card blue">
-                <div class="kpi-label">Especialistas en Nómina</div>
-                <div class="kpi-value" id="kpiTeamCount">--</div>
-                <div class="kpi-sub">Perfiles en data/personal.json</div>
+        <!-- TAB 4: BANNER PROMOCIONAL -->
+        <div class="tab-panel" id="panel-promo">
+            <div class="panel-card">
+                <h2>Configuración del Banner Promocional</h2>
+                <p class="sub">Controla el anuncio superior de <code>index.html</code> (<code>data/promo.json</code>).</p>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Estado del Banner</label>
+                        <select id="promoActivo">
+                            <option value="true">Activo (Visible)</option>
+                            <option value="false">Inactivo (Oculto)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Etiqueta Superior</label>
+                        <input type="text" id="promoEtiqueta" placeholder="LANZAMIENTO OFICIAL">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Título Principal (Marquesina)</label>
+                    <input type="text" id="promoTitulo" placeholder="Diagnóstico BIM / CIM sin costo para tu proyecto">
+                </div>
+
+                <div class="form-group">
+                    <label>Subtítulo Descriptivo</label>
+                    <input type="text" id="promoSubtitulo" placeholder="Agenda una sesión ejecutiva de 20 minutos...">
+                </div>
+
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label>Texto Pestaña Inferior</label>
+                        <input type="text" id="promoTextoBoton" placeholder="Agendar Valoración">
+                    </div>
+                    <div class="form-group">
+                        <label>Enlace Pestaña</label>
+                        <input type="text" id="promoEnlaceBoton" placeholder="#contacto">
+                    </div>
+                    <div class="form-group">
+                        <label>URL Imagen Fundida Izquierda</label>
+                        <input type="text" id="promoImagenUrl" placeholder="https://lh3.googleusercontent.com/d/...">
+                    </div>
+                </div>
+
+                <button type="button" class="btn" onclick="guardarPromo()">
+                    <i data-lucide="save" style="width: 16px; height: 16px;"></i> Publicar Banner Promocional
+                </button>
             </div>
         </div>
 
-        <div class="gerencial-grid">
-            <div class="panel-box">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <h3 style="font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-                        <i data-lucide="activity" style="color: var(--accent-copper); width:18px;height:18px;"></i> Matriz Operativa CDE
-                    </h3>
-                    <button type="button" onclick="cargarDatosGerenciales()" style="background:none; border:none; color:var(--text-muted); cursor:pointer;" title="Refrescar">
-                        <i data-lucide="refresh-cw" style="width:16px;height:16px;"></i>
-                    </button>
-                </div>
+    </div>
 
-                <div style="overflow-x: auto; margin-bottom: 1.75rem;">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Código</th>
-                                <th>Proyecto</th>
-                                <th>Estado</th>
-                                <th>Enlace</th>
-                            </tr>
-                        </thead>
-                        <tbody id="cdeProjectsTable">
-                            <tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Consultando Supabase...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <h3 style="font-size: 0.95rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i data-lucide="pie-chart" style="color: var(--accent-copper); width:17px;height:17px;"></i> Distribución del Portafolio Web
-                </h3>
-                <div id="portfolioStatsBars"></div>
-            </div>
-
-            <div class="panel-box">
-                <h3 style="font-size: 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i data-lucide="shield-alert" style="color: var(--accent-copper); width:18px;height:18px;"></i> Bitácora Forense (CDE)
-                </h3>
-                <div class="audit-feed" id="auditLogsFeed">
-                    <p style="color: var(--text-muted); font-size: 0.82rem; text-align: center;">Cargando bitácora...</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="toast" id="toastMsg">Operación completada</div>
 
     <script>
-        // =====================================================================
-        // CONFIGURACIÓN CENTRAL Y ESTADO COMPARTIDO
-        // =====================================================================
-        const DRIVE_PORTFOLIO_FOLDER_ID = '10ZTEUOmCPC3SpoBsK1VrDi4CHbc6YPxp';
-        const GOOGLE_CLIENT_ID = '439950413378-fom79e2ejgc8rrkmdofo0a5i2anbju7i.apps.googleusercontent.com';
+        const REPO_OWNER = 'jarzuc19';
+        const REPO_NAME = 'innovarqz-web';
+        const BRANCH = 'main';
 
-        const SUPABASE_URL = "https://bjlqtzrcrofpqlmyvoob.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_htPtQvL-1wrLfu7ACHBg1w_epAZsu1E";
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-        let driveAccessToken = null;
-        let proyectosData = [];
-        let personalData = [];
-        let promoData = {
-            activo: true,
-            etiqueta: 'LANZAMIENTO OFICIAL',
-            titulo: 'Diagnóstico BIM / CIM sin costo para tu proyecto',
-            subtitulo: 'Agenda una sesión ejecutiva de 20 minutos para evaluar la viabilidad técnica y normativa de tu obra.',
-            textoBoton: 'Agendar Valoración',
-            enlaceBoton: '#contacto',
-            imagenUrl: ''
-        };
-
-        // Estado Editor Proyectos
-        let currentProjectEditId = null;
-        let coverFile = null;
-        let existingCoverUrl = null;
-        let newGalleryFiles = [];
-        let existingGalleryUrls = [];
-
-        // Estado Editor Personal
-        let currentMemberIdx = 0;
-
-        const listaIconos = [
-            { valor: "award", etiqueta: "🏆 Medalla / Matrícula" },
-            { valor: "shield-check", etiqueta: "🛡️ Escudo / Certificación" },
-            { valor: "map-pin", etiqueta: "📍 Ubicación / Ciudad" },
-            { valor: "graduation-cap", etiqueta: "🎓 Grado / Universidad" },
-            { valor: "briefcase", etiqueta: "💼 Experiencia" },
-            { valor: "cpu", etiqueta: "💻 Tecnología / BIM" },
-            { valor: "user", etiqueta: "👤 Perfil" }
-        ];
+        let ghToken = sessionStorage.getItem('innovarqz_gh_token') || '';
+        let projectsData = [], projectsSha = null;
+        let personalData = [], personalSha = null;
+        let hitosData = [], hitosSha = null;
+        let promoData = {}, promoSha = null;
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
-            
-            const savedToken = localStorage.getItem('gh_token_innovarqz') || localStorage.getItem('gh_token_pers') || '';
-            const savedRepo = localStorage.getItem('gh_repo_innovarqz') || localStorage.getItem('gh_repo_pers') || 'jarzuc19/innovarqz-web';
-            
-            document.getElementById('ghToken').value = savedToken;
-            document.getElementById('ghRepo').value = savedRepo;
-
-            if (savedToken && savedRepo) {
-                sincronizarTodoDesdeGitHub();
-            } else {
-                cargarPromoEnFormulario();
+            if (ghToken) {
+                mostrarPanelPrincipal();
             }
-            cargarDatosGerenciales();
         });
 
-        function cambiarPestana(tabId, btn) {
+        function showToast(msg, isError = false) {
+            const t = document.getElementById('toastMsg');
+            t.innerText = msg;
+            t.style.borderColor = isError ? 'var(--danger)' : 'var(--success)';
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 3600);
+        }
+
+        function iniciarSesionAdmin() {
+            const val = document.getElementById('ghTokenInput').value.trim();
+            if (!val) {
+                showToast('Ingresa un token válido de GitHub', true);
+                return;
+            }
+            ghToken = val;
+            sessionStorage.setItem('innovarqz_gh_token', ghToken);
+            mostrarPanelPrincipal();
+        }
+
+        function cerrarSesionAdmin() {
+            sessionStorage.removeItem('innovarqz_gh_token');
+            ghToken = '';
+            location.reload();
+        }
+
+        function switchTab(tabName, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.tab-trigger').forEach(b => b.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            btn.classList.add('active');
+            const panel = document.getElementById(`panel-${tabName}`);
+            if (panel) panel.classList.add('active');
+        }
+
+        async function mostrarPanelPrincipal() {
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('mainAdminContainer').style.display = 'block';
+            document.getElementById('adminTabsBar').style.display = 'flex';
             if (window.lucide) lucide.createIcons();
+
+            await Promise.all([
+                cargarArchivoGitHub('data/proyectos.json').then(r => {
+                    projectsData = Array.isArray(r.content) ? r.content : [];
+                    projectsSha = r.sha;
+                    renderProyectosAdmin();
+                }),
+                cargarArchivoGitHub('data/personal.json').then(r => {
+                    personalData = Array.isArray(r.content) ? r.content : [];
+                    personalSha = r.sha;
+                    renderEquipoAdmin();
+                }),
+                cargarArchivoGitHub('data/hitos.json').then(r => {
+                    hitosData = Array.isArray(r.content) ? r.content : [];
+                    hitosSha = r.sha;
+                    renderHitosAdmin();
+                }),
+                cargarArchivoGitHub('data/promo.json').then(r => {
+                    promoData = r.content || {};
+                    promoSha = r.sha;
+                    cargarFormPromo();
+                })
+            ]);
         }
 
-        function mostrarAlerta(msg, tipo = 'success') {
-            const box = document.getElementById('globalStatus');
-            box.className = `global-status ${tipo}`;
-            const icon = tipo === 'success' ? 'check-circle' : (tipo === 'error' ? 'alert-triangle' : 'refresh-cw');
-            box.innerHTML = `<i data-lucide="${icon}" style="width:18px;height:18px;"></i> <span>${msg}</span>`;
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function decodeGitHubBase64(base64Str) {
-            const cleanB64 = base64Str.replace(/\s/g, '');
-            const binString = atob(cleanB64);
-            const bytes = Uint8Array.from(binString, m => m.codePointAt(0));
-            return new TextDecoder().decode(bytes);
-        }
-
-        function encodeGitHubBase64(obj) {
-            const jsonStr = JSON.stringify(obj, null, 2);
-            const utf8Bytes = new TextEncoder().encode(jsonStr);
-            let binString = "";
-            utf8Bytes.forEach(b => { binString += String.fromCodePoint(b); });
-            return btoa(binString);
-        }
-
-        // =====================================================================
-        // AUTENTICACIÓN GOOGLE DRIVE OAUTH2
-        // =====================================================================
-        function conectarGoogleDrive() {
-            const client = google.accounts.oauth2.initTokenClient({
-                client_id: GOOGLE_CLIENT_ID,
-                scope: 'https://www.googleapis.com/auth/drive.file',
-                callback: (tokenResponse) => {
-                    if (tokenResponse && tokenResponse.access_token) {
-                        driveAccessToken = tokenResponse.access_token;
-                        const btn = document.getElementById('btnDriveAuth');
-                        btn.innerHTML = `<i data-lucide="check-circle" style="width:15px;height:15px; color:var(--success-color);"></i> Drive Conectado`;
-                        btn.style.borderColor = 'var(--success-color)';
-                        if (window.lucide) lucide.createIcons();
-                        mostrarAlerta('Google Drive conectado correctamente para subida de archivos.', 'success');
+        async function cargarArchivoGitHub(path) {
+            try {
+                const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}?ref=${BRANCH}&t=${Date.now()}`, {
+                    headers: {
+                        'Authorization': `token ${ghToken}`,
+                        'Accept': 'application/vnd.github.v3+json'
                     }
-                }
-            });
-            client.requestAccessToken();
-        }
-
-        // =====================================================================
-        // SINCRONIZACIÓN UNIFICADA CON GITHUB (/data/)
-        // =====================================================================
-        async function sincronizarTodoDesdeGitHub() {
-            const token = document.getElementById('ghToken').value.trim();
-            const repo = document.getElementById('ghRepo').value.trim();
-
-            if (!token || !repo) {
-                mostrarAlerta('Ingresa tu Personal Access Token y el Repositorio de GitHub.', 'error');
-                return;
-            }
-
-            localStorage.setItem('gh_token_innovarqz', token);
-            localStorage.setItem('gh_repo_innovarqz', repo);
-
-            mostrarAlerta('Sincronizando proyectos, banner promocional y equipo desde GitHub...', 'syncing');
-
-            const headers = {
-                'Authorization': `token ${token}`,
-                'Accept': 'application/vnd.github.v3+json'
-            };
-
-            try {
-                // 1. Cargar data/proyectos.json
-                let resProj = await fetch(`https://api.github.com/repos/${repo}/contents/data/proyectos.json`, { headers });
-                if (!resProj.ok) resProj = await fetch(`https://api.github.com/repos/${repo}/contents/proyectos.json`, { headers });
-                if (resProj.ok) {
-                    const infoProj = await resProj.json();
-                    proyectosData = JSON.parse(decodeGitHubBase64(infoProj.content));
-                } else {
-                    proyectosData = [];
-                }
-
-                // 2. Cargar data/personal.json
-                let resPers = await fetch(`https://api.github.com/repos/${repo}/contents/data/personal.json`, { headers });
-                if (!resPers.ok) resPers = await fetch(`https://api.github.com/repos/${repo}/contents/personal.json`, { headers });
-                if (resPers.ok) {
-                    const infoPers = await resPers.json();
-                    personalData = JSON.parse(decodeGitHubBase64(infoPers.content));
-                } else {
-                    personalData = [];
-                }
-
-                // 3. Cargar data/promo.json (si existe)
-                const resPromo = await fetch(`https://api.github.com/repos/${repo}/contents/data/promo.json`, { headers });
-                if (resPromo.ok) {
-                    const infoPromo = await resPromo.json();
-                    promoData = { ...promoData, ...JSON.parse(decodeGitHubBase64(infoPromo.content)) };
-                }
-
-                renderizarListaProyectos();
-                renderizarListaIntegrantes();
-                cargarPromoEnFormulario();
-
-                if (personalData.length > 0) {
-                    cargarIntegranteEnFormulario(0);
-                } else {
-                    crearNuevoIntegrante();
-                }
-
-                document.getElementById('kpiTeamCount').textContent = personalData.length;
-                renderizarEstadisticasPortafolio(proyectosData);
-                mostrarAlerta(`Sincronización completa: ${proyectosData.length} proyectos, ${personalData.length} perfiles y configuración promocional cargados.`, 'success');
-
+                });
+                if (!res.ok) return { content: null, sha: null };
+                const json = await res.json();
+                const decoded = decodeURIComponent(escape(atob(json.content.replace(/\n/g, ''))));
+                return { content: JSON.parse(decoded), sha: json.sha };
             } catch (err) {
-                console.error(err);
-                mostrarAlerta('Error al sincronizar con GitHub: ' + err.message, 'error');
+                console.warn(`Error leyendo ${path}:`, err);
+                return { content: null, sha: null };
             }
         }
 
-        async function escribirArchivoGitHub(filePath, dataObj, commitMessage) {
-            const token = document.getElementById('ghToken').value.trim();
-            const repo = document.getElementById('ghRepo').value.trim();
-            const url = `https://api.github.com/repos/${repo}/contents/${filePath}`;
-            const headers = {
-                'Authorization': `token ${token}`,
-                'Accept': 'application/vnd.github.v3+json',
-                'Content-Type': 'application/json'
+        async function guardarArchivoGitHub(path, dataObj, currentSha, commitMsg) {
+            const jsonStr = JSON.stringify(dataObj, null, 2);
+            const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+
+            const body = {
+                message: commitMsg,
+                content: encoded,
+                branch: BRANCH
             };
+            if (currentSha) body.sha = currentSha;
 
-            let sha = undefined;
-            const checkRes = await fetch(url, { headers });
-            if (checkRes.ok) {
-                const existing = await checkRes.json();
-                sha = existing.sha;
-            }
-
-            const putRes = await fetch(url, {
+            const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`, {
                 method: 'PUT',
-                headers,
-                body: JSON.stringify({
-                    message: commitMessage,
-                    content: encodeGitHubBase64(dataObj),
-                    sha
-                })
-            });
-
-            if (!putRes.ok) {
-                const err = await putRes.json();
-                throw new Error(err.message || 'No se pudo guardar en GitHub');
-            }
-        }
-
-        // =====================================================================
-        // FUNCIONES DE SUBIDA A GOOGLE DRIVE
-        // =====================================================================
-        async function crearCarpetaDrive(nombre, parentId) {
-            const res = await fetch('https://www.googleapis.com/drive/v3/files', {
-                method: 'POST',
                 headers: {
-                    'Authorization': 'Bearer ' + driveAccessToken,
+                    'Authorization': `token ${ghToken}`,
+                    'Accept': 'application/vnd.github.v3+json',
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({
-                    name: nombre,
-                    mimeType: 'application/vnd.google-apps.folder',
-                    parents: [parentId]
-                })
-            });
-            if (!res.ok) throw new Error('Error al crear carpeta en Drive');
-            const data = await res.json();
-            return data.id;
-        }
-
-        async function subirArchivoDrive(file, folderId, customName, isVideo = false) {
-            const buffer = await file.arrayBuffer();
-            const metaRes = await fetch('https://www.googleapis.com/drive/v3/files', {
-                method: 'POST',
-                headers: {
-                    'Authorization': 'Bearer ' + driveAccessToken,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    name: customName || file.name,
-                    mimeType: file.type || 'application/octet-stream',
-                    parents: [folderId]
-                })
-            });
-            if (!metaRes.ok) throw new Error('Error al inicializar archivo en Drive');
-            const meta = await metaRes.json();
-            const fileId = meta.id;
-
-            const upRes = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`, {
-                method: 'PATCH',
-                headers: {
-                    'Authorization': 'Bearer ' + driveAccessToken,
-                    'Content-Type': file.type || 'application/octet-stream'
-                },
-                body: buffer
-            });
-            if (!upRes.ok) throw new Error('Error al subir archivo binario a Drive');
-
-            await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}/permissions`, {
-                method: 'POST',
-                headers: {
-                    'Authorization': 'Bearer ' + driveAccessToken,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ role: 'reader', type: 'anyone' })
+                body: JSON.stringify(body)
             });
 
-            return isVideo
-                ? `https://drive.google.com/file/d/${fileId}/preview?type=video`
-                : `https://lh3.googleusercontent.com/d/${fileId}`;
-        }
-
-        // =====================================================================
-        // LÓGICA MÓDULO 1: PORTAFOLIO & PROYECTOS
-        // =====================================================================
-        function previsualizarPortada(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            coverFile = file;
-            existingCoverUrl = null;
-            const reader = new FileReader();
-            reader.onload = e => aplicarImagenPortada(e.target.result);
-            reader.readAsDataURL(file);
-        }
-
-        function aplicarImagenPortada(url) {
-            const dz = document.getElementById('coverDropzone');
-            dz.style.backgroundImage = `url('${url}')`;
-            dz.classList.add('has-image');
-            dz.querySelector('span').innerText = 'Cambiar Portada';
-        }
-
-        function agregarArchivosGaleria(event) {
-            Array.from(event.target.files).forEach(f => newGalleryFiles.push(f));
-            renderizarGridGaleria();
-        }
-
-        function esVideoArchivoOUrl(item) {
-            if (item instanceof File) return item.type.startsWith('video/');
-            if (typeof item === 'string') return item.endsWith('.mp4') || item.endsWith('.webm') || item.includes('type=video') || item.includes('/preview');
-            return false;
-        }
-
-        function renderizarGridGaleria() {
-            const grid = document.getElementById('galleryGrid');
-            grid.innerHTML = '';
-
-            existingGalleryUrls.forEach((url, idx) => {
-                const div = document.createElement('div');
-                div.className = 'thumb-item';
-                if (esVideoArchivoOUrl(url)) {
-                    div.innerHTML = `
-                        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--accent-copper);">
-                            <i data-lucide="play-circle" style="width:32px;height:32px;"></i>
-                        </div>
-                        <span class="video-badge">VIDEO</span>
-                        <button type="button" class="btn-remove" onclick="quitarGaleriaExistente(${idx})">✕</button>
-                    `;
-                } else {
-                    div.style.backgroundImage = `url('${url}')`;
-                    div.innerHTML = `<button type="button" class="btn-remove" onclick="quitarGaleriaExistente(${idx})">✕</button>`;
-                }
-                grid.appendChild(div);
-            });
-
-            newGalleryFiles.forEach((file, idx) => {
-                const div = document.createElement('div');
-                div.className = 'thumb-item';
-                if (esVideoArchivoOUrl(file)) {
-                    div.innerHTML = `
-                        <video src="${URL.createObjectURL(file)}" muted></video>
-                        <span class="video-badge">NUEVO VIDEO</span>
-                        <button type="button" class="btn-remove" onclick="quitarGaleriaNueva(${idx})">✕</button>
-                    `;
-                } else {
-                    const reader = new FileReader();
-                    reader.onload = e => { div.style.backgroundImage = `url('${e.target.result}')`; };
-                    reader.readAsDataURL(file);
-                    div.innerHTML = `<button type="button" class="btn-remove" onclick="quitarGaleriaNueva(${idx})">✕</button>`;
-                }
-                grid.appendChild(div);
-            });
-
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function quitarGaleriaExistente(i) { existingGalleryUrls.splice(i, 1); renderizarGridGaleria(); }
-        function quitarGaleriaNueva(i) { newGalleryFiles.splice(i, 1); renderizarGridGaleria(); }
-
-        function checkCustomOption(select) {
-            if (select.value === 'custom') {
-                const val = prompt('Escribe el nuevo valor:');
-                if (val) {
-                    const opt = document.createElement('option');
-                    opt.value = val; opt.innerText = val; opt.selected = true;
-                    select.insertBefore(opt, select.lastElementChild);
-                } else {
-                    select.selectedIndex = 0;
-                }
+            if (!res.ok) {
+                const err = await res.json();
+                throw new Error(err.message || 'Error al guardar en GitHub');
             }
+            const updated = await res.json();
+            return updated.content.sha;
         }
 
-        function resetearFormularioProyecto() {
-            currentProjectEditId = null;
-            coverFile = null;
-            existingCoverUrl = null;
-            newGalleryFiles = [];
-            existingGalleryUrls = [];
-
-            document.getElementById('selAlcance').value = 'ambos';
-            document.getElementById('chkDestacado').checked = false;
-            document.getElementById('txtTitle').value = '';
-            document.getElementById('txtSubtitle').value = '';
-            document.getElementById('txtScope').value = '';
-            document.getElementById('txtTools').value = '';
-
-            const dz = document.getElementById('coverDropzone');
-            dz.style.backgroundImage = 'none';
-            dz.classList.remove('has-image');
-            dz.querySelector('span').innerText = 'Haz clic para seleccionar la imagen de Portada';
-            renderizarGridGaleria();
+        /* ================= PROYECTOS ================= */
+        function renderProyectosAdmin() {
+            document.getElementById('projCountBadge').innerText = projectsData.length;
+            const list = document.getElementById('projListContainer');
+            list.innerHTML = projectsData.map((p, idx) => `
+                <div class="list-row">
+                    <div class="list-row-info">
+                        <h4><span class="badge-copper">${p.year || '2026'}</span> ${p.title}</h4>
+                        <span>${p.subtitle || ''} • ${p.destacado ? '★ Destacado' : 'Estándar'}</span>
+                    </div>
+                    <div class="list-row-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="editarProyecto(${idx})">Editar</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="eliminarProyecto(${idx})">Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        function renderizarListaProyectos() {
-            const container = document.getElementById('projectsListContainer');
-            if (!proyectosData.length) {
-                container.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">No hay proyectos registrados aún.</p>';
-                return;
-            }
-            container.innerHTML = '';
-            const scopeLabels = {
-                ambos: 'Empresarial + Personal',
-                empresarial: 'Solo Empresarial',
-                personal: 'Solo Personal'
+        function editarProyecto(idx) {
+            const p = projectsData[idx];
+            if (!p) return;
+            document.getElementById('projEditIndex').value = idx;
+            document.getElementById('projId').value = p.id || '';
+            document.getElementById('projTitle').value = p.title || '';
+            document.getElementById('projSubtitle').value = p.subtitle || '';
+            document.getElementById('projYear').value = p.year || '2026';
+            document.getElementById('projCategory').value = p.category || 'bim';
+            document.getElementById('projAlcance').value = p.alcancePerfil || 'ambos';
+            document.getElementById('projDestacado').value = p.destacado ? 'true' : 'false';
+            document.getElementById('projStandard').value = p.standard || '';
+            document.getElementById('projSoftware').value = p.software || '';
+            document.getElementById('projCoverUrl').value = p.coverUrl || '';
+            document.getElementById('projGalleryUrls').value = (p.galleryUrls || []).join('\n');
+            document.getElementById('projScope').value = p.scope || '';
+            document.getElementById('projTools').value = p.tools || '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function limpiarFormProyecto() {
+            document.getElementById('projEditIndex').value = '-1';
+            ['projId', 'projTitle', 'projSubtitle', 'projStandard', 'projSoftware', 'projCoverUrl', 'projGalleryUrls', 'projScope', 'projTools'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            document.getElementById('projYear').value = '2026';
+            document.getElementById('projDestacado').value = 'false';
+        }
+
+        async function guardarProyecto() {
+            const idx = parseInt(document.getElementById('projEditIndex').value, 10);
+            const title = document.getElementById('projTitle').value.trim();
+            if (!title) return showToast('El título del proyecto es obligatorio', true);
+
+            const idVal = document.getElementById('projId').value.trim() || title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            const galleryRaw = document.getElementById('projGalleryUrls').value.split('\n').map(s => s.trim()).filter(Boolean);
+
+            const obj = {
+                id: idVal,
+                title,
+                subtitle: document.getElementById('projSubtitle').value.trim(),
+                year: document.getElementById('projYear').value.trim() || '2026',
+                category: document.getElementById('projCategory').value,
+                alcancePerfil: document.getElementById('projAlcance').value,
+                destacado: document.getElementById('projDestacado').value === 'true',
+                standard: document.getElementById('projStandard').value.trim(),
+                software: document.getElementById('projSoftware').value.trim(),
+                coverUrl: document.getElementById('projCoverUrl').value.trim(),
+                galleryUrls: galleryRaw,
+                scope: document.getElementById('projScope').value.trim(),
+                tools: document.getElementById('projTools').value.trim()
             };
 
-            proyectosData.forEach(p => {
-                const alcance = p.alcancePerfil || 'ambos';
-                const badgeDestacado = p.destacado ? `<span class="badge-featured">★ Destacado Portada</span>` : '';
-                const row = document.createElement('div');
-                row.className = 'project-row';
-                row.innerHTML = `
-                    <div class="project-row-info">
-                        <div class="project-row-thumb" style="background-image:url('${p.coverUrl || ''}')"></div>
+            if (idx >= 0) projectsData[idx] = obj;
+            else projectsData.unshift(obj);
+
+            try {
+                projectsSha = await guardarArchivoGitHub('data/proyectos.json', projectsData, projectsSha, `Admin: actualizar proyecto ${title}`);
+                renderProyectosAdmin();
+                limpiarFormProyecto();
+                showToast('Proyectos actualizados en GitHub');
+            } catch (e) {
+                showToast(e.message, true);
+            }
+        }
+
+        async function eliminarProyecto(idx) {
+            if (!confirm('¿Eliminar este proyecto del repositorio?')) return;
+            projectsData.splice(idx, 1);
+            try {
+                projectsSha = await guardarArchivoGitHub('data/proyectos.json', projectsData, projectsSha, 'Admin: eliminar proyecto');
+                renderProyectosAdmin();
+                showToast('Proyecto eliminado');
+            } catch (e) {
+                showToast(e.message, true);
+            }
+        }
+
+        /* ================= EQUIPO ================= */
+        function renderEquipoAdmin() {
+            document.getElementById('teamCountBadge').innerText = personalData.length;
+            const list = document.getElementById('teamListContainer');
+            list.innerHTML = personalData.map((m, idx) => `
+                <div class="list-row">
+                    <div class="list-row-info">
+                        <h4>${m.nombre}</h4>
+                        <span>${m.cargo || ''}</span>
+                    </div>
+                    <div class="list-row-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="editarIntegrante(${idx})">Editar</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="eliminarIntegrante(${idx})">Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function editarIntegrante(idx) {
+            const m = personalData[idx];
+            if (!m) return;
+            document.getElementById('teamEditIndex').value = idx;
+            document.getElementById('teamId').value = m.id || '';
+            document.getElementById('teamNombre').value = m.nombre || '';
+            document.getElementById('teamCargo').value = m.cargo || '';
+            document.getElementById('teamFoto').value = m.foto || '';
+            document.getElementById('teamTags').value = (m.etiquetas || []).join(', ');
+            document.getElementById('teamBio').value = m.biografia || '';
+            document.getElementById('teamEducacion').value = m.educacion || '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function limpiarFormEquipo() {
+            document.getElementById('teamEditIndex').value = '-1';
+            ['teamId', 'teamNombre', 'teamCargo', 'teamFoto', 'teamTags', 'teamBio', 'teamEducacion'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+        }
+
+        async function guardarIntegrante() {
+            const idx = parseInt(document.getElementById('teamEditIndex').value, 10);
+            const nombre = document.getElementById('teamNombre').value.trim();
+            if (!nombre) return showToast('El nombre es obligatorio', true);
+
+            const prev = idx >= 0 ? personalData[idx] : {};
+            const obj = {
+                ...prev,
+                id: document.getElementById('teamId').value.trim() || nombre.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                nombre,
+                cargo: document.getElementById('teamCargo').value.trim(),
+                foto: document.getElementById('teamFoto').value.trim(),
+                etiquetas: document.getElementById('teamTags').value.split(',').map(s => s.trim()).filter(Boolean),
+                biografia: document.getElementById('teamBio').value.trim(),
+                educacion: document.getElementById('teamEducacion').value.trim()
+            };
+
+            if (idx >= 0) personalData[idx] = obj;
+            else personalData.push(obj);
+
+            try {
+                personalSha = await guardarArchivoGitHub('data/personal.json', personalData, personalSha, `Admin: actualizar integrante ${nombre}`);
+                renderEquipoAdmin();
+                limpiarFormEquipo();
+                showToast('Equipo actualizado en GitHub');
+            } catch (e) {
+                showToast(e.message, true);
+            }
+        }
+
+        async function eliminarIntegrante(idx) {
+            if (!confirm('¿Eliminar este integrante?')) return;
+            personalData.splice(idx, 1);
+            try {
+                personalSha = await guardarArchivoGitHub('data/personal.json', personalData, personalSha, 'Admin: eliminar integrante');
+                renderEquipoAdmin();
+                showToast('Integrante eliminado');
+            } catch (e) {
+                showToast(e.message, true);
+            }
+        }
+
+        /* ================= HITOS INSTITUCIONALES ================= */
+        function actualizarPreviewIconoHito() {
+            const iconName = document.getElementById('hitoIcon').value || 'compass';
+            const box = document.getElementById('hitoIconPreview');
+            if (box) {
+                box.innerHTML = `<i data-lucide="${iconName}" style="width: 20px; height: 20px;"></i>`;
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        function renderHitosAdmin() {
+            document.getElementById('hitoCountBadge').innerText = hitosData.length;
+            const list = document.getElementById('hitoListContainer');
+            list.innerHTML = hitosData.map((h, idx) => `
+                <div class="list-row">
+                    <div class="list-row-info" style="display: flex; align-items: center; gap: 0.85rem;">
+                        <div style="width: 38px; height: 38px; border-radius: 50%; background: rgba(217, 119, 6, 0.15); color: var(--accent-copper); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i data-lucide="${h.icon || 'milestone'}" style="width: 18px; height: 18px;"></i>
+                        </div>
                         <div>
-                            <div style="margin-bottom: 0.25rem;">
-                                <span class="badge-scope ${alcance}">${scopeLabels[alcance] || 'Ambos'}</span>
-                                ${badgeDestacado}
-                            </div>
-                            <h4 style="font-size:0.95rem; color:var(--text-main);">${p.title}</h4>
-                            <p style="font-size:0.78rem; color:var(--text-muted);">${p.year} • ${(p.category || '').toUpperCase()} • ${p.standard || ''}</p>
+                            <h4><span class="badge-copper">${h.year}</span> ${h.title}</h4>
+                            <span>Extremos: ${h.startYear || '—'} → ${h.endYear || '—'}</span>
                         </div>
                     </div>
-                    <div style="display:flex; gap:0.5rem;">
-                        <button type="button" class="btn-secondary" style="padding:0.45rem 0.85rem; font-size:0.8rem;" onclick="editarProyecto('${p.id}')">
-                            <i data-lucide="edit-3" style="width:14px;height:14px;"></i> Editar
-                        </button>
-                        <button type="button" class="btn-danger-sm" onclick="eliminarProyecto('${p.id}')">
-                            <i data-lucide="trash-2" style="width:14px;height:14px;"></i> Eliminar
-                        </button>
+                    <div class="list-row-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="moverHito(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Subir">▲</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="moverHito(${idx}, 1)" ${idx === hitosData.length - 1 ? 'disabled' : ''} title="Bajar">▼</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="editarHito(${idx})">Editar</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="eliminarHito(${idx})">Eliminar</button>
                     </div>
-                `;
-                container.appendChild(row);
-            });
+                </div>
+            `).join('');
             if (window.lucide) lucide.createIcons();
         }
 
-        function editarProyecto(id) {
-            const p = proyectosData.find(item => item.id === id);
-            if (!p) return;
-
-            currentProjectEditId = p.id;
-            document.getElementById('selAlcance').value = p.alcancePerfil || 'ambos';
-            document.getElementById('chkDestacado').checked = Boolean(p.destacado);
-            document.getElementById('txtTitle').value = p.title || '';
-            document.getElementById('txtSubtitle').value = p.subtitle || '';
-            document.getElementById('selYear').value = p.year || '2026';
-            document.getElementById('selCategory').value = p.category || 'bim';
-            document.getElementById('selStandard').value = p.standard || 'ISO 19650';
-            document.getElementById('selSoftware').value = p.software || 'Autodesk Revit';
-            document.getElementById('txtScope').value = p.scope || '';
-            document.getElementById('txtTools').value = p.tools || '';
-
-            existingCoverUrl = p.coverUrl || null;
-            coverFile = null;
-            if (existingCoverUrl) aplicarImagenPortada(existingCoverUrl);
-
-            existingGalleryUrls = [...(p.galleryUrls || [])];
-            newGalleryFiles = [];
-            renderizarGridGaleria();
-
+        function editarHito(idx) {
+            const h = hitosData[idx];
+            if (!h) return;
+            document.getElementById('hitoEditIndex').value = idx;
+            document.getElementById('hitoYear').value = h.year || '';
+            document.getElementById('hitoStartYear').value = h.startYear || '';
+            document.getElementById('hitoEndYear').value = h.endYear || '';
+            document.getElementById('hitoTitle').value = h.title || '';
+            document.getElementById('hitoIcon').value = h.icon || 'compass';
+            document.getElementById('hitoDesc').value = h.desc || '';
+            actualizarPreviewIconoHito();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            mostrarAlerta(`Editando proyecto: "${p.title}"`, 'syncing');
         }
 
-        async function eliminarProyecto(id) {
-            if (!confirm('¿Eliminar este proyecto permanentemente de data/proyectos.json?')) return;
-            proyectosData = proyectosData.filter(p => p.id !== id);
-            mostrarAlerta('Eliminando proyecto en GitHub...', 'syncing');
-            try {
-                await escribirArchivoGitHub('data/proyectos.json', proyectosData, 'Eliminar proyecto desde Centro de Control');
-                renderizarListaProyectos();
-                renderizarEstadisticasPortafolio(proyectosData);
-                mostrarAlerta('Proyecto eliminado y sincronizado en GitHub.', 'success');
-            } catch (err) {
-                mostrarAlerta('Error al eliminar: ' + err.message, 'error');
-            }
+        function limpiarFormHito() {
+            document.getElementById('hitoEditIndex').value = '-1';
+            ['hitoYear', 'hitoStartYear', 'hitoEndYear', 'hitoTitle', 'hitoDesc'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            document.getElementById('hitoIcon').value = 'compass';
+            actualizarPreviewIconoHito();
         }
 
-        async function guardarYPublicarProyecto() {
-            const title = document.getElementById('txtTitle').value.trim();
-            if (!title) return mostrarAlerta('Ingresa el título del proyecto.', 'error');
-            if (!coverFile && !existingCoverUrl) return mostrarAlerta('Selecciona una imagen de portada.', 'error');
-            if ((coverFile || newGalleryFiles.length > 0) && !driveAccessToken) {
-                return mostrarAlerta('Conecta Google Drive en la barra superior antes de subir archivos nuevos.', 'error');
-            }
-
-            mostrarAlerta('Subiendo archivos a Drive y publicando data/proyectos.json...', 'syncing');
+        async function moverHito(idx, delta) {
+            const target = idx + delta;
+            if (target < 0 || target >= hitosData.length) return;
+            const temp = hitosData[idx];
+            hitosData[idx] = hitosData[target];
+            hitosData[target] = temp;
 
             try {
-                let folderId = null;
-                if (coverFile || newGalleryFiles.length > 0) {
-                    folderId = await crearCarpetaDrive(title, DRIVE_PORTFOLIO_FOLDER_ID);
-                }
-
-                let finalCover = existingCoverUrl;
-                if (coverFile) {
-                    const ext = coverFile.name.split('.').pop() || 'jpg';
-                    finalCover = await subirArchivoDrive(coverFile, folderId, `Portada.${ext}`, false);
-                }
-
-                const finalGallery = [...existingGalleryUrls];
-                let fotoIdx = 1, vidIdx = 1;
-                for (const file of newGalleryFiles) {
-                    const ext = file.name.split('.').pop() || 'jpg';
-                    const isVid = esVideoArchivoOUrl(file);
-                    const name = isVid ? `Video${String(vidIdx++).padStart(3, '0')}.${ext}` : `Foto${String(fotoIdx++).padStart(3, '0')}.${ext}`;
-                    const url = await subirArchivoDrive(file, folderId, name, isVid);
-                    finalGallery.push(url);
-                }
-
-                const proyectoObj = {
-                    id: currentProjectEditId || ('proj-' + Date.now()),
-                    alcancePerfil: document.getElementById('selAlcance').value,
-                    destacado: document.getElementById('chkDestacado').checked,
-                    title,
-                    subtitle: document.getElementById('txtSubtitle').value.trim(),
-                    year: document.getElementById('selYear').value,
-                    category: document.getElementById('selCategory').value,
-                    standard: document.getElementById('selStandard').value,
-                    software: document.getElementById('selSoftware').value,
-                    coverUrl: finalCover,
-                    galleryUrls: finalGallery,
-                    scope: document.getElementById('txtScope').value.trim(),
-                    tools: document.getElementById('txtTools').value.trim()
-                };
-
-                if (currentProjectEditId) {
-                    const idx = proyectosData.findIndex(p => p.id === currentProjectEditId);
-                    if (idx !== -1) proyectosData[idx] = proyectoObj;
-                } else {
-                    proyectosData.unshift(proyectoObj);
-                }
-
-                await escribirArchivoGitHub('data/proyectos.json', proyectosData, `${currentProjectEditId ? 'Actualizar' : 'Crear'} proyecto: ${title}`);
-                renderizarListaProyectos();
-                renderizarEstadisticasPortafolio(proyectosData);
-                resetearFormularioProyecto();
-                mostrarAlerta('¡Proyecto guardado y publicado en data/proyectos.json!', 'success');
-            } catch (err) {
-                console.error(err);
-                mostrarAlerta('Error al publicar proyecto: ' + err.message, 'error');
+                hitosSha = await guardarArchivoGitHub('data/hitos.json', hitosData, hitosSha, 'Admin: reordenar hitos institucionales');
+                renderHitosAdmin();
+                showToast('Orden de hitos actualizado');
+            } catch (e) {
+                showToast(e.message, true);
             }
         }
 
-        // =====================================================================
-        // LÓGICA MÓDULO PROMOCIONAL: BANNER SUPERIOR (data/promo.json)
-        // =====================================================================
-        function cargarPromoEnFormulario() {
-            document.getElementById('promoActivo').checked = promoData.activo !== false;
+        async function guardarHito() {
+            const idx = parseInt(document.getElementById('hitoEditIndex').value, 10);
+            const year = document.getElementById('hitoYear').value.trim();
+            const title = document.getElementById('hitoTitle').value.trim();
+            if (!year || !title) return showToast('La fecha y el título del hito son obligatorios', true);
+
+            const yearMatch = year.match(/\d{4}/g);
+            const startYear = document.getElementById('hitoStartYear').value.trim() || (yearMatch ? yearMatch[0] : '2026');
+            const endYear = document.getElementById('hitoEndYear').value.trim() || (yearMatch ? yearMatch[yearMatch.length - 1] : startYear);
+
+            const obj = {
+                id: idx >= 0 && hitosData[idx].id ? hitosData[idx].id : `hito-${startYear}-${Date.now().toString().slice(-4)}`,
+                year,
+                startYear,
+                endYear,
+                icon: document.getElementById('hitoIcon').value,
+                title,
+                desc: document.getElementById('hitoDesc').value.trim()
+            };
+
+            if (idx >= 0) hitosData[idx] = obj;
+            else hitosData.push(obj);
+
+            try {
+                hitosSha = await guardarArchivoGitHub('data/hitos.json', hitosData, hitosSha, `Admin: actualizar hito ${title}`);
+                renderHitosAdmin();
+                limpiarFormHito();
+                showToast('Hitos publicados en GitHub');
+            } catch (e) {
+                showToast(e.message, true);
+            }
+        }
+
+        async function eliminarHito(idx) {
+            if (!confirm('¿Eliminar este hito de la línea de tiempo?')) return;
+            hitosData.splice(idx, 1);
+            try {
+                hitosSha = await guardarArchivoGitHub('data/hitos.json', hitosData, hitosSha, 'Admin: eliminar hito');
+                renderHitosAdmin();
+                showToast('Hito eliminado');
+            } catch (e) {
+                showToast(e.message, true);
+            }
+        }
+
+        /* ================= BANNER PROMOCIONAL ================= */
+        function cargarFormPromo() {
+            document.getElementById('promoActivo').value = promoData.activo === false ? 'false' : 'true';
             document.getElementById('promoEtiqueta').value = promoData.etiqueta || '';
             document.getElementById('promoTitulo').value = promoData.titulo || '';
             document.getElementById('promoSubtitulo').value = promoData.subtitulo || '';
             document.getElementById('promoTextoBoton').value = promoData.textoBoton || '';
-            document.getElementById('promoEnlace').value = promoData.enlaceBoton || '#contacto';
-            actualizarPreviewPromo();
+            document.getElementById('promoEnlaceBoton').value = promoData.enlaceBoton || '';
+            document.getElementById('promoImagenUrl').value = promoData.imagenUrl || '';
         }
 
-        function actualizarPreviewPromo() {
-            const activo = document.getElementById('promoActivo').checked;
-            const etiqueta = document.getElementById('promoEtiqueta').value.trim() || 'NOVEDAD';
-            const titulo = document.getElementById('promoTitulo').value.trim() || 'Título de la campaña';
-            const subtitulo = document.getElementById('promoSubtitulo').value.trim();
-            const textoBoton = document.getElementById('promoTextoBoton').value.trim() || 'Ver Más';
-
-            const box = document.getElementById('promoPreviewBox');
-            box.style.opacity = activo ? '1' : '0.45';
-
-            document.getElementById('prevPromoTag').textContent = etiqueta;
-            document.getElementById('prevPromoTitle').textContent = titulo;
-            document.getElementById('prevPromoSub').textContent = subtitulo;
-            document.getElementById('prevPromoBtn').textContent = textoBoton;
-
-            const imgBox = document.getElementById('prevPromoImgBox');
-            if (promoData.imagenUrl) {
-                box.classList.remove('no-image');
-                imgBox.style.display = 'flex';
-                imgBox.style.backgroundImage = `url('${promoData.imagenUrl}')`;
-                imgBox.innerHTML = '';
-            } else {
-                box.classList.add('no-image');
-                imgBox.style.display = 'none';
-            }
-        }
-
-        async function subirImagenPromoDrive(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            if (!driveAccessToken) {
-                return mostrarAlerta('Conecta Google Drive en la barra superior antes de subir la imagen.', 'error');
-            }
-            mostrarAlerta('Subiendo imagen promocional a Google Drive...', 'syncing');
-            try {
-                const ext = file.name.split('.').pop() || 'jpg';
-                const url = await subirArchivoDrive(file, DRIVE_PORTFOLIO_FOLDER_ID, `Promo_Banner_${Date.now()}.${ext}`, false);
-                promoData.imagenUrl = url;
-                actualizarPreviewPromo();
-                mostrarAlerta('Imagen promocional subida a Drive correctamente.', 'success');
-            } catch (err) {
-                mostrarAlerta('Error al subir imagen promocional: ' + err.message, 'error');
-            }
-        }
-
-        function quitarImagenPromo() {
-            promoData.imagenUrl = '';
-            actualizarPreviewPromo();
-        }
-
-        async function guardarPromoEnGitHub() {
-            promoData = {
-                activo: document.getElementById('promoActivo').checked,
+        async function guardarPromo() {
+            const obj = {
+                activo: document.getElementById('promoActivo').value === 'true',
                 etiqueta: document.getElementById('promoEtiqueta').value.trim(),
                 titulo: document.getElementById('promoTitulo').value.trim(),
                 subtitulo: document.getElementById('promoSubtitulo').value.trim(),
                 textoBoton: document.getElementById('promoTextoBoton').value.trim(),
-                enlaceBoton: document.getElementById('promoEnlace').value.trim() || '#contacto',
-                imagenUrl: promoData.imagenUrl || ''
+                enlaceBoton: document.getElementById('promoEnlaceBoton').value.trim(),
+                imagenUrl: document.getElementById('promoImagenUrl').value.trim()
             };
 
-            mostrarAlerta('Publicando configuración del Banner Promocional en data/promo.json...', 'syncing');
             try {
-                await escribirArchivoGitHub('data/promo.json', promoData, 'Actualizar banner promocional (data/promo.json)');
-                mostrarAlerta('¡Banner Promocional actualizado y publicado en la web!', 'success');
-            } catch (err) {
-                mostrarAlerta('Error al guardar banner promocional: ' + err.message, 'error');
+                promoSha = await guardarArchivoGitHub('data/promo.json', obj, promoSha, 'Admin: actualizar banner promocional');
+                promoData = obj;
+                showToast('Banner promocional actualizado');
+            } catch (e) {
+                showToast(e.message, true);
             }
-        }
-
-        // =====================================================================
-        // LÓGICA MÓDULO 2: EQUIPO INTEGRAL (PERSONAL)
-        // =====================================================================
-        function renderizarListaIntegrantes() {
-            const container = document.getElementById('membersListContainer');
-            container.innerHTML = '';
-
-            personalData.forEach((m, idx) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `member-card-btn ${idx === currentMemberIdx ? 'active' : ''}`;
-                btn.onclick = () => {
-                    sincronizarMemoriaIntegrante();
-                    cargarIntegranteEnFormulario(idx);
-                };
-                btn.innerHTML = `
-                    <div>
-                        <div style="font-size:0.9rem; font-weight:700; color:var(--text-main);">${m.nombre || 'Sin nombre'}</div>
-                        <div style="font-size:0.74rem; color:var(--accent-copper);">${m.cargo || 'Sin cargo'}</div>
-                    </div>
-                    <i data-lucide="chevron-right" style="width:16px;height:16px; color:var(--text-muted);"></i>
-                `;
-                container.appendChild(btn);
-            });
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function cargarIntegranteEnFormulario(idx) {
-            currentMemberIdx = idx;
-            const m = personalData[idx];
-            if (!m) return;
-
-            document.getElementById('memberId').value = m.id || '';
-            document.getElementById('memberName').value = m.nombre || '';
-            document.getElementById('memberRole').value = m.cargo || '';
-            document.getElementById('memberTags').value = (m.etiquetas || []).join(', ');
-            document.getElementById('modalSubtitle').value = m.role_modal || '';
-            document.getElementById('modalExecDesc').value = m.biografia || '';
-            document.getElementById('modalEducation').value = m.educacion || '';
-
-            const imgEl = document.getElementById('memberPhotoPreview');
-            const phEl = document.getElementById('memberPhotoPlaceholder');
-            if (m.foto) {
-                imgEl.src = m.foto;
-                imgEl.style.display = 'block';
-                phEl.style.display = 'none';
-            } else {
-                imgEl.src = '';
-                imgEl.style.display = 'none';
-                phEl.style.display = 'block';
-            }
-
-            const creds = Array.isArray(m.credenciales)
-                ? m.credenciales.map(c => typeof c === 'string' ? { icono: 'award', texto: c } : c)
-                : [];
-            renderizarCredenciales(creds);
-            renderizarCheckboxesProyectos(m.proyectosAsociados || []);
-
-            document.getElementById('btnEliminarIntegrante').style.display = personalData.length > 1 ? 'inline-flex' : 'none';
-            renderizarListaIntegrantes();
-        }
-
-        async function subirFotoIntegranteDrive(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            if (!driveAccessToken) {
-                return mostrarAlerta('Conecta Google Drive en la barra superior antes de subir la fotografía.', 'error');
-            }
-
-            mostrarAlerta('Subiendo fotografía de perfil a Google Drive...', 'syncing');
-            try {
-                const m = personalData[currentMemberIdx];
-                const ext = file.name.split('.').pop() || 'jpg';
-                const nombreArchivo = `Perfil_${(m.id || Date.now())}.${ext}`;
-                const url = await subirArchivoDrive(file, DRIVE_PORTFOLIO_FOLDER_ID, nombreArchivo, false);
-
-                m.foto = url;
-                const imgEl = document.getElementById('memberPhotoPreview');
-                imgEl.src = url;
-                imgEl.style.display = 'block';
-                document.getElementById('memberPhotoPlaceholder').style.display = 'none';
-                mostrarAlerta('Fotografía subida a Google Drive con éxito.', 'success');
-            } catch (err) {
-                mostrarAlerta('Error al subir foto: ' + err.message, 'error');
-            }
-        }
-
-        function renderizarCredenciales(creds) {
-            const container = document.getElementById('metadataContainer');
-            container.innerHTML = '';
-            creds.forEach((c, i) => {
-                const row = document.createElement('div');
-                row.className = 'metadata-row';
-                const opts = listaIconos.map(ic => `<option value="${ic.valor}" ${ic.valor === c.icono ? 'selected' : ''}>${ic.etiqueta}</option>`).join('');
-                row.innerHTML = `
-                    <select class="meta-icon-select" onchange="sincronizarMemoriaIntegrante()">${opts}</select>
-                    <input type="text" class="meta-text-input" value="${c.texto || ''}" placeholder="Texto de credencial" oninput="sincronizarMemoriaIntegrante()">
-                    <button type="button" class="btn-danger-sm" style="padding:0.45rem; justify-content:center;" onclick="eliminarCredencial(${i})">✕</button>
-                `;
-                container.appendChild(row);
-            });
-        }
-
-        function agregarCredencial() {
-            const m = personalData[currentMemberIdx];
-            if (!m) return;
-            if (!Array.isArray(m.credenciales)) m.credenciales = [];
-            m.credenciales.push({ icono: 'award', texto: '' });
-            cargarIntegranteEnFormulario(currentMemberIdx);
-        }
-
-        function eliminarCredencial(i) {
-            const m = personalData[currentMemberIdx];
-            if (m && Array.isArray(m.credenciales)) {
-                m.credenciales.splice(i, 1);
-                cargarIntegranteEnFormulario(currentMemberIdx);
-            }
-        }
-
-        function renderizarCheckboxesProyectos(asociados) {
-            const grid = document.getElementById('memberProjectsGrid');
-            if (!proyectosData.length) {
-                grid.innerHTML = '<span style="color:var(--text-muted); font-size:0.82rem;">No hay proyectos cargados aún.</span>';
-                return;
-            }
-            grid.innerHTML = proyectosData.map(p => `
-                <label class="proj-check-item">
-                    <input type="checkbox" value="${p.id}" ${asociados.includes(p.id) ? 'checked' : ''} class="member-proj-chk" onchange="sincronizarMemoriaIntegrante()">
-                    <span>${p.title} (${p.year || '2026'})</span>
-                </label>
-            `).join('');
-        }
-
-        function sincronizarMemoriaIntegrante() {
-            const m = personalData[currentMemberIdx];
-            if (!m) return;
-
-            m.id = document.getElementById('memberId').value.trim();
-            m.nombre = document.getElementById('memberName').value.trim();
-            m.cargo = document.getElementById('memberRole').value.trim();
-            m.etiquetas = document.getElementById('memberTags').value.split(',').map(s => s.trim()).filter(Boolean);
-            m.role_modal = document.getElementById('modalSubtitle').value.trim();
-            m.biografia = document.getElementById('modalExecDesc').value.trim();
-            m.educacion = document.getElementById('modalEducation').value.trim();
-
-            const creds = [];
-            document.querySelectorAll('.metadata-row').forEach(row => {
-                const icono = row.querySelector('.meta-icon-select').value;
-                const texto = row.querySelector('.meta-text-input').value.trim();
-                if (texto) creds.push({ icono, texto });
-            });
-            m.credenciales = creds;
-
-            m.proyectosAsociados = Array.from(document.querySelectorAll('.member-proj-chk:checked')).map(chk => chk.value);
-            renderizarListaIntegrantes();
-        }
-
-        function crearNuevoIntegrante() {
-            sincronizarMemoriaIntegrante();
-            personalData.push({
-                id: 'profesional-' + Date.now(),
-                nombre: 'Nuevo Profesional',
-                cargo: 'Especialista Técnico',
-                foto: '',
-                etiquetas: ['BIM'],
-                role_modal: 'Consultor Técnico',
-                credenciales: [{ icono: 'award', texto: 'Matrícula Profesional' }],
-                biografia: '',
-                educacion: '',
-                proyectosAsociados: []
-            });
-            cargarIntegranteEnFormulario(personalData.length - 1);
-        }
-
-        function eliminarIntegranteActual() {
-            if (personalData.length <= 1) return;
-            if (!confirm('¿Eliminar este perfil del equipo?')) return;
-            personalData.splice(currentMemberIdx, 1);
-            cargarIntegranteEnFormulario(Math.max(0, currentMemberIdx - 1));
-        }
-
-        async function guardarPersonalEnGitHub() {
-            sincronizarMemoriaIntegrante();
-            mostrarAlerta('Publicando data/personal.json en GitHub...', 'syncing');
-            try {
-                await escribirArchivoGitHub('data/personal.json', personalData, 'Actualizar data/personal.json desde Centro de Control');
-                document.getElementById('kpiTeamCount').textContent = personalData.length;
-                mostrarAlerta('¡Perfiles del equipo publicados con éxito en data/personal.json!', 'success');
-            } catch (err) {
-                mostrarAlerta('Error al guardar personal: ' + err.message, 'error');
-            }
-        }
-
-        // =====================================================================
-        // LÓGICA MÓDULO 3: MANDO GERENCIAL & SUPABASE CDE
-        // =====================================================================
-        async function cargarDatosGerenciales() {
-            try {
-                const { data: proys, error: errP } = await supabaseClient.from('proyectos').select('*').order('id', { ascending: true });
-                if (errP) throw errP;
-
-                const activos = (proys || []).filter(p => p.activo !== false);
-                document.getElementById('kpiActiveProjects').textContent = activos.length;
-                document.getElementById('supabaseStatusText').textContent = 'Conectado a Supabase CDE ISO 19650';
-
-                const { data: logs } = await supabaseClient.from('audit_logs').select('*').order('id', { ascending: false }).limit(20);
-                renderizarTablaCde(activos, logs || []);
-                renderizarBitacoraCde(logs || []);
-            } catch (err) {
-                document.getElementById('supabaseStatusText').textContent = 'Error de conexión Supabase';
-                console.warn(err);
-            }
-        }
-
-        function renderizarTablaCde(proyectos, logs) {
-            const tbody = document.getElementById('cdeProjectsTable');
-            if (!proyectos.length) {
-                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Sin proyectos registrados en CDE.</td></tr>';
-                return;
-            }
-            tbody.innerHTML = proyectos.map(p => {
-                const tieneMovs = logs.some(l => l.proyecto_id === p.id);
-                const badge = tieneMovs
-                    ? '<span class="badge-traffic traffic-green">Activo</span>'
-                    : '<span class="badge-traffic traffic-amber">Sin actividad</span>';
-                return `
-                    <tr>
-                        <td style="font-weight:700; color:var(--accent-copper);">${p.codigo_proyecto || p.codigo || 'S/C'}</td>
-                        <td><strong>${p.nombre || 'Proyecto'}</strong></td>
-                        <td>${badge}</td>
-                        <td><a href="https://cde.innovarqzsas.com" target="_blank" style="color:var(--accent-blue); text-decoration:none; font-weight:600;">Abrir &rarr;</a></td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function renderizarBitacoraCde(logs) {
-            const feed = document.getElementById('auditLogsFeed');
-            let shared = 0, published = 0;
-
-            logs.forEach(l => {
-                const est = (l.estado_destino || '').toUpperCase();
-                if (est.includes('SHARED')) shared++;
-                if (est.includes('PUBLISHED')) published++;
-            });
-
-            document.getElementById('kpiSharedCount').textContent = shared;
-            document.getElementById('kpiApprovedCount').textContent = published;
-
-            if (!logs.length) {
-                feed.innerHTML = '<p style="color:var(--text-muted); font-size:0.82rem; text-align:center;">Sin eventos recientes.</p>';
-                return;
-            }
-
-            feed.innerHTML = logs.map(l => `
-                <div class="audit-card">
-                    <div style="font-weight:700; color:var(--accent-copper);">${(l.archivo_nombre || 'EVENTO').replace('NOTA_TECNICA_', '')}</div>
-                    <div style="color:var(--text-main); margin:0.2rem 0;">${l.drive_file_url ? l.drive_file_url.split(' | ')[0] : (l.estado_destino || '')}</div>
-                    <div style="display:flex; justify-content:space-between; color:var(--text-muted); font-size:0.72rem;">
-                        <span>${l.estado_destino || 'CDE'}</span>
-                        <span>${l.version || ''}</span>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderizarEstadisticasPortafolio(lista) {
-            const box = document.getElementById('portfolioStatsBars');
-            if (!box || !lista.length) return;
-
-            const mapa = { bim: 'Diseño & BIM', obra: 'Infraestructura & Obra', interventoria: 'Interventoría', cim: 'Planificación Urbana (CIM)' };
-            const counts = {};
-            lista.forEach(p => {
-                const label = mapa[p.category] || p.category || 'General';
-                counts[label] = (counts[label] || 0) + 1;
-            });
-
-            const total = lista.length;
-            box.innerHTML = Object.entries(counts).map(([cat, count]) => {
-                const pct = Math.round((count / total) * 100);
-                return `
-                    <div class="cat-bar-item">
-                        <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
-                            <span>${cat}</span>
-                            <span style="color:var(--text-muted);">${count} (${pct}%)</span>
-                        </div>
-                        <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${pct}%"></div></div>
-                    </div>
-                `;
-            }).join('');
         }
     </script>
 </body>

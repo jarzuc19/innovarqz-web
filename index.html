@@ -541,63 +541,6 @@
             margin-top: 2px;
         }
 
-        .floating-actions {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            z-index: 1500;
-            transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
-        }
-
-        .floating-actions.hidden {
-            opacity: 0;
-            transform: translateY(20px);
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .fab-btn {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            text-decoration: none;
-            box-shadow: 0 8px 24px var(--shadow-color);
-            position: relative;
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .fab-btn:hover { transform: scale(1.1); }
-        .fab-contact { background-color: var(--accent-copper); }
-        .fab-share { background-color: var(--accent-blue); }
-        .fab-whatsapp { background-color: var(--whatsapp-color); }
-
-        .fab-tooltip {
-            position: absolute;
-            right: 62px;
-            background-color: var(--bg-card-solid);
-            color: var(--text-main);
-            padding: 0.3rem 0.75rem;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            border: 1px solid var(--border-color);
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-        }
-
-        .fab-btn:hover .fab-tooltip { opacity: 1; }
-
         .section-title {
             text-align: center;
             margin-bottom: 3rem;
@@ -622,7 +565,7 @@
         }
 
         /* =========================================================
-           BANNER VITRINA EJECUTIVO DE PROYECTOS DESTACADOS (2 COLUMNAS)
+           BANNER VITRINA EJECUTIVO DE PROYECTOS DESTACADOS (CON CROSSFADE)
            ========================================================= */
         .featured-showcase-box {
             background-color: var(--bg-card);
@@ -650,7 +593,12 @@
             inset: 0;
             background-size: cover;
             background-position: center;
-            transition: transform 0.7s ease, opacity 0.4s ease;
+            opacity: 1;
+            transition: opacity 0.42s ease-in-out, transform 0.7s ease;
+        }
+
+        .featured-visual-img.fading-out {
+            opacity: 0;
         }
 
         .featured-visual-col:hover .featured-visual-img {
@@ -669,6 +617,15 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+        }
+
+        .featured-text-fade {
+            opacity: 1;
+            transition: opacity 0.38s ease-in-out;
+        }
+
+        .featured-text-fade.fading-out {
+            opacity: 0;
         }
 
         .featured-meta-tag {
@@ -968,7 +925,7 @@
         }
 
         /* =========================================================
-           ECOSISTEMA METODOLÓGICO BIM / CIM
+           ECOSISTEMA METODOLÓGICO BIM / CIM (ALTURA FIJA + SCROLL + FLIP 3D)
            ========================================================= */
         .bim-container {
             max-width: 1100px;
@@ -981,6 +938,7 @@
             gap: 2.5rem;
             align-items: center;
             margin-top: 2rem;
+            perspective: 1400px;
         }
 
         .gears-container {
@@ -1049,12 +1007,36 @@
             border-radius: 14px;
             padding: 2rem 2.25rem;
             backdrop-filter: blur(12px);
-            min-height: 450px;
+            height: 495px;
+            overflow-y: auto;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
             box-shadow: 0 15px 35px var(--shadow-color);
-            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform-style: preserve-3d;
+            transition: transform 0.38s cubic-bezier(0.4, 0.0, 0.2, 1), opacity 0.25s ease;
+        }
+
+        .dim-panel.flipping-out {
+            transform: rotateY(90deg);
+            opacity: 0.35;
+        }
+
+        .dim-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .dim-panel::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .dim-panel::-webkit-scrollbar-thumb {
+            background-color: var(--border-strong);
+            border-radius: 6px;
+        }
+
+        .dim-panel::-webkit-scrollbar-thumb:hover {
+            background-color: var(--accent-copper);
         }
 
         .dim-badge {
@@ -1068,6 +1050,7 @@
             margin-bottom: 0.75rem;
             letter-spacing: 1px;
             align-self: flex-start;
+            flex-shrink: 0;
         }
 
         .dim-panel h3 { font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.5rem; font-weight: 700; line-height: 1.3; }
@@ -1199,18 +1182,39 @@
             border: 1px solid var(--border-color);
             border-radius: 12px;
             overflow: hidden;
-            margin: 1.5rem 0;
+            margin: 1.25rem 0;
             background-color: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
         }
 
-        .share-card-img {
-            width: 100%; height: 180px;
-            object-fit: cover; display: block;
+        .share-qr-box {
+            width: 112px;
+            height: 112px;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .share-card-info { padding: 1.25rem; }
-        .share-card-info h4 { font-size: 1.1rem; color: var(--text-main); margin-bottom: 0.3rem; }
-        .share-card-info p { font-size: 0.85rem; color: var(--text-muted); }
+        .share-qr-box img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .share-card-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .share-card-info h4 { font-size: 1.05rem; color: var(--text-main); margin-bottom: 0.3rem; }
+        .share-card-info p { font-size: 0.8rem; color: var(--text-muted); word-break: break-all; }
 
         .copy-alert-box {
             background-color: rgba(16, 185, 129, 0.15);
@@ -1603,6 +1607,7 @@
             .promo-floating-visual { width: 100%; height: 140px; margin: 0; mask-image: none; -webkit-mask-image: none; border-radius: 10px; }
             .promo-hanging-tab { right: 50%; transform: translateX(50%); }
             .bim-interactive-grid { grid-template-columns: 1fr; }
+            .dim-panel { height: auto; max-height: 460px; }
             .hero h1 { font-size: 1.85rem; }
             .hero-line-static { white-space: normal; }
             .sliding-text-container { height: 2.6em; }
@@ -1618,6 +1623,7 @@
             .modal-gallery-grid { grid-template-columns: 1fr; }
             .gallery-item { height: 180px; }
             .contact-buttons-group { flex-direction: column; }
+            .share-card-preview { flex-direction: column; text-align: center; }
         }
 
         @media (max-width: 640px) {
@@ -1674,10 +1680,8 @@
         </button>
 
         <div class="promo-inner-layout">
-            <!-- Imagen izquierda sin borde, fundida con el fondo -->
             <div class="promo-floating-visual" id="promoFloatingVisual"></div>
 
-            <!-- Pista de texto elevada -->
             <div class="promo-stream-column">
                 <div class="promo-top-center">
                     <span class="promo-badge-pill">
@@ -1705,7 +1709,6 @@
             </div>
         </div>
 
-        <!-- Pestaña colgante inferior hacia Contacto -->
         <a href="#contacto" class="promo-hanging-tab" id="promoActionBtn">
             <span id="promoActionLabel">Agendar Valoración</span>
             <i data-lucide="chevron-down" style="width: 15px; height: 15px;"></i>
@@ -1752,7 +1755,12 @@
         </div>
     </div>
 
+    <!-- BOTONES FLOTANTES UNIFICADOS (ORDEN: WHATSAPP -> COTIZAR -> COMPARTIR) -->
     <div class="floating-actions" id="floatingActions">
+        <a href="https://wa.me/573158505885?text=Hola,%20deseo%20solicitar%20información%20sobre%20los%20servicios%20de%20InnovArqZ" target="_blank" class="fab-btn fab-whatsapp" title="WhatsApp Directo">
+            <i data-lucide="message-square"></i>
+            <span class="fab-tooltip">WhatsApp</span>
+        </a>
         <a href="mailto:infobim@innovarqzsas.com" class="fab-btn fab-contact" title="Enviar Correo de Cotización">
             <i data-lucide="mail"></i>
             <span class="fab-tooltip">Cotizar</span>
@@ -1761,10 +1769,6 @@
             <i data-lucide="share-2"></i>
             <span class="fab-tooltip">Compartir</span>
         </button>
-        <a href="https://wa.me/573158505885?text=Hola,%20deseo%20solicitar%20información%20sobre%20los%20servicios%20de%20InnovArqZ" target="_blank" class="fab-btn fab-whatsapp" title="WhatsApp Directo">
-            <i data-lucide="message-square"></i>
-            <span class="fab-tooltip">WhatsApp</span>
-        </a>
     </div>
 
     <!-- VITRINA EJECUTIVA DE PROYECTOS DESTACADOS -->
@@ -1782,7 +1786,7 @@
                 </div>
 
                 <div class="featured-details-col">
-                    <div>
+                    <div class="featured-text-fade" id="featuredTextContent">
                         <div class="featured-meta-tag" id="featuredMetaTag">2026 • DISEÑO & BIM</div>
                         <h3 class="featured-project-title" id="featuredProjectTitle">Cargando proyectos destacados...</h3>
                         <p class="featured-project-desc" id="featuredProjectDesc">Sincronizando casos de estudio desde el repositorio institucional.</p>
@@ -1984,12 +1988,16 @@
         </div>
     </section>
 
-    <!-- Modal Portafolio Dinámico Optimizado -->
+    <!-- Modal Portafolio Dinámico con Botón Enlace Directo Inamovible -->
     <div class="modal-overlay" id="modal-portfolio">
         <div class="modal-content" id="modalPortfolioContent">
+            <button type="button" class="modal-share-fixed-btn" id="btnShareModalProject">
+                <i data-lucide="share-2" style="width: 14px; height: 14px;"></i> Enlace Directo
+            </button>
             <button class="modal-close" onclick="closeModal('modal-portfolio')"><i data-lucide="x"></i></button>
             <div class="modal-header">
-                <h3 id="modalTitle">Título del Proyecto</h3>
+                <h3 id="modalTitle" class="modal-title-safe">Título del Proyecto</h3>
+                <div class="modal-subtitle" id="modalSubtitle">---</div>
                 <div class="modal-meta">
                     <span id="modalMetaYear"><i data-lucide="calendar"></i> ---</span>
                     <span id="modalMetaStandard"><i data-lucide="tag"></i> ---</span>
@@ -2035,19 +2043,22 @@
         </div>
     </div>
 
+    <!-- Modal Respaldo Compartir con Código QR -->
     <div class="modal-overlay" id="modal-share">
         <div class="modal-content" style="max-width: 520px;">
             <button class="modal-close" onclick="closeModal('modal-share')"><i data-lucide="x"></i></button>
             <div class="modal-header" style="margin-bottom: 0.5rem;">
-                <h3>Compartir InnovArqZ</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem;">Copia el enlace para compartirlo en cualquier plataforma.</p>
+                <h3 id="shareModalTitle">Compartir InnovArqZ</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Escanea el código QR o copia el enlace directo.</p>
             </div>
 
             <div class="share-card-preview">
-                <img src="assets/media/esencia-digital-innovarqz.jpg" alt="Vista previa InnovArqZ" class="share-card-img">
+                <div class="share-qr-box">
+                    <img id="shareQrImg" src="" alt="Código QR">
+                </div>
                 <div class="share-card-info">
-                    <h4>InnovArqZ Soluciones Integrales S.A.S.</h4>
-                    <p>https://www.innovarqzsas.com</p>
+                    <h4 id="shareCardHeading">InnovArqZ Soluciones Integrales S.A.S.</h4>
+                    <p id="shareCardUrl">https://www.innovarqzsas.com</p>
                 </div>
             </div>
 
@@ -2266,9 +2277,11 @@
         let proyectosDestacados = [];
         let featuredIndex = 0;
         let autoPlayDestacados = null;
+        let isFeaturedTransitioning = false;
 
         let personalGlobal = [];
         let isIsoStateActive = true;
+        let isDimFlipping = false;
         let activeModalId = null;
         let selectedSearchIndex = -1;
         let autoPlayServices = null;
@@ -2402,7 +2415,7 @@
                 const bimObserver = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         if (entry.isIntersecting && isIsoStateActive) {
-                            selectDimension('iso');
+                            selectDimension('iso', false);
                         } else if (!entry.isIntersecting) {
                             resetBarsToZero();
                         }
@@ -2418,7 +2431,7 @@
             cargarPortafolioDestacado().then(() => {
                 cargarPersonalDinamico();
             });
-            selectDimension('iso');
+            selectDimension('iso', false);
 
             setupSwipe('servicesWrapper', 'servicesTrack', 'service-slide');
             setupFeaturedSwipe();
@@ -2496,17 +2509,20 @@
                 }
 
                 featuredIndex = 0;
-                renderizarDestacadoActual();
+                renderizarDestacadoActual(false);
                 iniciarAutoplayDestacados();
+
+                const params = new URLSearchParams(window.location.search);
+                const deepId = params.get('proyecto');
+                if (deepId && proyectosGlobales.some(p => p.id === deepId)) {
+                    openPortfolioModal(deepId);
+                }
             } catch (err) {
                 console.warn('Error cargando proyectos destacados:', err);
             }
         }
 
-        function renderizarDestacadoActual() {
-            if (!proyectosDestacados.length) return;
-
-            const proj = proyectosDestacados[featuredIndex];
+        function aplicarDatosDestacado(proj) {
             const catLabel = nombresCategorias[proj.category] || (proj.category || 'PROYECTO').toUpperCase();
 
             document.getElementById('featuredMetaTag').textContent = `${proj.year || '2026'} • ${catLabel}`;
@@ -2528,15 +2544,42 @@
             `).join('');
         }
 
-        function cambiarDestacado(delta) {
+        function renderizarDestacadoActual(animate = true) {
             if (!proyectosDestacados.length) return;
+            const proj = proyectosDestacados[featuredIndex];
+
+            if (!animate) {
+                aplicarDatosDestacado(proj);
+                return;
+            }
+
+            if (isFeaturedTransitioning) return;
+            isFeaturedTransitioning = true;
+
+            const imgEl = document.getElementById('featuredVisualImg');
+            const textEl = document.getElementById('featuredTextContent');
+
+            imgEl.classList.add('fading-out');
+            textEl.classList.add('fading-out');
+
+            setTimeout(() => {
+                aplicarDatosDestacado(proj);
+                imgEl.classList.remove('fading-out');
+                textEl.classList.remove('fading-out');
+                isFeaturedTransitioning = false;
+            }, 340);
+        }
+
+        function cambiarDestacado(delta) {
+            if (!proyectosDestacados.length || isFeaturedTransitioning) return;
             featuredIndex = (featuredIndex + delta + proyectosDestacados.length) % proyectosDestacados.length;
-            renderizarDestacadoActual();
+            renderizarDestacadoActual(true);
         }
 
         function irADestacado(idx) {
+            if (idx === featuredIndex || isFeaturedTransitioning) return;
             featuredIndex = idx;
-            renderizarDestacadoActual();
+            renderizarDestacadoActual(true);
         }
 
         function iniciarAutoplayDestacados() {
@@ -2544,7 +2587,7 @@
             if (!autoPlayDestacados) {
                 autoPlayDestacados = setInterval(() => {
                     cambiarDestacado(1);
-                }, 5000);
+                }, 5500);
             }
         }
 
@@ -2824,13 +2867,9 @@
         function closeModal(modalId) {
             const modal = document.getElementById(modalId);
             if (modal && modal.classList.contains('active')) {
-                if (history.state && history.state.level === 'modal' && history.state.modalId === modalId) {
-                    history.back();
-                } else {
-                    modal.classList.remove('active');
-                    if (activeModalId === modalId) activeModalId = null;
-                    document.body.style.overflow = 'auto';
-                }
+                modal.classList.remove('active');
+                if (activeModalId === modalId) activeModalId = null;
+                document.body.style.overflow = 'auto';
 
                 if (modalId === 'modal-search-results') {
                     const inputSearch = document.getElementById('projectSearch');
@@ -2965,23 +3004,25 @@
             if (drawer) drawer.classList.remove('active');
         }
 
-        function ejecutarCompartir() {
+        function ejecutarCompartir(customUrl = window.location.href, customTitle = 'InnovArqZ Soluciones Integrales S.A.S.') {
             const shareData = {
-                title: 'InnovArqZ Soluciones Integrales S.A.S.',
+                title: customTitle,
                 text: 'Innovación Tecnológica y Control Técnico en Ingeniería, Arquitectura & BIM / CIM.',
-                url: window.location.href
+                url: customUrl
             };
 
-            const isMobile = window.innerWidth <= 900 || /Android|iPhone|iPad/i.test(navigator.userAgent);
-
-            if (isMobile && navigator.share) {
+            if (navigator.share) {
                 navigator.share(shareData).catch((err) => console.log('Compartir cancelado:', err));
             } else {
-                navigator.clipboard.writeText(window.location.href).then(() => {
-                    openModal('modal-share');
-                }).catch(() => {
-                    openModal('modal-share');
-                });
+                document.getElementById('shareModalTitle').innerText = customTitle;
+                document.getElementById('shareCardHeading').innerText = customTitle;
+                document.getElementById('shareCardUrl').innerText = customUrl;
+                document.getElementById('shareQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(customUrl)}`;
+
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(customUrl).catch(() => {});
+                }
+                openModal('modal-share');
             }
         }
 
@@ -3080,13 +3121,16 @@
             });
         }
 
-        function selectDimension(index) {
+        function renderDimensionContent(index) {
             const gears = document.querySelectorAll('.gear-item');
             const isoOuter = document.getElementById('isoOuterRing');
             const contentArea = document.getElementById('dimContentArea');
             const badgeEl = document.getElementById('dimBadge');
             const titleEl = document.getElementById('dimTitle');
             const descEl = document.getElementById('dimDesc');
+            const panelEl = document.getElementById('dimPanel');
+
+            if (panelEl) panelEl.scrollTop = 0;
 
             if (index === 'iso') {
                 isIsoStateActive = true;
@@ -3203,6 +3247,24 @@
             }
         }
 
+        function selectDimension(index, animateFlip = true) {
+            const panelEl = document.getElementById('dimPanel');
+            if (!animateFlip || !panelEl) {
+                renderDimensionContent(index);
+                return;
+            }
+
+            if (isDimFlipping) return;
+            isDimFlipping = true;
+            panelEl.classList.add('flipping-out');
+
+            setTimeout(() => {
+                renderDimensionContent(index);
+                panelEl.classList.remove('flipping-out');
+                isDimFlipping = false;
+            }, 240);
+        }
+
         function getDriveId(url) {
             if (!url || typeof url !== 'string') return null;
             const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
@@ -3219,12 +3281,19 @@
             if (!proj) return;
 
             document.getElementById('modalTitle').innerText = proj.title || 'Caso de Estudio';
+            document.getElementById('modalSubtitle').innerText = proj.subtitle || '';
             document.getElementById('modalMetaYear').innerHTML = `<i data-lucide="calendar"></i> ${proj.year || '2026'}`;
             document.getElementById('modalMetaStandard').innerHTML = `<i data-lucide="tag"></i> ${proj.standard || ''}`;
             document.getElementById('modalMetaSoftware').innerHTML = `<i data-lucide="cpu"></i> ${proj.software || ''}`;
             
             document.getElementById('modalScope').innerText = proj.scope || 'Sin descripción del alcance.';
             document.getElementById('modalTools').innerText = proj.tools || 'Sin herramientas especificadas.';
+
+            const directUrl = `${window.location.origin}/portafolio.html?proyecto=${encodeURIComponent(proj.id)}`;
+            const btnShareModal = document.getElementById('btnShareModalProject');
+            if (btnShareModal) {
+                btnShareModal.onclick = () => ejecutarCompartir(directUrl, `${proj.title} | InnovArqZ`);
+            }
 
             const gallerySection = document.getElementById('modalGallerySection');
             const galleryGrid = document.getElementById('modalGalleryGrid');

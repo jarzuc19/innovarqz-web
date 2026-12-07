@@ -1332,32 +1332,45 @@
     <script>
         let personalGlobal = [];
         let proyectosGlobales = [];
+        let hitosGlobal = [];
         let activeModalId = null;
 
         let timelineAnimId = null;
         let isTimelinePaused = false;
 
-        const hitosCorporativos = [
+        const hitosDefault = [
             {
+                id: "hito-2024-estructuracion",
                 year: "2024 – 2025",
+                startYear: "2024",
+                endYear: "2025",
                 icon: "compass",
                 title: "Estructuración Técnica & Investigación Territorial",
                 desc: "Desarrollo de proyectos arquitectónicos, planificación espacial y formulación metodológica en entornos urbanos y rurales de Nariño, sentando las bases técnicas de la firma."
             },
             {
+                id: "hito-2026-academico-bim",
                 year: "2026 • Hito Académico & BIM",
+                startYear: "2026",
+                endYear: "2026",
                 icon: "graduation-cap",
                 title: "Graduación UDENAR & Certificación buildingSMART",
                 desc: "Culminación de Arquitectura en la Universidad de Nariño, Diplomado en Metodología BIM (BIM Civil) y certificación internacional buildingSMART Professional Certification — Entry Level."
             },
             {
+                id: "hito-2026-consolidacion",
                 year: "2026 • Consolidación",
+                startYear: "2026",
+                endYear: "2026",
                 icon: "building-2",
                 title: "InnovArqZ Soluciones Integrales S.A.S.",
                 desc: "Lanzamiento oficial de la firma bajo el marco rector ISO 19650, integrando diseño computacional, interventoría técnica, gestión de activos 7D y suministros especializados."
             },
             {
+                id: "hito-2027-2031-proyeccion",
                 year: "2027 – 2031 • Proyección",
+                startYear: "2027",
+                endYear: "2031",
                 icon: "cpu",
                 title: "Gemelos Digitales & Smart Cities (CIM)",
                 desc: "Expansión hacia modelos de información de ciudad (CIM), analítica predictiva de activos y consultoría de infraestructura sostenible a escala regional y nacional."
@@ -1385,17 +1398,33 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
-            initHorizontalTimeline();
             cargarDatosInstitucionales();
             initKpiObserver();
             initFabObserver();
         });
 
+        function updateTimelineEndpoints() {
+            const startEl = document.getElementById('timelineStartLabel');
+            const endEl = document.getElementById('timelineEndLabel');
+            if (!startEl || !endEl || !hitosGlobal.length) return;
+
+            const first = hitosGlobal[0];
+            const last = hitosGlobal[hitosGlobal.length - 1];
+
+            const firstMatch = (first.year || '').match(/\d{4}/);
+            const lastMatches = (last.year || '').match(/\d{4}/g);
+
+            startEl.innerText = first.startYear || (firstMatch ? firstMatch[0] : '2024');
+            endEl.innerText = last.endYear || (lastMatches && lastMatches.length ? lastMatches[lastMatches.length - 1] : '2031');
+        }
+
         function initHorizontalTimeline() {
             const track = document.getElementById('hTimelineTrack');
             const viewport = document.getElementById('hTimelineViewport');
             const shell = document.getElementById('hTimelineShell');
-            if (!track || !viewport || !shell) return;
+            if (!track || !viewport || !shell || !hitosGlobal.length) return;
+
+            updateTimelineEndpoints();
 
             const buildItems = (items) => items.map((h, idx) => `
                 <div class="h-milestone-node" onclick="openHitoModal(${idx})" role="button" tabindex="0" aria-label="Ver hito ${h.title}">
@@ -1407,29 +1436,31 @@
                 </div>
             `).join('');
 
-            // Duplicamos la pista para lograr desplazamiento continuo sin saltos
-            track.innerHTML = buildItems(hitosCorporativos) + buildItems(hitosCorporativos);
+            track.innerHTML = buildItems(hitosGlobal) + buildItems(hitosGlobal);
             if (window.lucide) lucide.createIcons();
 
-            shell.addEventListener('mouseenter', () => { isTimelinePaused = true; });
-            shell.addEventListener('mouseleave', () => { isTimelinePaused = false; });
-            viewport.addEventListener('touchstart', () => { isTimelinePaused = true; }, { passive: true });
-            viewport.addEventListener('touchend', () => {
-                setTimeout(() => { isTimelinePaused = false; }, 1400);
-            }, { passive: true });
+            if (!shell.dataset.eventsAttached) {
+                shell.dataset.eventsAttached = '1';
+                shell.addEventListener('mouseenter', () => { isTimelinePaused = true; });
+                shell.addEventListener('mouseleave', () => { isTimelinePaused = false; });
+                viewport.addEventListener('touchstart', () => { isTimelinePaused = true; }, { passive: true });
+                viewport.addEventListener('touchend', () => {
+                    setTimeout(() => { isTimelinePaused = false; }, 1400);
+                }, { passive: true });
 
-            const stepScroll = () => {
-                if (!isTimelinePaused && !activeModalId) {
-                    viewport.scrollLeft += 0.65;
-                    const halfWidth = track.scrollWidth / 2;
-                    if (halfWidth > 0 && viewport.scrollLeft >= halfWidth) {
-                        viewport.scrollLeft -= halfWidth;
+                const stepScroll = () => {
+                    if (!isTimelinePaused && !activeModalId) {
+                        viewport.scrollLeft += 0.65;
+                        const halfWidth = track.scrollWidth / 2;
+                        if (halfWidth > 0 && viewport.scrollLeft >= halfWidth) {
+                            viewport.scrollLeft -= halfWidth;
+                        }
                     }
-                }
-                timelineAnimId = requestAnimationFrame(stepScroll);
-            };
+                    timelineAnimId = requestAnimationFrame(stepScroll);
+                };
 
-            timelineAnimId = requestAnimationFrame(stepScroll);
+                timelineAnimId = requestAnimationFrame(stepScroll);
+            }
         }
 
         function nudgeHorizontalTimeline(delta) {
@@ -1445,7 +1476,7 @@
         }
 
         function openHitoModal(idx) {
-            const hito = hitosCorporativos[idx];
+            const hito = hitosGlobal[idx];
             if (!hito) return;
 
             document.getElementById('hitoModalYear').innerText = hito.year;
@@ -1463,9 +1494,10 @@
 
         async function cargarDatosInstitucionales() {
             try {
-                const [resProj, resPers] = await Promise.all([
+                const [resProj, resPers, resHitos] = await Promise.all([
                     fetch('data/proyectos.json?v=' + Date.now()),
-                    fetch('data/personal.json?v=' + Date.now())
+                    fetch('data/personal.json?v=' + Date.now()),
+                    fetch('data/hitos.json?v=' + Date.now())
                 ]);
 
                 if (resProj.ok) {
@@ -1484,9 +1516,17 @@
                 } else {
                     personalGlobal = teamMembersDefault;
                 }
+
+                if (resHitos.ok) {
+                    const hitos = await resHitos.json();
+                    hitosGlobal = (Array.isArray(hitos) && hitos.length > 0) ? hitos : hitosDefault;
+                } else {
+                    hitosGlobal = hitosDefault;
+                }
             } catch (err) {
-                console.warn('Cargando respaldo local de personal:', err);
+                console.warn('Cargando respaldo local institucional:', err);
                 personalGlobal = teamMembersDefault;
+                hitosGlobal = hitosDefault;
             }
 
             const teamCounter = document.getElementById('kpiTeamCount');
@@ -1495,6 +1535,7 @@
                 teamCounter.innerText = personalGlobal.length;
             }
 
+            initHorizontalTimeline();
             renderTeamFullGrid();
         }
 

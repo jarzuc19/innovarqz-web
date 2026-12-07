@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Portafolio Oficial | Arq. James Zúñiga & InnovArqZ Soluciones Integrales</title>
+    <meta name="description" content="Portafolio técnico de proyectos, consultorías BIM/CIM, diseño arquitectónico e interventoría en Colombia por Arq. James Zúñiga e InnovArqZ Soluciones Integrales S.A.S.">
     
     <meta property="og:title" content="Portafolio Digital | InnovArqZ Soluciones Integrales">
     <meta property="og:description" content="Casos de estudio, consultorías e intervenciones técnicas en Arquitectura, Ingeniería y BIM/CIM.">
     <meta property="og:image" content="https://www.innovarqzsas.com/assets/media/esencia-digital-innovarqz.jpg">
-    <meta property="og:url" content="https://www.innovarqzsas.com/portafolio">
+    <meta property="og:url" content="https://www.innovarqzsas.com/portafolio.html">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1295,8 +1296,15 @@
     <div class="modal-overlay" id="modal-portfolio">
         <div class="modal-content" id="modalScrollContent">
             <button class="modal-close" onclick="closeModal('modal-portfolio')"><i data-lucide="x"></i></button>
-            <h3 id="mTitle" style="font-size: 1.8rem; margin-bottom: 0.3rem;">Título del Proyecto</h3>
-            <div style="color: var(--accent-copper); font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem;" id="mSubtitle">Subtítulo</div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-right: 2rem; flex-wrap: wrap;">
+                <div>
+                    <h3 id="mTitle" style="font-size: 1.8rem; margin-bottom: 0.3rem;">Título del Proyecto</h3>
+                    <div style="color: var(--accent-copper); font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem;" id="mSubtitle">Subtítulo</div>
+                </div>
+                <button type="button" id="btnShareProjectDirect" class="btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;">
+                    <i data-lucide="share-2" style="width: 14px; height: 14px;"></i> Enlace Directo
+                </button>
+            </div>
             
             <div style="display: flex; gap: 1.2rem; font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
                 <span id="mYear"><i data-lucide="calendar" style="width:14px; height:14px;"></i> 2026</span>
@@ -1353,7 +1361,9 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
-            switchPerspective('indep');
+            const params = new URLSearchParams(window.location.search);
+            const initialMode = params.get('perfil') === 'corp' ? 'corp' : 'indep';
+            switchPerspective(initialMode);
             fetchProjects();
             fetchDirectorData();
             initSkillsObserver();
@@ -1393,6 +1403,16 @@
 
                 renderTimeline();
                 applyFilters();
+
+                // Deep linking: abrir proyecto directo si viene ?proyecto=id en la URL
+                const params = new URLSearchParams(window.location.search);
+                const deepProjectId = params.get('proyecto');
+                if (deepProjectId) {
+                    const targetProj = allProjects.find(p => p.id === deepProjectId);
+                    if (targetProj) {
+                        openProjectModal(targetProj.id, false);
+                    }
+                }
             } catch (err) {
                 console.warn('Error al cargar datos:', err);
                 document.getElementById('projectsGrid').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">No se encontraron proyectos disponibles.</p>';
@@ -1570,16 +1590,16 @@
             observer.observe(banner);
         }
 
-        function sharePortfolio() {
+        function sharePortfolio(customUrl = window.location.href, customTitle = 'Portafolio Oficial | InnovArqZ & Arq. James R. Zúñiga') {
             if (navigator.share) {
                 navigator.share({
-                    title: 'Portafolio Oficial | InnovArqZ Soluciones Integrales & Arq. James R. Zúñiga',
+                    title: customTitle,
                     text: 'Casos de estudio, consultorías e intervenciones técnicas en Arquitectura, Ingeniería y BIM/CIM.',
-                    url: window.location.href
+                    url: customUrl
                 }).catch(err => console.log(err));
             } else {
-                navigator.clipboard.writeText(window.location.href).then(() => {
-                    alert('Enlace del portafolio copiado al portapapeles.');
+                navigator.clipboard.writeText(customUrl).then(() => {
+                    alert('Enlace copiado al portapapeles.');
                 });
             }
         }
@@ -1694,13 +1714,13 @@
             pageProjects.forEach(proj => {
                 const card = document.createElement('div');
                 card.className = 'project-card';
-                card.onclick = () => openProjectModal(proj.id);
+                card.onclick = () => openProjectModal(proj.id, true);
 
                 const hasCover = proj.coverUrl && proj.coverUrl.trim() !== '';
 
                 card.innerHTML = `
                     <div class="card-cover-container">
-                        ${hasCover ? `<img src="${proj.coverUrl}" alt="${proj.title}" class="card-cover-img">` : `
+                        ${hasCover ? `<img src="${proj.coverUrl}" alt="${proj.title}" loading="lazy" decoding="async" class="card-cover-img">` : `
                             <div class="card-placeholder-box">
                                 <i data-lucide="box" style="width: 36px; height: 36px;"></i>
                                 <span style="font-size: 0.72rem; margin-top: 4px;">[ MODELO 3D ]</span>
@@ -1768,7 +1788,7 @@
             document.querySelector('.search-pill-wrapper').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function openProjectModal(id) {
+        function openProjectModal(id, updateUrl = true) {
             const proj = allProjects.find(p => p.id === id);
             if (!proj) return;
 
@@ -1779,6 +1799,12 @@
             document.getElementById('mSoftware').innerHTML = `<i data-lucide="cpu" style="width:14px;height:14px;"></i> ${proj.software || 'BIM'}`;
             document.getElementById('mScope').innerText = proj.scope || 'Sin descripción técnica disponible.';
             document.getElementById('mTools').innerText = proj.tools || 'Sin herramientas especificadas.';
+
+            const directUrl = `${window.location.origin}${window.location.pathname}?proyecto=${encodeURIComponent(proj.id)}`;
+            const btnShareDirect = document.getElementById('btnShareProjectDirect');
+            if (btnShareDirect) {
+                btnShareDirect.onclick = () => sharePortfolio(directUrl, `${proj.title} | InnovArqZ`);
+            }
 
             const gallerySection = document.getElementById('mGallerySection');
             const grid = document.getElementById('mGalleryGrid');
@@ -1812,28 +1838,28 @@
             }
 
             if (window.lucide) lucide.createIcons();
-            openModal('modal-portfolio');
+            openModal('modal-portfolio', updateUrl ? `?proyecto=${encodeURIComponent(proj.id)}` : null);
         }
 
-        function openModal(modalId) {
+        function openModal(modalId, queryString = null) {
             const m = document.getElementById(modalId);
             if (m) {
                 m.classList.add('active');
                 document.body.style.overflow = 'hidden';
                 activeModalId = modalId;
-                history.pushState({ level: 'modal', modalId }, "");
+                const nextUrl = queryString ? `${window.location.pathname}${queryString}` : window.location.pathname;
+                history.pushState({ level: 'modal', modalId }, "", nextUrl);
             }
         }
 
         function closeModal(modalId) {
             const m = document.getElementById(modalId);
             if (m && m.classList.contains('active')) {
-                if (history.state && history.state.level === 'modal' && history.state.modalId === modalId) {
-                    history.back();
-                } else {
-                    m.classList.remove('active');
-                    if (activeModalId === modalId) activeModalId = null;
-                    document.body.style.overflow = 'auto';
+                m.classList.remove('active');
+                if (activeModalId === modalId) activeModalId = null;
+                document.body.style.overflow = 'auto';
+                if (window.location.search.includes('proyecto=')) {
+                    history.replaceState({}, "", window.location.pathname);
                 }
             }
         }

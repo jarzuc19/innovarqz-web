@@ -843,49 +843,7 @@
             color: var(--accent-copper);
         }
 
-        /* 8. BOTONES FLOTANTES (FAB) */
-        .fab-floating-container {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            z-index: 2500;
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-
-        .fab-floating-container.fab-hidden {
-            opacity: 0;
-            transform: translateY(20px);
-            pointer-events: none;
-        }
-
-        .fab-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            text-decoration: none;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            cursor: pointer;
-            transition: transform 0.25s, box-shadow 0.25s;
-        }
-
-        .fab-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.45);
-        }
-
-        .fab-whatsapp { background-color: var(--whatsapp-color); }
-        .fab-email { background-color: var(--accent-copper); }
-        .fab-share { background-color: var(--bg-card-solid); color: var(--text-main); border-color: var(--border-color); }
-
-        /* 9. PIE DE PÁGINA */
+        /* 8. PIE DE PÁGINA */
         footer {
             padding: 3rem 5% 2.5rem;
             font-size: 0.85rem;
@@ -933,7 +891,7 @@
             gap: 0.75rem;
         }
 
-        /* 10. GALERÍA INTERNA DE MODAL */
+        /* 9. GALERÍA INTERNA DE MODAL */
         .modal-gallery-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -985,6 +943,59 @@
             gap: 5px;
         }
 
+        /* Modal Compartir con QR */
+        .share-card-preview {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 1.25rem 0;
+            background-color: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .share-qr-box {
+            width: 112px;
+            height: 112px;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .share-qr-box img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .share-card-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .share-card-info h4 { font-size: 1.05rem; color: var(--text-main); margin-bottom: 0.3rem; }
+        .share-card-info p { font-size: 0.8rem; color: var(--text-muted); word-break: break-all; }
+
+        .copy-alert-box {
+            background-color: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
         /* =========================================================
            RESPONSIVE Y COMPACTACIÓN MÓVIL
            ========================================================= */
@@ -1014,10 +1025,10 @@
             .skills-grid-3cols { grid-template-columns: 1fr; gap: 1.2rem; }
             .projects-grid-3x3 { grid-template-columns: 1fr; }
             .modal-gallery-grid { grid-template-columns: 1fr; }
-            .fab-floating-container { bottom: 1.25rem; right: 1.25rem; }
             .cta-banner-box { padding: 1.75rem 1.5rem; }
             .cta-btn-row-single { flex-direction: column; width: 100%; }
             .btn-cta-action { width: 100%; justify-content: center; }
+            .share-card-preview { flex-direction: column; text-align: center; }
         }
 
         @media (max-width: 480px) {
@@ -1043,8 +1054,6 @@
             .cta-banner-container { padding: 0 3.5%; }
             .cta-left h3 { font-size: 1.5rem; }
             .modal-content { padding: 1.75rem 1.2rem; }
-            .fab-floating-container { bottom: 1rem; right: 1rem; gap: 0.5rem; }
-            .fab-btn { width: 44px; height: 44px; }
         }
     </style>
 </head>
@@ -1241,7 +1250,7 @@
                     <a href="mailto:gerenciabim@innovarqzsas.com?subject=Solicitud%20de%20Cotización%20Técnica%20-%20Portafolio" class="btn-cta-action btn-cta-email">
                         <i data-lucide="mail" style="width: 16px; height: 16px;"></i> Cotizar por Email
                     </a>
-                    <button type="button" onclick="sharePortfolio()" class="btn-cta-action btn-cta-share" title="Compartir Portafolio">
+                    <button type="button" onclick="ejecutarCompartir()" class="btn-cta-action btn-cta-share" title="Compartir Portafolio">
                         <i data-lucide="share-2" style="width: 16px; height: 16px;"></i> Compartir
                     </button>
                 </div>
@@ -1249,16 +1258,19 @@
         </div>
     </div>
 
-    <!-- 6. BOTONES FLOTANTES (FAB) -->
-    <div class="fab-floating-container" id="fabFloatingBar">
+    <!-- 6. BOTONES FLOTANTES UNIFICADOS (ORDEN: WHATSAPP -> COTIZAR -> COMPARTIR) -->
+    <div class="floating-actions" id="fabFloatingBar">
         <a href="https://wa.me/573158505885?text=Hola,%20deseo%20solicitar%20información%20sobre%20el%20portafolio%20técnico" target="_blank" class="fab-btn fab-whatsapp" title="WhatsApp Directo" aria-label="WhatsApp">
-            <i data-lucide="message-square" style="width: 20px; height: 20px;"></i>
+            <i data-lucide="message-square"></i>
+            <span class="fab-tooltip">WhatsApp</span>
         </a>
-        <a href="mailto:gerenciabim@innovarqzsas.com?subject=Solicitud%20de%20Cotización%20Técnica%20-%20Portafolio" class="fab-btn fab-email" title="Enviar Correo a Gerencia" aria-label="Enviar Correo">
-            <i data-lucide="mail" style="width: 20px; height: 20px;"></i>
+        <a href="mailto:gerenciabim@innovarqzsas.com?subject=Solicitud%20de%20Cotización%20Técnica%20-%20Portafolio" class="fab-btn fab-contact" title="Enviar Correo a Gerencia" aria-label="Cotizar">
+            <i data-lucide="mail"></i>
+            <span class="fab-tooltip">Cotizar</span>
         </a>
-        <button type="button" onclick="sharePortfolio()" class="fab-btn fab-share" title="Compartir Enlace" aria-label="Compartir">
-            <i data-lucide="share-2" style="width: 20px; height: 20px;"></i>
+        <button type="button" onclick="ejecutarCompartir()" class="fab-btn fab-share" title="Compartir Enlace" aria-label="Compartir">
+            <i data-lucide="share-2"></i>
+            <span class="fab-tooltip">Compartir</span>
         </button>
     </div>
 
@@ -1292,19 +1304,16 @@
         </div>
     </footer>
 
-    <!-- MODAL DE PROYECTO DETALLADO -->
+    <!-- MODAL DE PROYECTO DETALLADO CON BOTÓN INAMOVIBLE -->
     <div class="modal-overlay" id="modal-portfolio">
         <div class="modal-content" id="modalScrollContent">
+            <button type="button" class="modal-share-fixed-btn" id="btnShareProjectDirect">
+                <i data-lucide="share-2" style="width: 14px; height: 14px;"></i> Enlace Directo
+            </button>
             <button class="modal-close" onclick="closeModal('modal-portfolio')"><i data-lucide="x"></i></button>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-right: 2rem; flex-wrap: wrap;">
-                <div>
-                    <h3 id="mTitle" style="font-size: 1.8rem; margin-bottom: 0.3rem;">Título del Proyecto</h3>
-                    <div style="color: var(--accent-copper); font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem;" id="mSubtitle">Subtítulo</div>
-                </div>
-                <button type="button" id="btnShareProjectDirect" class="btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;">
-                    <i data-lucide="share-2" style="width: 14px; height: 14px;"></i> Enlace Directo
-                </button>
-            </div>
+            
+            <h3 id="mTitle" class="modal-title-safe" style="font-size: 1.8rem; margin-bottom: 0.3rem;">Título del Proyecto</h3>
+            <div style="color: var(--accent-copper); font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem;" id="mSubtitle">Subtítulo</div>
             
             <div style="display: flex; gap: 1.2rem; font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
                 <span id="mYear"><i data-lucide="calendar" style="width:14px; height:14px;"></i> 2026</span>
@@ -1341,6 +1350,32 @@
                 
                 <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">Formación Académica & Certificaciones</h4>
                 <p id="dirEducacion">---</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL RESPALDO COMPARTIR CON CÓDIGO QR -->
+    <div class="modal-overlay" id="modal-share">
+        <div class="modal-content" style="max-width: 520px;">
+            <button class="modal-close" onclick="closeModal('modal-share')"><i data-lucide="x"></i></button>
+            <div style="margin-bottom: 0.5rem;">
+                <h3 id="shareModalTitle" style="font-size: 1.5rem; margin-bottom: 0.25rem;">Compartir Portafolio</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Escanea el código QR o copia el enlace directo.</p>
+            </div>
+
+            <div class="share-card-preview">
+                <div class="share-qr-box">
+                    <img id="shareQrImg" src="" alt="Código QR">
+                </div>
+                <div class="share-card-info">
+                    <h4 id="shareCardHeading">Portafolio Oficial | InnovArqZ</h4>
+                    <p id="shareCardUrl">https://www.innovarqzsas.com/portafolio.html</p>
+                </div>
+            </div>
+
+            <div class="copy-alert-box">
+                <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+                <span>¡Enlace copiado en el portapapeles!</span>
             </div>
         </div>
     </div>
@@ -1580,9 +1615,9 @@
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        fab.classList.add('fab-hidden');
+                        fab.classList.add('hidden');
                     } else {
-                        fab.classList.remove('fab-hidden');
+                        fab.classList.remove('hidden');
                     }
                 });
             }, { threshold: 0.1 });
@@ -1590,17 +1625,25 @@
             observer.observe(banner);
         }
 
-        function sharePortfolio(customUrl = window.location.href, customTitle = 'Portafolio Oficial | InnovArqZ & Arq. James R. Zúñiga') {
+        function ejecutarCompartir(customUrl = window.location.href, customTitle = 'Portafolio Oficial | InnovArqZ & Arq. James R. Zúñiga') {
+            const shareData = {
+                title: customTitle,
+                text: 'Casos de estudio, consultorías e intervenciones técnicas en Arquitectura, Ingeniería y BIM/CIM.',
+                url: customUrl
+            };
+
             if (navigator.share) {
-                navigator.share({
-                    title: customTitle,
-                    text: 'Casos de estudio, consultorías e intervenciones técnicas en Arquitectura, Ingeniería y BIM/CIM.',
-                    url: customUrl
-                }).catch(err => console.log(err));
+                navigator.share(shareData).catch(err => console.log('Compartir cancelado:', err));
             } else {
-                navigator.clipboard.writeText(customUrl).then(() => {
-                    alert('Enlace copiado al portapapeles.');
-                });
+                document.getElementById('shareModalTitle').innerText = customTitle;
+                document.getElementById('shareCardHeading').innerText = customTitle;
+                document.getElementById('shareCardUrl').innerText = customUrl;
+                document.getElementById('shareQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(customUrl)}`;
+
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(customUrl).catch(() => {});
+                }
+                openModal('modal-share');
             }
         }
 
@@ -1799,11 +1842,12 @@
             document.getElementById('mSoftware').innerHTML = `<i data-lucide="cpu" style="width:14px;height:14px;"></i> ${proj.software || 'BIM'}`;
             document.getElementById('mScope').innerText = proj.scope || 'Sin descripción técnica disponible.';
             document.getElementById('mTools').innerText = proj.tools || 'Sin herramientas especificadas.';
+            document.title = `${proj.title} | Portafolio InnovArqZ`;
 
             const directUrl = `${window.location.origin}${window.location.pathname}?proyecto=${encodeURIComponent(proj.id)}`;
             const btnShareDirect = document.getElementById('btnShareProjectDirect');
             if (btnShareDirect) {
-                btnShareDirect.onclick = () => sharePortfolio(directUrl, `${proj.title} | InnovArqZ`);
+                btnShareDirect.onclick = () => ejecutarCompartir(directUrl, `${proj.title} | InnovArqZ`);
             }
 
             const gallerySection = document.getElementById('mGallerySection');
@@ -1858,6 +1902,9 @@
                 m.classList.remove('active');
                 if (activeModalId === modalId) activeModalId = null;
                 document.body.style.overflow = 'auto';
+                if (modalId === 'modal-portfolio') {
+                    document.title = 'Portafolio Oficial | Arq. James Zúñiga & InnovArqZ Soluciones Integrales';
+                }
                 if (window.location.search.includes('proyecto=')) {
                     history.replaceState({}, "", window.location.pathname);
                 }

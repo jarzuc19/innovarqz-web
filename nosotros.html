@@ -94,7 +94,7 @@
 
         /* CONTENEDOR GENERAL DE SECCIONES */
         .page-section {
-            padding: 4rem 5%;
+            padding: 3.75rem 5%;
             max-width: 1220px;
             margin: 0 auto;
             width: 100%;
@@ -104,7 +104,7 @@
 
         .section-heading {
             text-align: center;
-            margin-bottom: 2.75rem;
+            margin-bottom: 2.5rem;
         }
 
         .section-kicker {
@@ -117,11 +117,11 @@
             letter-spacing: 2px;
             color: var(--accent-copper);
             text-transform: uppercase;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.55rem;
         }
 
         .section-heading h2 {
-            font-size: clamp(1.85rem, 3vw, 2.45rem);
+            font-size: clamp(1.85rem, 3vw, 2.4rem);
             font-weight: 800;
             color: var(--text-main);
             letter-spacing: -0.5px;
@@ -130,34 +130,34 @@
         .section-heading p {
             color: var(--text-muted);
             max-width: 760px;
-            margin: 0.6rem auto 0;
-            font-size: 1.02rem;
+            margin: 0.55rem auto 0;
+            font-size: 1rem;
             line-height: 1.6;
         }
 
         /* 2. HERO INSTITUCIONAL + BANNER MULTIMEDIA */
         .about-hero {
-            padding-top: 3.5rem;
-            padding-bottom: 2.5rem;
+            padding-top: 3.25rem;
+            padding-bottom: 2.25rem;
             text-align: center;
         }
 
         .about-hero h1 {
-            font-size: clamp(2rem, 3.6vw, 3.05rem);
+            font-size: clamp(2rem, 3.6vw, 3rem);
             font-weight: 900;
             line-height: 1.18;
             letter-spacing: -0.8px;
             max-width: 920px;
-            margin: 0 auto 1.1rem;
+            margin: 0 auto 1.05rem;
         }
 
         .about-hero h1 span { color: var(--accent-copper); }
 
         .about-hero-lead {
-            font-size: 1.08rem;
+            font-size: 1.06rem;
             color: var(--text-muted);
             max-width: 780px;
-            margin: 0 auto 1.75rem;
+            margin: 0 auto 1.65rem;
             line-height: 1.65;
         }
 
@@ -166,7 +166,7 @@
             justify-content: center;
             gap: 0.75rem;
             flex-wrap: wrap;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2.25rem;
         }
 
         .standard-badge {
@@ -217,8 +217,8 @@
 
         /* 3. BARRA DE CONTADORES DE TRAYECTORIA (KPIs) */
         .kpi-strip-section {
-            padding-top: 1.5rem;
-            padding-bottom: 2.5rem;
+            padding-top: 1.25rem;
+            padding-bottom: 2.25rem;
         }
 
         .kpi-strip-grid {
@@ -232,7 +232,7 @@
             border: 1px solid var(--border-color);
             backdrop-filter: blur(12px);
             border-radius: 16px;
-            padding: 1.75rem 1.4rem;
+            padding: 1.65rem 1.35rem;
             text-align: center;
             box-shadow: 0 12px 30px var(--shadow-color);
             transition: transform 0.3s ease, border-color 0.3s ease;
@@ -246,7 +246,7 @@
         .kpi-metric-icon {
             width: 42px;
             height: 42px;
-            margin: 0 auto 0.85rem;
+            margin: 0 auto 0.8rem;
             border-radius: 10px;
             background-color: rgba(217, 119, 6, 0.14);
             color: var(--accent-copper);
@@ -257,7 +257,7 @@
 
         .kpi-metric-value {
             font-family: var(--font-display);
-            font-size: 2.2rem;
+            font-size: 2.15rem;
             font-weight: 900;
             color: var(--text-main);
             line-height: 1.1;
@@ -266,7 +266,7 @@
         .kpi-metric-value span { color: var(--accent-copper); }
 
         .kpi-metric-label {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
@@ -274,18 +274,26 @@
             margin-top: 0.45rem;
         }
 
-        /* 4. ADN DIGITAL (2x2) + MISIÓN & VISIÓN 2031 */
+        /* 4. DISPOSICIÓN COMPACTA: ADN DIGITAL (IZQUIERDA) + MISIÓN & VISIÓN (DERECHA) */
+        .philosophy-split-grid {
+            display: grid;
+            grid-template-columns: 1.22fr 0.78fr;
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
         .adn-cards-2x2 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 2.75rem;
+            grid-template-rows: repeat(2, 1fr);
+            gap: 1.25rem;
+            height: 100%;
         }
 
         .esencia-card-2x2 {
             background-color: var(--bg-card);
             backdrop-filter: blur(12px);
-            padding: 1.85rem 1.65rem;
+            padding: 1.55rem 1.4rem;
             border-radius: 16px;
             border: 1px solid var(--border-color);
             position: relative;
@@ -293,6 +301,8 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
+            height: 100%;
+            box-shadow: 0 12px 28px var(--shadow-color);
             transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
@@ -303,11 +313,11 @@
         }
 
         .esencia-card-2x2 .esencia-badge-hero {
-            font-size: 3.1rem;
+            font-size: 2.85rem;
             font-weight: 900;
             position: absolute;
-            top: 8px;
-            right: 14px;
+            top: 6px;
+            right: 12px;
             letter-spacing: -1px;
             user-select: none;
             pointer-events: none;
@@ -318,21 +328,21 @@
 
         .esencia-card-2x2 .esencia-tag-pill {
             display: inline-block;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: var(--accent-copper);
             background-color: rgba(217, 119, 6, 0.14);
-            padding: 0.22rem 0.65rem;
+            padding: 0.2rem 0.6rem;
             border-radius: 5px;
-            margin-bottom: 0.95rem;
+            margin-bottom: 0.85rem;
             letter-spacing: 0.5px;
             align-self: flex-start;
         }
 
         .esencia-card-2x2 h3 {
-            font-size: 1.2rem;
+            font-size: 1.12rem;
             color: var(--text-main);
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.55rem;
             font-weight: 700;
             line-height: 1.3;
             position: relative;
@@ -341,133 +351,217 @@
 
         .esencia-card-2x2 p {
             color: var(--text-muted);
-            font-size: 0.92rem;
-            line-height: 1.6;
+            font-size: 0.88rem;
+            line-height: 1.55;
             position: relative;
             z-index: 2;
         }
 
-        .adn-digital-box {
+        .mission-vision-stack {
+            display: grid;
+            grid-template-rows: repeat(2, 1fr);
+            gap: 1.25rem;
+            height: 100%;
+        }
+
+        .mv-stack-card {
             background-color: var(--bg-card);
             backdrop-filter: blur(12px);
             border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-copper);
             border-radius: 16px;
-            padding: 2.5rem;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 2.75rem;
-            align-items: center;
-            box-shadow: 0 16px 38px var(--shadow-color);
+            padding: 1.65rem 1.6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            box-shadow: 0 12px 28px var(--shadow-color);
+            transition: transform 0.3s ease, border-color 0.3s ease;
         }
 
-        .adn-column h3 {
-            font-size: 1.45rem;
+        .mv-stack-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(217, 119, 6, 0.65);
+        }
+
+        .mv-stack-card h3 {
+            font-size: 1.32rem;
             color: var(--text-main);
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.7rem;
             display: flex;
             align-items: center;
             gap: 0.55rem;
         }
 
-        .adn-column h3 i { color: var(--accent-copper); }
+        .mv-stack-card h3 i { color: var(--accent-copper); }
 
-        .adn-column p {
+        .mv-stack-card p {
             color: var(--text-muted);
-            font-size: 0.96rem;
-            line-height: 1.68;
+            font-size: 0.91rem;
+            line-height: 1.62;
         }
 
-        .adn-divider {
-            width: 2px;
-            height: 100%;
-            min-height: 130px;
-            background: linear-gradient(180deg, transparent, var(--accent-copper), transparent);
-        }
-
-        /* 5. LÍNEA DE TIEMPO DE HITOS CORPORATIVOS */
-        .milestones-timeline {
-            position: relative;
-            max-width: 920px;
-            margin: 0 auto;
-            padding: 0.5rem 0;
-        }
-
-        .milestones-timeline::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 2px;
-            background: linear-gradient(180deg, transparent, var(--accent-copper), var(--border-strong), transparent);
-            transform: translateX(-50%);
-        }
-
-        .milestone-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2.25rem;
-            position: relative;
-            width: 100%;
-        }
-
-        .milestone-row:last-child { margin-bottom: 0; }
-
-        .milestone-row:nth-child(even) { flex-direction: row-reverse; }
-
-        .milestone-card {
-            width: 45%;
+        /* 5. LÍNEA DE TIEMPO HORIZONTAL INTERACTIVA TIPO CARRUSEL */
+        .h-timeline-shell {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
             backdrop-filter: blur(12px);
-            border-radius: 14px;
-            padding: 1.5rem 1.65rem;
-            box-shadow: 0 12px 28px var(--shadow-color);
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            border-radius: 18px;
+            padding: 2.25rem 1.75rem 1.85rem;
+            box-shadow: 0 16px 38px var(--shadow-color);
+            position: relative;
         }
 
-        .milestone-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--accent-copper);
+        .h-timeline-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            position: relative;
         }
 
-        .milestone-dot {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 16px;
-            height: 16px;
+        .h-timeline-endpoint {
+            flex-shrink: 0;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--accent-copper);
+            color: var(--accent-copper);
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 0.42rem 0.95rem;
+            border-radius: 20px;
+            letter-spacing: 0.6px;
+            z-index: 4;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+        }
+
+        .h-timeline-nav-btn {
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            background-color: var(--accent-copper);
-            border: 3px solid var(--bg-dark);
-            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.3);
-            z-index: 3;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            z-index: 4;
+            transition: all 0.25s ease;
         }
 
-        .milestone-year {
-            display: inline-block;
+        .h-timeline-nav-btn:hover {
+            background-color: var(--accent-copper);
+            border-color: var(--accent-copper);
+            color: #ffffff;
+        }
+
+        .h-timeline-viewport {
+            flex: 1;
+            min-width: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            position: relative;
+            padding: 1.1rem 0;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+        }
+
+        .h-timeline-viewport::-webkit-scrollbar { display: none; }
+
+        .h-timeline-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            position: relative;
+        }
+
+        .h-timeline-track::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(217, 119, 6, 0.35), var(--accent-copper), rgba(56, 189, 248, 0.45), var(--accent-copper));
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .h-milestone-node {
+            position: relative;
+            z-index: 2;
+            width: 245px;
+            padding: 0 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .h-milestone-date {
             font-family: var(--font-display);
             font-size: 0.78rem;
             font-weight: 800;
             color: var(--accent-copper);
-            background-color: rgba(217, 119, 6, 0.14);
-            padding: 0.2rem 0.65rem;
-            border-radius: 5px;
-            margin-bottom: 0.6rem;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            padding: 0.22rem 0.7rem;
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            transition: border-color 0.25s ease, color 0.25s ease;
         }
 
-        .milestone-card h4 {
-            font-size: 1.12rem;
+        .h-milestone-icon-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--bg-card-solid);
+            border: 2px solid var(--accent-copper);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px var(--shadow-color);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+        }
+
+        .h-milestone-node:hover .h-milestone-icon-btn {
+            transform: scale(1.18);
+            background-color: var(--accent-copper);
+            color: #ffffff;
+            box-shadow: 0 0 22px rgba(217, 119, 6, 0.65);
+        }
+
+        .h-milestone-node:hover .h-milestone-date {
+            border-color: var(--accent-copper);
+        }
+
+        .h-milestone-label {
+            margin-top: 0.75rem;
+            font-size: 0.84rem;
             font-weight: 700;
             color: var(--text-main);
-            margin-bottom: 0.45rem;
+            line-height: 1.3;
+            max-width: 195px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
-        .milestone-card p {
-            font-size: 0.88rem;
+        .h-timeline-hint {
+            text-align: center;
+            margin-top: 0.85rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
-            line-height: 1.55;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
         }
 
         /* 6. EQUIPO INTEGRAL COMPLETO */
@@ -782,8 +876,8 @@
 
         /* MODALES */
         .modal-header { margin-bottom: 1.25rem; }
-        .modal-header h3 { font-size: 1.75rem; margin-bottom: 0.25rem; color: var(--text-main); }
-        .modal-subtitle { color: var(--accent-copper); font-weight: 700; font-size: 1rem; margin-bottom: 0.75rem; }
+        .modal-header h3 { font-size: 1.65rem; margin-bottom: 0.25rem; color: var(--text-main); }
+        .modal-subtitle { color: var(--accent-copper); font-weight: 700; font-size: 0.98rem; margin-bottom: 0.75rem; }
         .modal-description { color: var(--text-muted); font-size: 0.96rem; line-height: 1.7; }
         .modal-description h5 { color: var(--text-main); font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
 
@@ -827,9 +921,11 @@
 
         @media (max-width: 1024px) {
             .kpi-strip-grid { grid-template-columns: repeat(2, 1fr); }
+            .philosophy-split-grid { grid-template-columns: 1fr; }
+            .mission-vision-stack { grid-template-rows: auto; }
             .credentials-grid { grid-template-columns: 1fr; }
-            .adn-digital-box, .cta-banner-box, .footer-grid { grid-template-columns: 1fr; }
-            .adn-divider, .cta-divider { display: none; }
+            .cta-banner-box, .footer-grid { grid-template-columns: 1fr; }
+            .cta-divider { display: none; }
             .cta-right, .cta-btn-row-single { justify-content: flex-start; }
         }
 
@@ -838,11 +934,10 @@
             .brand-title { font-size: 1.35rem; }
             .header-actions { gap: 0.7rem; }
             .btn-nav-link { font-size: 0.8rem; }
-            .adn-cards-2x2 { grid-template-columns: 1fr; }
-            .milestones-timeline::before { left: 16px; transform: none; }
-            .milestone-row, .milestone-row:nth-child(even) { flex-direction: column; align-items: flex-start; padding-left: 42px; }
-            .milestone-dot { left: 16px; top: 1.4rem; }
-            .milestone-card { width: 100%; }
+            .adn-cards-2x2 { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .h-timeline-shell { padding: 1.5rem 1rem 1.35rem; }
+            .h-timeline-endpoint { font-size: 0.72rem; padding: 0.32rem 0.65rem; }
+            .h-milestone-node { width: 195px; padding: 0 0.75rem; }
             .share-card-preview { flex-direction: column; text-align: center; }
         }
 
@@ -850,6 +945,7 @@
             .kpi-strip-grid { grid-template-columns: 1fr; }
             .cta-btn-row-single { flex-direction: column; width: 100%; }
             .btn-cta-action { width: 100%; }
+            .h-timeline-nav-btn { display: none; }
         }
     </style>
 </head>
@@ -943,66 +1039,93 @@
         </div>
     </section>
 
-    <!-- 4. ADN DIGITAL + MISIÓN & VISIÓN 2031 -->
+    <!-- 4. ADN DIGITAL (IZQUIERDA) + MISIÓN Y VISIÓN APILADAS (DERECHA) -->
     <section class="page-section">
         <div class="section-heading">
-            <div class="section-kicker"><i data-lucide="dna" style="width: 14px; height: 14px;"></i> Filosofía de Marca</div>
-            <h2>Nuestro ADN Digital</h2>
-            <p>Cada sílaba de <strong>InnovArqZ</strong> representa un compromiso técnico verificable en la formulación, ejecución y operación de activos.</p>
+            <div class="section-kicker"><i data-lucide="dna" style="width: 14px; height: 14px;"></i> Filosofía & Propósito</div>
+            <h2>Nuestro ADN Digital & Horizonte Estratégico</h2>
+            <p>Articulamos cuatro pilares técnicos con una visión clara de transformación digital hacia 2031.</p>
         </div>
 
-        <div class="adn-cards-2x2">
-            <div class="esencia-card-2x2">
-                <span class="esencia-badge-hero">IN</span>
-                <span class="esencia-tag-pill">Criterio + Estructura</span>
-                <h3>Rigor Técnico & Estructural</h3>
-                <p>La ingeniería civil representa solidez. Aplicamos análisis y cálculos computacionales de vanguardia para garantizar seguridad, cumplimiento normativo y obras perdurables.</p>
+        <div class="philosophy-split-grid">
+            <!-- Columna Izquierda: 2x2 IN-NOV-ARQ-Z -->
+            <div class="adn-cards-2x2">
+                <div class="esencia-card-2x2">
+                    <span class="esencia-badge-hero">IN</span>
+                    <span class="esencia-tag-pill">Criterio + Estructura</span>
+                    <h3>Rigor Técnico & Estructural</h3>
+                    <p>La ingeniería civil representa solidez. Aplicamos análisis y cálculos computacionales de vanguardia para garantizar seguridad y obras perdurables.</p>
+                </div>
+
+                <div class="esencia-card-2x2">
+                    <span class="esencia-badge-hero">NOV</span>
+                    <span class="esencia-tag-pill">Tec + Data</span>
+                    <h3>Innovación Conectada</h3>
+                    <p>Adoptamos la tecnología como eje transversal mediante entornos comunes de datos (CDE) y metodologías predictivas para optimizar presupuestos.</p>
+                </div>
+
+                <div class="esencia-card-2x2">
+                    <span class="esencia-badge-hero">ARQ</span>
+                    <span class="esencia-tag-pill">Entorno + Hábitat</span>
+                    <h3>Diseño Funcional & Resiliente</h3>
+                    <p>La arquitectura responde al territorio mediante criterios ambientales rigurosos, adaptabilidad climática y pertenencia comunitaria.</p>
+                </div>
+
+                <div class="esencia-card-2x2">
+                    <span class="esencia-badge-hero">Z</span>
+                    <span class="esencia-tag-pill">Control + Activo</span>
+                    <h3>Compromiso de A a Z</h3>
+                    <p>Nuestra promesa concluye con la entrega exacta. Acompañamos desde la estructuración conceptual (A) hasta la operación del activo (Z).</p>
+                </div>
             </div>
 
-            <div class="esencia-card-2x2">
-                <span class="esencia-badge-hero">NOV</span>
-                <span class="esencia-tag-pill">Tec + Data</span>
-                <h3>Innovación Conectada</h3>
-                <p>Adoptamos la tecnología como eje transversal. Implementamos entornos comunes de datos (CDE) y metodologías predictivas para anticipar interferencias y optimizar presupuestos.</p>
-            </div>
+            <!-- Columna Derecha: Misión y Visión 2031 una sobre la otra -->
+            <div class="mission-vision-stack">
+                <div class="mv-stack-card">
+                    <h3><i data-lucide="compass"></i> Misión</h3>
+                    <p>Proveer soluciones integrales en consultoría, diseño, interventoría y construcción mediante la digitalización avanzada, la innovación metodológica BIM/CIM y el suministro de tecnología especializada. Nos comprometemos con el desarrollo sostenible y la mitigación de riesgos.</p>
+                </div>
 
-            <div class="esencia-card-2x2">
-                <span class="esencia-badge-hero">ARQ</span>
-                <span class="esencia-tag-pill">Entorno + Hábitat</span>
-                <h3>Diseño Funcional & Resiliente</h3>
-                <p>La arquitectura responde al territorio mediante criterios ambientales rigurosos, adaptabilidad al cambio climático, eficiencia espacial y pertenencia comunitaria.</p>
-            </div>
-
-            <div class="esencia-card-2x2">
-                <span class="esencia-badge-hero">Z</span>
-                <span class="esencia-tag-pill">Control + Activo</span>
-                <h3>Compromiso de A a Z</h3>
-                <p>Nuestra promesa concluye con la entrega exacta y verificable. Acompañamos desde la estructuración conceptual (A) hasta la operación y mantenimiento del activo (Z).</p>
-            </div>
-        </div>
-
-        <div class="adn-digital-box">
-            <div class="adn-column">
-                <h3><i data-lucide="compass"></i> Misión</h3>
-                <p>Proveer soluciones integrales en consultoría, diseño, interventoría y construcción mediante la digitalización avanzada, la innovación metodológica BIM/CIM y el suministro de tecnología especializada. Nos comprometemos con el desarrollo sostenible y la mitigación de riesgos.</p>
-            </div>
-            <div class="adn-divider"></div>
-            <div class="adn-column">
-                <h3><i data-lucide="cpu"></i> Visión 2031</h3>
-                <p>Consolidarnos como la firma referente en transformación digital arquitectónica y ordenamiento territorial en Colombia. Pioneros en el desarrollo de <strong>Gemelos Digitales</strong> y modelos CIM aplicados en Smart Cities.</p>
+                <div class="mv-stack-card">
+                    <h3><i data-lucide="cpu"></i> Visión 2031</h3>
+                    <p>Consolidarnos como la firma referente en transformación digital arquitectónica y ordenamiento territorial en Colombia. Pioneros en el desarrollo de <strong>Gemelos Digitales</strong> y modelos CIM aplicados en Smart Cities.</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. LÍNEA DE TIEMPO DE HITOS CORPORATIVOS -->
+    <!-- 5. LÍNEA DE TIEMPO HORIZONTAL INTERACTIVA TIPO CARRUSEL -->
     <section class="page-section">
         <div class="section-heading">
             <div class="section-kicker"><i data-lucide="milestone" style="width: 14px; height: 14px;"></i> Evolución & Trayectoria</div>
             <h2>Hitos Institucionales</h2>
-            <p>Recorrido de consolidación académica, certificación internacional y transformación digital de nuestra práctica profesional.</p>
+            <p>Explora nuestra línea evolutiva. Haz clic sobre cualquier ícono para ampliar el detalle del hito.</p>
         </div>
 
-        <div class="milestones-timeline" id="milestonesTimeline"></div>
+        <div class="h-timeline-shell" id="hTimelineShell">
+            <div class="h-timeline-row">
+                <div class="h-timeline-endpoint" id="timelineStartLabel">2024</div>
+
+                <button type="button" class="h-timeline-nav-btn" onclick="nudgeHorizontalTimeline(-240)" aria-label="Hito anterior">
+                    <i data-lucide="chevron-left" style="width: 18px; height: 18px;"></i>
+                </button>
+
+                <div class="h-timeline-viewport" id="hTimelineViewport">
+                    <div class="h-timeline-track" id="hTimelineTrack"></div>
+                </div>
+
+                <button type="button" class="h-timeline-nav-btn" onclick="nudgeHorizontalTimeline(240)" aria-label="Siguiente hito">
+                    <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i>
+                </button>
+
+                <div class="h-timeline-endpoint" id="timelineEndLabel">2031</div>
+            </div>
+
+            <div class="h-timeline-hint">
+                <i data-lucide="mouse-pointer-click" style="width: 14px; height: 14px; color: var(--accent-copper);"></i>
+                <span>Pasa el cursor para pausar el desplazamiento y haz clic en un ícono para ver el hito completo</span>
+            </div>
+        </div>
     </section>
 
     <!-- 6. EQUIPO INTEGRAL COMPLETO -->
@@ -1136,6 +1259,25 @@
         </div>
     </footer>
 
+    <!-- MODAL FLOTANTE DE HITO INSTITUCIONAL -->
+    <div class="modal-overlay" id="modal-hito">
+        <div class="modal-content" style="max-width: 580px;">
+            <button class="modal-close" onclick="closeModal('modal-hito')" aria-label="Cerrar Hito"><i data-lucide="x"></i></button>
+            <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem;">
+                <div id="hitoModalIconBox" style="width: 48px; height: 48px; border-radius: 12px; background-color: rgba(217, 119, 6, 0.16); color: var(--accent-copper); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <i data-lucide="milestone"></i>
+                </div>
+                <div>
+                    <div id="hitoModalYear" style="font-family: var(--font-display); font-size: 0.82rem; font-weight: 800; color: var(--accent-copper); text-transform: uppercase; letter-spacing: 0.8px;">2026</div>
+                    <h3 id="hitoModalTitle" style="font-size: 1.45rem; color: var(--text-main); line-height: 1.25;">Título del Hito</h3>
+                </div>
+            </div>
+            <div class="modal-description" style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                <p id="hitoModalDesc">---</p>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL DE PERFIL INDIVIDUAL DE EQUIPO -->
     <div class="modal-overlay" id="modal-perfil-dinamico">
         <div class="modal-content">
@@ -1192,24 +1334,31 @@
         let proyectosGlobales = [];
         let activeModalId = null;
 
+        let timelineAnimId = null;
+        let isTimelinePaused = false;
+
         const hitosCorporativos = [
             {
                 year: "2024 – 2025",
+                icon: "compass",
                 title: "Estructuración Técnica & Investigación Territorial",
-                desc: "Desarrollo de proyectos arquitectónicos, planificación espacial y formulación metodológica en entornos urbanos y rurales de Nariño."
+                desc: "Desarrollo de proyectos arquitectónicos, planificación espacial y formulación metodológica en entornos urbanos y rurales de Nariño, sentando las bases técnicas de la firma."
             },
             {
                 year: "2026 • Hito Académico & BIM",
+                icon: "graduation-cap",
                 title: "Graduación UDENAR & Certificación buildingSMART",
-                desc: "Culminación de Arquitectura en la Universidad de Nariño, Diplomado en Metodología BIM (BIM Civil) y certificación internacional buildingSMART Entry Level."
+                desc: "Culminación de Arquitectura en la Universidad de Nariño, Diplomado en Metodología BIM (BIM Civil) y certificación internacional buildingSMART Professional Certification — Entry Level."
             },
             {
                 year: "2026 • Consolidación",
+                icon: "building-2",
                 title: "InnovArqZ Soluciones Integrales S.A.S.",
-                desc: "Lanzamiento de la firma bajo el marco rector ISO 19650, integrando diseño computacional, interventoría, gestión de activos 7D y suministros técnicos."
+                desc: "Lanzamiento oficial de la firma bajo el marco rector ISO 19650, integrando diseño computacional, interventoría técnica, gestión de activos 7D y suministros especializados."
             },
             {
                 year: "2027 – 2031 • Proyección",
+                icon: "cpu",
                 title: "Gemelos Digitales & Smart Cities (CIM)",
                 desc: "Expansión hacia modelos de información de ciudad (CIM), analítica predictiva de activos y consultoría de infraestructura sostenible a escala regional y nacional."
             }
@@ -1236,26 +1385,80 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
-            renderMilestones();
+            initHorizontalTimeline();
             cargarDatosInstitucionales();
             initKpiObserver();
             initFabObserver();
         });
 
-        function renderMilestones() {
-            const container = document.getElementById('milestonesTimeline');
-            if (!container) return;
+        function initHorizontalTimeline() {
+            const track = document.getElementById('hTimelineTrack');
+            const viewport = document.getElementById('hTimelineViewport');
+            const shell = document.getElementById('hTimelineShell');
+            if (!track || !viewport || !shell) return;
 
-            container.innerHTML = hitosCorporativos.map(h => `
-                <div class="milestone-row">
-                    <div class="milestone-card">
-                        <span class="milestone-year">${h.year}</span>
-                        <h4>${h.title}</h4>
-                        <p>${h.desc}</p>
+            const buildItems = (items) => items.map((h, idx) => `
+                <div class="h-milestone-node" onclick="openHitoModal(${idx})" role="button" tabindex="0" aria-label="Ver hito ${h.title}">
+                    <span class="h-milestone-date">${h.year}</span>
+                    <div class="h-milestone-icon-btn">
+                        <i data-lucide="${h.icon || 'milestone'}" style="width: 24px; height: 24px;"></i>
                     </div>
-                    <div class="milestone-dot"></div>
+                    <span class="h-milestone-label">${h.title}</span>
                 </div>
             `).join('');
+
+            // Duplicamos la pista para lograr desplazamiento continuo sin saltos
+            track.innerHTML = buildItems(hitosCorporativos) + buildItems(hitosCorporativos);
+            if (window.lucide) lucide.createIcons();
+
+            shell.addEventListener('mouseenter', () => { isTimelinePaused = true; });
+            shell.addEventListener('mouseleave', () => { isTimelinePaused = false; });
+            viewport.addEventListener('touchstart', () => { isTimelinePaused = true; }, { passive: true });
+            viewport.addEventListener('touchend', () => {
+                setTimeout(() => { isTimelinePaused = false; }, 1400);
+            }, { passive: true });
+
+            const stepScroll = () => {
+                if (!isTimelinePaused && !activeModalId) {
+                    viewport.scrollLeft += 0.65;
+                    const halfWidth = track.scrollWidth / 2;
+                    if (halfWidth > 0 && viewport.scrollLeft >= halfWidth) {
+                        viewport.scrollLeft -= halfWidth;
+                    }
+                }
+                timelineAnimId = requestAnimationFrame(stepScroll);
+            };
+
+            timelineAnimId = requestAnimationFrame(stepScroll);
+        }
+
+        function nudgeHorizontalTimeline(delta) {
+            const viewport = document.getElementById('hTimelineViewport');
+            const track = document.getElementById('hTimelineTrack');
+            if (!viewport || !track) return;
+
+            const halfWidth = track.scrollWidth / 2;
+            if (delta < 0 && viewport.scrollLeft <= 10 && halfWidth > 0) {
+                viewport.scrollLeft += halfWidth;
+            }
+            viewport.scrollBy({ left: delta, behavior: 'smooth' });
+        }
+
+        function openHitoModal(idx) {
+            const hito = hitosCorporativos[idx];
+            if (!hito) return;
+
+            document.getElementById('hitoModalYear').innerText = hito.year;
+            document.getElementById('hitoModalTitle').innerText = hito.title;
+            document.getElementById('hitoModalDesc').innerText = hito.desc;
+
+            const iconBox = document.getElementById('hitoModalIconBox');
+            if (iconBox) {
+                iconBox.innerHTML = `<i data-lucide="${hito.icon || 'milestone'}" style="width: 24px; height: 24px;"></i>`;
+            }
+
+            if (window.lucide) lucide.createIcons();
+            openModal('modal-hito');
         }
 
         async function cargarDatosInstitucionales() {

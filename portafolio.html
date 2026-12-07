@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Portafolio Oficial | Arq. James Zúñiga & InnovArqZ Soluciones Integrales</title>
-    <meta name="description" content="Portafolio técnico de proyectos, consultorías BIM/CIM, diseño arquitectónico e interventoría en Colombia por Arq. James Zúñiga e InnovArqZ Soluciones Integrales S.A.S.">
+    <title>Portafolio Oficial | InnovArqZ Soluciones Integrales S.A.S.</title>
+    <meta name="description" content="Portafolio técnico de proyectos, consultorías BIM/CIM, diseño arquitectónico e interventoría en Colombia por InnovArqZ Soluciones Integrales S.A.S.">
     
     <meta property="og:title" content="Portafolio Digital | InnovArqZ Soluciones Integrales">
     <meta property="og:description" content="Casos de estudio, consultorías e intervenciones técnicas en Arquitectura, Ingeniería y BIM/CIM.">
@@ -91,7 +91,7 @@
 
         .btn-nav-link:hover { color: var(--accent-copper); }
 
-        /* 2. HERO DUAL */
+        /* 2. HERO INSTITUCIONAL DEL PORTAFOLIO */
         .hero-dual-section {
             padding: 3rem 5% 1.5rem;
             max-width: 1250px;
@@ -99,48 +99,6 @@
             width: 100%;
             position: relative;
             z-index: 2;
-        }
-
-        .face-selector-container {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 2.25rem;
-            width: 100%;
-        }
-
-        .face-selector-pill {
-            display: inline-flex;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(12px);
-            padding: 5px;
-            border-radius: 40px;
-            box-shadow: 0 8px 25px var(--shadow-color);
-            max-width: 100%;
-        }
-
-        .face-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            padding: 0.65rem 1.6rem;
-            border-radius: 30px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-        }
-
-        .face-btn.active {
-            background-color: var(--accent-copper);
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.4);
         }
 
         .hero-editorial-card {
@@ -151,7 +109,7 @@
             gap: 2.5rem;
             position: relative;
             box-shadow: none;
-            align-items: end;
+            align-items: center;
             width: 100%;
         }
 
@@ -273,24 +231,9 @@
             justify-content: center;
             overflow: hidden;
             border: none;
-            height: 490px;
-            min-height: 490px;
+            height: 410px;
+            min-height: 410px;
             width: 100%;
-        }
-
-        .hero-portrait-img {
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            height: 100%;
-            max-width: 450px;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-            z-index: 2;
-            filter: drop-shadow(0 20px 35px rgba(0,0,0,0.6));
         }
 
         .hero-visual-media {
@@ -315,6 +258,7 @@
             background: linear-gradient(180deg, transparent 0%, var(--bg-dark) 100%);
             pointer-events: none;
             z-index: 3;
+            border-radius: 0 0 16px 16px;
         }
 
         /* 3. HABILIDADES TÉCNICAS */
@@ -941,6 +885,8 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
+            max-width: 100%;
+            line-height: 1.3;
         }
 
         /* Modal Compartir con QR */
@@ -1001,7 +947,7 @@
            ========================================================= */
         @media (max-width: 1024px) {
             .hero-editorial-card { grid-template-columns: 1fr; }
-            .hero-editorial-visual { height: 440px; min-height: 440px; }
+            .hero-editorial-visual { height: 360px; min-height: 360px; }
             .skills-grid-3cols { grid-template-columns: repeat(2, 1fr); }
             .projects-grid-3x3 { grid-template-columns: repeat(2, 1fr); }
             .cta-banner-box { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -1017,10 +963,8 @@
             .header-actions { gap: 0.75rem; }
             .btn-nav-link { font-size: 0.8rem; gap: 0.35rem; }
             .hero-dual-section { padding: 1.8rem 4% 1rem; }
-            .face-btn { padding: 0.55rem 1rem; font-size: 0.8rem; }
             .hero-brand-logo { font-size: 2.15rem; }
-            .hero-editorial-visual { height: 400px; min-height: 400px; }
-            .hero-portrait-img { max-width: 100%; height: 100%; object-position: center top; }
+            .hero-editorial-visual { height: 320px; min-height: 320px; }
             .skills-card-container { padding: 1.4rem 1.35rem; }
             .skills-grid-3cols { grid-template-columns: 1fr; gap: 1.2rem; }
             .projects-grid-3x3 { grid-template-columns: 1fr; }
@@ -1038,15 +982,12 @@
             .header-actions { gap: 0.5rem; }
             .btn-nav-link { font-size: 0.75rem; padding: 0.3rem 0.4rem; }
             .theme-toggle-btn { width: 34px; height: 34px; }
-            .face-selector-pill { width: 100%; justify-content: space-between; }
-            .face-btn { padding: 0.5rem 0.65rem; font-size: 0.74rem; flex: 1; }
             .hero-brand-logo { font-size: 1.8rem; letter-spacing: -0.5px; }
             .hero-desc-lead { font-size: 0.92rem; }
             .hero-kpi-bar { gap: 0.6rem; }
             .kpi-number { font-size: 1.35rem; }
             .kpi-label { font-size: 0.62rem; }
-            .hero-editorial-visual { height: 360px; min-height: 360px; }
-            .hero-portrait-img { max-width: 100%; height: 100%; }
+            .hero-editorial-visual { height: 280px; min-height: 280px; }
             .portfolio-main-area { padding: 1rem 3.5% 3.5rem; }
             .search-pill-wrapper { padding: 0.45rem 1rem; }
             .category-filter-pills { justify-content: center; }
@@ -1075,8 +1016,13 @@
                 <span>Sitio Principal</span>
             </a>
 
+            <a href="nosotros.html" class="btn-nav-link" title="Conocer Historia y Equipo">
+                <i data-lucide="compass" style="width: 16px; height: 16px; color: var(--accent-copper);"></i>
+                <span>Nosotros ↗</span>
+            </a>
+
             <button type="button" class="btn-nav-link" onclick="openCvModal()" title="Consultar Hoja de Vida Completa">
-                <i data-lucide="file-text" style="width: 16px; height: 16px; color: var(--accent-copper);"></i>
+                <i data-lucide="file-text" style="width: 16px; height: 16px;"></i>
                 <span>Hoja de Vida</span>
             </button>
 
@@ -1086,30 +1032,56 @@
         </div>
     </header>
 
-    <!-- 2. HERO DUAL -->
+    <!-- 2. HERO INSTITUCIONAL DE PORTAFOLIO -->
     <section class="hero-dual-section">
-        <div class="face-selector-container">
-            <div class="face-selector-pill">
-                <button type="button" class="face-btn active" id="btnFaceIndep" onclick="switchPerspective('indep')">
-                    <i data-lucide="user" style="width: 15px; height: 15px;"></i>
-                    <span>Arq. James Zúñiga</span>
-                </button>
-                <button type="button" class="face-btn" id="btnFaceCorp" onclick="switchPerspective('corp')">
-                    <i data-lucide="building-2" style="width: 15px; height: 15px;"></i>
-                    <span>Firma Empresarial</span>
-                </button>
-            </div>
-        </div>
-
         <div class="hero-editorial-card">
             <div class="hero-editorial-body">
-                <div id="heroIdentityBlock"></div>
-                <p class="hero-desc-lead" id="heroDesc"></p>
-                <div class="hero-action-row" id="heroActionRow"></div>
-                <div class="hero-kpi-bar" id="heroKpiArea"></div>
+                <div class="hero-brand-block">
+                    <div class="hero-brand-logo">Innov<span>ArqZ</span></div>
+                    <div class="hero-brand-sub">PORTAFOLIO DE PROYECTOS & CONSULTORÍA</div>
+                    <div class="hero-brand-focus">Ingeniería, Arquitectura & Metodología BIM / CIM</div>
+                </div>
+
+                <p class="hero-desc-lead">
+                    Ecosistema metodológico OpenBIM (ISO 19650) aplicado al diseño computacional, estructuración técnica, interventoría y control integral de activos de edificación e infraestructura.
+                </p>
+
+                <div class="hero-action-row">
+                    <a href="index.html#bim-cim" class="btn-hero-profile">
+                        <i data-lucide="layers" style="width: 17px; height: 17px;"></i>
+                        <span>Explorar Ecosistema BIM / CIM</span>
+                        <i data-lucide="arrow-up-right" style="width: 15px; height: 15px;"></i>
+                    </a>
+
+                    <a href="nosotros.html" class="btn-hero-profile">
+                        <i data-lucide="users" style="width: 17px; height: 17px;"></i>
+                        <span>Equipo Directivo & Respaldo</span>
+                    </a>
+                </div>
+
+                <div class="hero-kpi-bar">
+                    <div class="kpi-unit">
+                        <div class="kpi-number">100<span>%</span></div>
+                        <div class="kpi-label">Entorno OpenBIM</div>
+                    </div>
+                    <div class="kpi-unit">
+                        <div class="kpi-number">1D-7D<span>+</span></div>
+                        <div class="kpi-label">Dimensiones Activas</div>
+                    </div>
+                    <div class="kpi-unit">
+                        <div class="kpi-number">ISO<span>19650</span></div>
+                        <div class="kpi-label">Marco Rector</div>
+                    </div>
+                </div>
             </div>
 
-            <div class="hero-editorial-visual" id="heroVisualContainer"></div>
+            <div class="hero-editorial-visual">
+                <video class="hero-visual-media" autoplay muted loop playsinline poster="assets/media/esencia-digital-innovarqz.jpg">
+                    <source src="assets/media/esencia-digital-innovarqz.mp4" type="video/mp4">
+                    <img src="assets/media/esencia-digital-innovarqz.jpg" alt="InnovArqZ Esencia Digital" class="hero-visual-media">
+                </video>
+                <div class="hero-visual-overlay"></div>
+            </div>
         </div>
     </section>
 
@@ -1188,7 +1160,7 @@
         </div>
     </section>
 
-    <!-- 4. ÁREA PRINCIPAL DEL PORTAFOLIO -->
+    <!-- 4. ÁREA PRINCIPAL DEL PORTAFOLIO (RETÍCULA 3x3 + PAGINACIÓN) -->
     <main class="portfolio-main-area">
         <div style="display: flex; justify-content: center; margin-bottom: 1.5rem; width: 100%;">
             <div class="search-pill-wrapper" style="max-width: 620px; width: 100%;">
@@ -1334,26 +1306,6 @@
         </div>
     </div>
 
-    <!-- MODAL DE PERFIL DEL DIRECTOR -->
-    <div class="modal-overlay" id="modal-perfil-director">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('modal-perfil-director')"><i data-lucide="x"></i></button>
-            <div style="margin-bottom: 1.5rem;">
-                <h3 id="dirNombre" style="font-size: 1.8rem; margin-bottom: 0.25rem;">Arq. James Ramiro Zúñiga Caipe</h3>
-                <div id="dirCargo" style="color: var(--accent-copper); font-weight: 700; font-size: 1rem; margin-bottom: 0.75rem;">Director General & Coordinador BIM / CIM</div>
-                <div id="dirCredenciales" style="display: flex; gap: 0.75rem; flex-wrap: wrap;"></div>
-            </div>
-
-            <div style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
-                <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">Perfil Ejecutivo & Dirección Técnica</h4>
-                <p id="dirBio" style="margin-bottom: 1.25rem;">---</p>
-                
-                <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">Formación Académica & Certificaciones</h4>
-                <p id="dirEducacion">---</p>
-            </div>
-        </div>
-    </div>
-
     <!-- MODAL RESPALDO COMPARTIR CON CÓDIGO QR -->
     <div class="modal-overlay" id="modal-share">
         <div class="modal-content" style="max-width: 520px;">
@@ -1384,11 +1336,9 @@
     <script>
         let allProjects = [];
         let filteredProjects = [];
-        let currentPerspective = 'indep';
         let currentCategory = 'all';
         let currentYear = 'all';
         let searchQuery = '';
-        let directorData = null;
         
         const ITEMS_PER_PAGE = 9;
         let currentPage = 1;
@@ -1396,36 +1346,10 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
-            const params = new URLSearchParams(window.location.search);
-            const initialMode = params.get('perfil') === 'corp' ? 'corp' : 'indep';
-            switchPerspective(initialMode);
             fetchProjects();
-            fetchDirectorData();
             initSkillsObserver();
             initFabObserver();
         });
-
-        async function fetchDirectorData() {
-            try {
-                const res = await fetch('data/personal.json?v=' + Date.now());
-                if (!res.ok) throw new Error('No se pudo cargar data/personal.json');
-                const personal = await res.json();
-                directorData = personal.find(p => p.id === 'james-zuniga' || (p.cargo && p.cargo.includes('Director')));
-            } catch (err) {
-                console.warn('Carga de data/personal.json omitida, usando respaldo local:', err);
-                directorData = {
-                    nombre: "Arq. James Ramiro Zúñiga Caipe",
-                    cargo: "Director General & Coordinador BIM / CIM",
-                    biografia: "Arquitecto egresado de la Universidad de Nariño, con amplia experiencia técnica en metodología BIM y gestión de proyectos de infraestructura y ordenamiento territorial.",
-                    educacion: "• Arquitecto: Universidad de Nariño (Grado: Junio de 2026)\n• buildingSMART Professional Certification — Entry Level (2026)\n• Diplomado en Metodología BIM (BIM Civil) — UDENAR (2026)",
-                    credenciales: [
-                        { icono: "award", texto: "M.P CPNAA No: A137812026-1122783013" },
-                        { icono: "shield-check", texto: "buildingSMART Certified" },
-                        { icono: "map-pin", texto: "Ricaurte, Nariño" }
-                    ]
-                };
-            }
-        }
 
         async function fetchProjects() {
             try {
@@ -1452,129 +1376,6 @@
                 console.warn('Error al cargar datos:', err);
                 document.getElementById('projectsGrid').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">No se encontraron proyectos disponibles.</p>';
             }
-        }
-
-        function getProjectsByPerspective() {
-            return allProjects.filter(p => {
-                const alcance = (p.alcancePerfil || 'ambos').toLowerCase();
-                if (currentPerspective === 'indep') {
-                    return alcance === 'personal' || alcance === 'ambos';
-                } else {
-                    return alcance === 'empresarial' || alcance === 'ambos';
-                }
-            });
-        }
-
-        function switchPerspective(mode) {
-            currentPerspective = mode;
-            currentYear = 'all';
-            currentCategory = 'all';
-            currentPage = 1;
-
-            document.querySelectorAll('.cat-btn').forEach((b, idx) => {
-                if (idx === 0) b.classList.add('active');
-                else b.classList.remove('active');
-            });
-
-            const btnCorp = document.getElementById('btnFaceCorp');
-            const btnIndep = document.getElementById('btnFaceIndep');
-            const idBlock = document.getElementById('heroIdentityBlock');
-            const desc = document.getElementById('heroDesc');
-            const kpiArea = document.getElementById('heroKpiArea');
-            const visualContainer = document.getElementById('heroVisualContainer');
-            const actionRow = document.getElementById('heroActionRow');
-
-            if (!idBlock || !desc || !kpiArea || !visualContainer || !actionRow) return;
-
-            if (mode === 'corp') {
-                if (btnCorp) btnCorp.classList.add('active');
-                if (btnIndep) btnIndep.classList.remove('active');
-
-                idBlock.innerHTML = `
-                    <div class="hero-brand-block">
-                        <div class="hero-brand-logo">Innov<span>ArqZ</span></div>
-                        <div class="hero-brand-sub">SOLUCIONES INTEGRALES</div>
-                        <div class="hero-brand-focus">Ingeniería, Arquitectura & Metodología BIM / CIM</div>
-                    </div>
-                `;
-
-                desc.innerText = "Ecosistema metodológico OpenBIM (ISO 19650) aplicado al diseño computacional, estructuración técnica, interventoría y control integral de activos.";
-
-                actionRow.innerHTML = `
-                    <a href="index.html#bim-cim" class="btn-hero-profile">
-                        <i data-lucide="layers" style="width: 17px; height: 17px;"></i>
-                        <span>Explorar Ecosistema InnovArqZ</span>
-                        <i data-lucide="arrow-up-right" style="width: 15px; height: 15px;"></i>
-                    </a>
-                `;
-
-                kpiArea.innerHTML = `
-                    <div class="kpi-unit">
-                        <div class="kpi-number">100<span>%</span></div>
-                        <div class="kpi-label">Entorno OpenBIM</div>
-                    </div>
-                    <div class="kpi-unit">
-                        <div class="kpi-number">1D-7D<span>+</span></div>
-                        <div class="kpi-label">Dimensiones Activas</div>
-                    </div>
-                    <div class="kpi-unit">
-                        <div class="kpi-number">ISO<span>19650</span></div>
-                        <div class="kpi-label">Marco Rector</div>
-                    </div>
-                `;
-
-                visualContainer.innerHTML = `
-                    <video class="hero-visual-media" autoplay muted loop playsinline poster="assets/media/esencia-digital-innovarqz.jpg">
-                        <source src="assets/media/esencia-digital-innovarqz.mp4" type="video/mp4">
-                        <img src="assets/media/esencia-digital-innovarqz.jpg" alt="InnovArqZ Esencia Digital" class="hero-visual-media">
-                    </video>
-                    <div class="hero-visual-overlay"></div>
-                `;
-            } else {
-                if (btnIndep) btnIndep.classList.add('active');
-                if (btnCorp) btnCorp.classList.remove('active');
-
-                idBlock.innerHTML = `
-                    <div class="hero-brand-block">
-                        <div class="hero-brand-logo">ARQ. JAMES <span>ZÚÑIGA </span></div>
-                        <div class="hero-brand-sub">M.P CPNAA No: A137812026-1122783013</div>
-                        <div class="hero-brand-focus">buildingSMART Certified • Coordinador BIM / CIM</div>
-                    </div>
-                `;
-
-                desc.innerText = "Dirección arquitectónica, modelado de precisión y consultoría técnica independiente. Experiencia técnica en interoperabilidad IFC y cumplimiento normativo NSR-10.";
-
-                actionRow.innerHTML = `
-                    <button type="button" class="btn-hero-profile" onclick="openDirectorModal()">
-                        <i data-lucide="award" style="width: 17px; height: 17px;"></i>
-                        <span>Ver Perfil Profesional & Trayectoria</span>
-                    </button>
-                `;
-
-                kpiArea.innerHTML = `
-                    <div class="kpi-unit">
-                        <div class="kpi-number">CPNAA<span>✓</span></div>
-                        <div class="kpi-label">Matrícula Profesional</div>
-                    </div>
-                    <div class="kpi-unit">
-                        <div class="kpi-number">UDENAR<span>'26</span></div>
-                        <div class="kpi-label">Arquitectura</div>
-                    </div>
-                    <div class="kpi-unit">
-                        <div class="kpi-number">bSMART<span>Cert</span></div>
-                        <div class="kpi-label">Entry Level</div>
-                    </div>
-                `;
-
-                visualContainer.innerHTML = `
-                    <img src="https://lh3.googleusercontent.com/d/1wmvAIFE3NSKL9Lc0jFTUXlaolDcqVEMM" alt="Arq. James Ramiro Zúñiga Caipe" class="hero-portrait-img">
-                    <div class="hero-visual-overlay"></div>
-                `;
-            }
-
-            if (window.lucide) lucide.createIcons();
-            renderTimeline();
-            applyFilters();
         }
 
         function openCvModal() {
@@ -1625,7 +1426,7 @@
             observer.observe(banner);
         }
 
-        function ejecutarCompartir(customUrl = window.location.href, customTitle = 'Portafolio Oficial | InnovArqZ & Arq. James R. Zúñiga') {
+        function ejecutarCompartir(customUrl = window.location.href, customTitle = 'Portafolio Oficial | InnovArqZ Soluciones Integrales S.A.S.') {
             const shareData = {
                 title: customTitle,
                 text: 'Casos de estudio, consultorías e intervenciones técnicas en Arquitectura, Ingeniería y BIM/CIM.',
@@ -1655,8 +1456,7 @@
             document.querySelectorAll('.time-node').forEach(n => n.classList.remove('active'));
             if (nodeAll) nodeAll.classList.add('active');
 
-            const perspectiveProjects = getProjectsByPerspective();
-            const anosUnicos = [...new Set(perspectiveProjects.map(p => p.year).filter(Boolean))]
+            const anosUnicos = [...new Set(allProjects.map(p => p.year).filter(Boolean))]
                                 .sort((a, b) => parseInt(b) - parseInt(a));
             let html = '';
             anosUnicos.forEach(ano => {
@@ -1686,30 +1486,6 @@
             applyFilters();
         }
 
-        function openDirectorModal() {
-            if (!directorData) return;
-            document.getElementById('dirNombre').innerText = directorData.nombre || 'Arq. James Ramiro Zúñiga Caipe';
-            document.getElementById('dirCargo').innerText = directorData.cargo || 'Director General & Coordinador BIM / CIM';
-            document.getElementById('dirBio').innerText = directorData.biografia || '';
-            document.getElementById('dirEducacion').innerHTML = (directorData.educacion || '').replace(/\n/g, '<br>');
-
-            const credContainer = document.getElementById('dirCredenciales');
-            let credHtml = '';
-            if (Array.isArray(directorData.credenciales)) {
-                directorData.credenciales.forEach(c => {
-                    credHtml += `
-                        <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(217, 119, 6, 0.12); border: 1px solid rgba(217, 119, 6, 0.35); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.82rem; color: var(--text-main);">
-                            <i data-lucide="${c.icono || 'award'}" style="width: 15px; height: 15px; color: var(--accent-copper);"></i>
-                            <span>${c.texto || ''}</span>
-                        </div>
-                    `;
-                });
-            }
-            credContainer.innerHTML = credHtml;
-            if (window.lucide) lucide.createIcons();
-            openModal('modal-perfil-director');
-        }
-
         function setCategoryFilter(cat, btn) {
             currentCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
@@ -1725,9 +1501,7 @@
         }
 
         function applyFilters() {
-            const perspectiveList = getProjectsByPerspective();
-
-            filteredProjects = perspectiveList.filter(p => {
+            filteredProjects = allProjects.filter(p => {
                 const matchCat = (currentCategory === 'all' || p.category === currentCategory);
                 const matchYear = (currentYear === 'all' || p.year === currentYear);
 
@@ -1746,7 +1520,7 @@
             grid.innerHTML = '';
 
             if (filteredProjects.length === 0) {
-                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">No hay proyectos coincidentes con los criterios seleccionados en este perfil.</p>';
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">No hay proyectos coincidentes con los criterios seleccionados.</p>';
                 return;
             }
 
@@ -1831,6 +1605,17 @@
             document.querySelector('.search-pill-wrapper').scrollIntoView({ behavior: 'smooth' });
         }
 
+        function normalizeGalleryEntry(entry) {
+            if (typeof entry === 'string') return { url: entry, descripcion: '' };
+            if (entry && typeof entry === 'object') {
+                return {
+                    url: entry.url || '',
+                    descripcion: entry.descripcion || entry.desc || ''
+                };
+            }
+            return { url: '', descripcion: '' };
+        }
+
         function openProjectModal(id, updateUrl = true) {
             const proj = allProjects.find(p => p.id === id);
             if (!proj) return;
@@ -1857,7 +1642,8 @@
 
             if (activeGallery.length > 0) {
                 gallerySection.style.display = 'block';
-                activeGallery.forEach((url, idx) => {
+                activeGallery.forEach((rawEntry, idx) => {
+                    const { url, descripcion } = normalizeGalleryEntry(rawEntry);
                     const item = document.createElement('div');
                     item.className = 'gallery-item';
                     const isVid = isVideoResource(url);
@@ -1865,10 +1651,12 @@
                     if (isVid) {
                         const driveId = getDriveId(url);
                         if (driveId) item.style.backgroundImage = `url('https://lh3.googleusercontent.com/d/${driveId}')`;
-                        item.innerHTML = `<span class="gallery-badge"><i data-lucide="video" style="width:12px;height:12px;"></i> Video ${idx + 1}</span>`;
+                        const caption = descripcion || `Video ${idx + 1}`;
+                        item.innerHTML = `<span class="gallery-badge"><i data-lucide="video" style="width:12px;height:12px;flex-shrink:0;"></i> <span>${caption}</span></span>`;
                     } else {
+                        const caption = descripcion || `Imagen ${idx + 1}`;
                         item.style.backgroundImage = `url('${url}')`;
-                        item.innerHTML = `<span class="gallery-badge"><i data-lucide="image" style="width:12px;height:12px;"></i> Imagen ${idx + 1}</span>`;
+                        item.innerHTML = `<span class="gallery-badge"><i data-lucide="image" style="width:12px;height:12px;flex-shrink:0;"></i> <span>${caption}</span></span>`;
                     }
 
                     item.onclick = (e) => {
@@ -1903,7 +1691,7 @@
                 if (activeModalId === modalId) activeModalId = null;
                 document.body.style.overflow = 'auto';
                 if (modalId === 'modal-portfolio') {
-                    document.title = 'Portafolio Oficial | Arq. James Zúñiga & InnovArqZ Soluciones Integrales';
+                    document.title = 'Portafolio Oficial | InnovArqZ Soluciones Integrales S.A.S.';
                 }
                 if (window.location.search.includes('proyecto=')) {
                     history.replaceState({}, "", window.location.pathname);

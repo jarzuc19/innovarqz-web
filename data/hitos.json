@@ -1,0 +1,38 @@
+[
+  {
+    "id": "hito-2024-estructuracion",
+    "year": "2024 – 2025",
+    "startYear": "2024",
+    "endYear": "2025",
+    "icon": "compass",
+    "title": "Estructuración Técnica & Investigación Territorial",
+    "desc": "Desarrollo de proyectos arquitectónicos, planificación espacial y formulación metodológica en entornos urbanos y rurales de Nariño, sentando las bases técnicas de la firma."
+  },
+  {
+    "id": "hito-2026-academico-bim",
+    "year": "2026 • Hito Académico & BIM",
+    "startYear": "2026",
+    "endYear": "2026",
+    "icon": "graduation-cap",
+    "title": "Graduación UDENAR & Certificación buildingSMART",
+    "desc": "Culminación de Arquitectura en la Universidad de Nariño, Diplomado en Metodología BIM (BIM Civil) y certificación internacional buildingSMART Professional Certification — Entry Level."
+  },
+  {
+    "id": "hito-2026-consolidacion",
+    "year": "2026 • Consolidación",
+    "startYear": "2026",
+    "endYear": "2026",
+    "icon": "building-2",
+    "title": "InnovArqZ Soluciones Integrales S.A.S.",
+    "desc": "Lanzamiento oficial de la firma bajo el marco rector ISO 19650, integrando diseño computacional, interventoría técnica, gestión de activos 7D y suministros especializados."
+  },
+  {
+    "id": "hito-2027-2031-proyeccion",
+    "year": "2027 – 2031 • Proyección",
+    "startYear": "2027",
+    "endYear": "2031",
+    "icon": "cpu",
+    "title": "Gemelos Digitales & Smart Cities (CIM)",
+    "desc": "Expansión hacia modelos de información de ciudad (CIM), analítica predictiva de activos y consultoría de infraestructura sostenible a escala regional y nacional."
+  }
+]

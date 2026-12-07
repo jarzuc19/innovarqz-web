@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros & Esencia Digital | InnovArqZ Soluciones Integrales S.A.S.</title>
+    <meta name="description" content="Conoce la historia, ADN Digital, equipo directivo, certificaciones buildingSMART y estándares ISO 19650 de InnovArqZ Soluciones Integrales S.A.S.">
+
+    <meta property="og:title" content="Nosotros & Esencia Digital | InnovArqZ Soluciones Integrales S.A.S.">
+    <meta property="og:description" content="Construimos juntos el valor de tus espacios de principio a fin. Ingeniería, Arquitectura & Metodología BIM/CIM.">
+    <meta property="og:image" content="https://www.innovarqzsas.com/assets/media/esencia-digital-innovarqz.jpg">
+    <meta property="og:url" content="https://www.innovarqzsas.com/nosotros.html">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/visor-universal.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* 1. ENCABEZADO UNIFICADO */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 5%;
+            background-color: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            width: 100%;
+        }
+
+        .brand-logo {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 1.55rem;
+            font-weight: 900;
+            letter-spacing: -0.6px;
+            color: var(--text-main);
+        }
+
+        .brand-title span { color: var(--accent-copper); }
+
+        .brand-subtitle {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 3px;
+            font-family: var(--font-sans);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .btn-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-nav-link:hover { color: var(--accent-copper); }
+
+        /* CONTENEDOR GENERAL DE SECCIONES */
+        .page-section {
+            padding: 4rem 5%;
+            max-width: 1220px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 2.75rem;
+        }
+
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--accent-copper);
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(1.85rem, 3vw, 2.45rem);
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .section-heading p {
+            color: var(--text-muted);
+            max-width: 760px;
+            margin: 0.6rem auto 0;
+            font-size: 1.02rem;
+            line-height: 1.6;
+        }
+
+        /* 2. HERO INSTITUCIONAL + BANNER MULTIMEDIA */
+        .about-hero {
+            padding-top: 3.5rem;
+            padding-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(2rem, 3.6vw, 3.05rem);
+            font-weight: 900;
+            line-height: 1.18;
+            letter-spacing: -0.8px;
+            max-width: 920px;
+            margin: 0 auto 1.1rem;
+        }
+
+        .about-hero h1 span { color: var(--accent-copper); }
+
+        .about-hero-lead {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            max-width: 780px;
+            margin: 0 auto 1.75rem;
+            line-height: 1.65;
+        }
+
+        .standards-pills {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .standard-badge {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.38rem 0.95rem;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .standard-badge span { color: var(--accent-copper); }
+
+        .esencia-banner-container {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            border-radius: 18px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: 0 22px 45px var(--shadow-color);
+            position: relative;
+            aspect-ratio: 21 / 9;
+            background-color: var(--bg-card-solid);
+        }
+
+        .esencia-banner-media {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .esencia-banner-container:hover .esencia-banner-media { transform: scale(1.025); }
+
+        .esencia-banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11, 17, 32, 0.08) 0%, rgba(11, 17, 32, 0.45) 100%);
+            pointer-events: none;
+        }
+
+        /* 3. BARRA DE CONTADORES DE TRAYECTORIA (KPIs) */
+        .kpi-strip-section {
+            padding-top: 1.5rem;
+            padding-bottom: 2.5rem;
+        }
+
+        .kpi-strip-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .kpi-metric-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 1.75rem 1.4rem;
+            text-align: center;
+            box-shadow: 0 12px 30px var(--shadow-color);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .kpi-metric-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(217, 119, 6, 0.55);
+        }
+
+        .kpi-metric-icon {
+            width: 42px;
+            height: 42px;
+            margin: 0 auto 0.85rem;
+            border-radius: 10px;
+            background-color: rgba(217, 119, 6, 0.14);
+            color: var(--accent-copper);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .kpi-metric-value {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--text-main);
+            line-height: 1.1;
+        }
+
+        .kpi-metric-value span { color: var(--accent-copper); }
+
+        .kpi-metric-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.45rem;
+        }
+
+        /* 4. ADN DIGITAL (2x2) + MISIÓN & VISIÓN 2031 */
+        .adn-cards-2x2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.75rem;
+        }
+
+        .esencia-card-2x2 {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(12px);
+            padding: 1.85rem 1.65rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .esencia-card-2x2:hover {
+            border-color: rgba(217, 119, 6, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px var(--shadow-color);
+        }
+
+        .esencia-card-2x2 .esencia-badge-hero {
+            font-size: 3.1rem;
+            font-weight: 900;
+            position: absolute;
+            top: 8px;
+            right: 14px;
+            letter-spacing: -1px;
+            user-select: none;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.3) 0%, rgba(255, 255, 255, 0.04) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .esencia-card-2x2 .esencia-tag-pill {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--accent-copper);
+            background-color: rgba(217, 119, 6, 0.14);
+            padding: 0.22rem 0.65rem;
+            border-radius: 5px;
+            margin-bottom: 0.95rem;
+            letter-spacing: 0.5px;
+            align-self: flex-start;
+        }
+
+        .esencia-card-2x2 h3 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 0.65rem;
+            font-weight: 700;
+            line-height: 1.3;
+            position: relative;
+            z-index: 2;
+        }
+
+        .esencia-card-2x2 p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .adn-digital-box {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2.75rem;
+            align-items: center;
+            box-shadow: 0 16px 38px var(--shadow-color);
+        }
+
+        .adn-column h3 {
+            font-size: 1.45rem;
+            color: var(--text-main);
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .adn-column h3 i { color: var(--accent-copper); }
+
+        .adn-column p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            line-height: 1.68;
+        }
+
+        .adn-divider {
+            width: 2px;
+            height: 100%;
+            min-height: 130px;
+            background: linear-gradient(180deg, transparent, var(--accent-copper), transparent);
+        }
+
+        /* 5. LÍNEA DE TIEMPO DE HITOS CORPORATIVOS */
+        .milestones-timeline {
+            position: relative;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0.5rem 0;
+        }
+
+        .milestones-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: linear-gradient(180deg, transparent, var(--accent-copper), var(--border-strong), transparent);
+            transform: translateX(-50%);
+        }
+
+        .milestone-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.25rem;
+            position: relative;
+            width: 100%;
+        }
+
+        .milestone-row:last-child { margin-bottom: 0; }
+
+        .milestone-row:nth-child(even) { flex-direction: row-reverse; }
+
+        .milestone-card {
+            width: 45%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            border-radius: 14px;
+            padding: 1.5rem 1.65rem;
+            box-shadow: 0 12px 28px var(--shadow-color);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .milestone-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-copper);
+        }
+
+        .milestone-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--accent-copper);
+            border: 3px solid var(--bg-dark);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.3);
+            z-index: 3;
+        }
+
+        .milestone-year {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--accent-copper);
+            background-color: rgba(217, 119, 6, 0.14);
+            padding: 0.2rem 0.65rem;
+            border-radius: 5px;
+            margin-bottom: 0.6rem;
+        }
+
+        .milestone-card h4 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.45rem;
+        }
+
+        .milestone-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* 6. EQUIPO INTEGRAL COMPLETO */
+        .team-full-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 2rem;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .team-member-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 14px 32px var(--shadow-color);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .team-member-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-copper);
+        }
+
+        .team-member-photo {
+            width: 100%;
+            height: 320px;
+            background-color: var(--bg-dark);
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .team-member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.5s ease;
+        }
+
+        .team-member-card:hover .team-member-photo img { transform: scale(1.04); }
+
+        .team-member-body {
+            padding: 1.5rem 1.65rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+
+        .team-member-body h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        .team-member-role {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent-copper);
+            margin-bottom: 0.9rem;
+        }
+
+        .team-member-bio-short {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 1.1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .team-tags-row {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+
+        .tag {
+            background-color: rgba(217, 119, 6, 0.15);
+            color: var(--accent-copper);
+            font-size: 0.74rem;
+            padding: 0.18rem 0.55rem;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* 7. RESPALDO NORMATIVO, CERTIFICACIONES Y ECOSISTEMA TECNOLÓGICO */
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .credential-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 1.85rem 1.6rem;
+            box-shadow: 0 12px 28px var(--shadow-color);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .credential-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-copper);
+        }
+
+        .credential-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.95rem;
+        }
+
+        .credential-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background-color: rgba(217, 119, 6, 0.15);
+            color: var(--accent-copper);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .credential-card h3 {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .credential-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .software-pills-bar {
+            margin-top: 2rem;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.35rem 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .software-pills-title {
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .software-pills-list {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .soft-chip {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.35rem 0.8rem;
+            border-radius: 6px;
+        }
+
+        /* 8. BANNER DE CONVERSIÓN CTA Y PIE DE PÁGINA */
+        .cta-banner-container {
+            padding: 1rem 5% 4.5rem;
+            max-width: 1220px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-banner-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 2.5rem 2.75rem;
+            display: grid;
+            grid-template-columns: 1.1fr auto 1.3fr;
+            gap: 2.5rem;
+            align-items: center;
+            box-shadow: 0 18px 40px var(--shadow-color);
+        }
+
+        .cta-left h3 {
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .cta-left h3 span { color: var(--accent-copper); }
+
+        .cta-left p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        .cta-divider {
+            width: 1px;
+            height: 100%;
+            min-height: 80px;
+            background-color: var(--border-color);
+        }
+
+        .cta-right {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .cta-btn-row-single {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .btn-cta-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.4rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            border: none;
+            white-space: nowrap;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-cta-action:hover { transform: translateY(-2px); }
+        .btn-cta-whatsapp { background-color: var(--whatsapp-color); color: #ffffff; }
+        .btn-cta-email { background-color: var(--accent-copper); color: #ffffff; }
+        .btn-cta-share { background-color: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); }
+        .btn-cta-share:hover { border-color: var(--accent-copper); color: var(--accent-copper); }
+
+        footer {
+            padding: 3rem 5% 2.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .footer-grid {
+            max-width: 1220px;
+            margin: 0 auto 2.5rem;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-col strong {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-col p { line-height: 1.6; }
+        .footer-col a { color: var(--accent-copper); text-decoration: none; font-weight: 600; }
+
+        .footer-bottom-bar {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        /* MODALES */
+        .modal-header { margin-bottom: 1.25rem; }
+        .modal-header h3 { font-size: 1.75rem; margin-bottom: 0.25rem; color: var(--text-main); }
+        .modal-subtitle { color: var(--accent-copper); font-weight: 700; font-size: 1rem; margin-bottom: 0.75rem; }
+        .modal-description { color: var(--text-muted); font-size: 0.96rem; line-height: 1.7; }
+        .modal-description h5 { color: var(--text-main); font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+
+        .share-card-preview {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin: 1.25rem 0;
+            background-color: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .share-qr-box {
+            width: 112px;
+            height: 112px;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .share-qr-box img { width: 100%; height: 100%; display: block; }
+        .share-card-info h4 { font-size: 1.05rem; color: var(--text-main); margin-bottom: 0.3rem; }
+        .share-card-info p { font-size: 0.8rem; color: var(--text-muted); word-break: break-all; }
+
+        .copy-alert-box {
+            background-color: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .kpi-strip-grid { grid-template-columns: repeat(2, 1fr); }
+            .credentials-grid { grid-template-columns: 1fr; }
+            .adn-digital-box, .cta-banner-box, .footer-grid { grid-template-columns: 1fr; }
+            .adn-divider, .cta-divider { display: none; }
+            .cta-right, .cta-btn-row-single { justify-content: flex-start; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 0.75rem 4%; }
+            .brand-title { font-size: 1.35rem; }
+            .header-actions { gap: 0.7rem; }
+            .btn-nav-link { font-size: 0.8rem; }
+            .adn-cards-2x2 { grid-template-columns: 1fr; }
+            .milestones-timeline::before { left: 16px; transform: none; }
+            .milestone-row, .milestone-row:nth-child(even) { flex-direction: column; align-items: flex-start; padding-left: 42px; }
+            .milestone-dot { left: 16px; top: 1.4rem; }
+            .milestone-card { width: 100%; }
+            .share-card-preview { flex-direction: column; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .kpi-strip-grid { grid-template-columns: 1fr; }
+            .cta-btn-row-single { flex-direction: column; width: 100%; }
+            .btn-cta-action { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="unified-ambient-bg" aria-hidden="true"></div>
+
+    <!-- 1. ENCABEZADO UNIFICADO -->
+    <header>
+        <a href="index.html" class="brand-logo">
+            <div class="brand-title">Innov<span>ArqZ</span></div>
+            <div class="brand-subtitle">Soluciones Integrales</div>
+        </a>
+
+        <div class="header-actions">
+            <a href="index.html" class="btn-nav-link" title="Regresar a Inicio">
+                <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+                <span>Sitio Principal</span>
+            </a>
+
+            <a href="portafolio.html" class="btn-nav-link" title="Explorar Portafolio Completo">
+                <i data-lucide="layers" style="width: 16px; height: 16px; color: var(--accent-copper);"></i>
+                <span>Portafolio Completo ↗</span>
+            </a>
+
+            <button type="button" class="btn-nav-link" onclick="openCvModal()" title="Consultar Hoja de Vida Directiva">
+                <i data-lucide="file-text" style="width: 16px; height: 16px;"></i>
+                <span>Hoja de Vida</span>
+            </button>
+
+            <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar Tema" aria-label="Cambiar Tema">
+                <i data-lucide="sun" id="themeIcon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 2. HERO INSTITUCIONAL + BANNER MULTIMEDIA -->
+    <section class="page-section about-hero">
+        <div class="section-kicker">
+            <i data-lucide="compass" style="width: 15px; height: 15px;"></i>
+            <span>Identidad Corporativa & Respaldo Técnico</span>
+        </div>
+        <h1>Construimos juntos el valor de tus espacios <span>de principio a fin</span></h1>
+        <p class="about-hero-lead">
+            Somos una firma colombiana de ingeniería, arquitectura y gestión digital especializada en eliminar la incertidumbre constructiva, optimizar recursos y asegurar la trazabilidad integral de cada proyecto bajo estándares internacionales.
+        </p>
+
+        <div class="standards-pills">
+            <div class="standard-badge"><span>ISO</span> 19650</div>
+            <div class="standard-badge"><span>OpenBIM</span> / IFC</div>
+            <div class="standard-badge"><span>NSR</span>-10</div>
+            <div class="standard-badge"><span>GIS</span> + CIM</div>
+            <div class="standard-badge"><span>buildingSMART</span> Certified</div>
+        </div>
+
+        <div class="esencia-banner-container">
+            <video class="esencia-banner-media" autoplay muted loop playsinline poster="assets/media/esencia-digital-innovarqz.jpg">
+                <source src="assets/media/esencia-digital-innovarqz.mp4" type="video/mp4">
+                <img src="assets/media/esencia-digital-innovarqz.jpg" alt="InnovArqZ Esencia Digital BIM CIM" class="esencia-banner-media">
+            </video>
+            <div class="esencia-banner-overlay"></div>
+        </div>
+    </section>
+
+    <!-- 3. CONTADORES DE TRAYECTORIA (KPIs ANIMADOS) -->
+    <section class="page-section kpi-strip-section" id="kpiStripSection">
+        <div class="kpi-strip-grid">
+            <div class="kpi-metric-card">
+                <div class="kpi-metric-icon"><i data-lucide="folder-kanban"></i></div>
+                <div class="kpi-metric-value"><span class="kpi-counter" data-target="6" id="kpiProjectsCount">6</span><span>+</span></div>
+                <div class="kpi-metric-label">Proyectos & Consultorías</div>
+            </div>
+
+            <div class="kpi-metric-card">
+                <div class="kpi-metric-icon"><i data-lucide="layers"></i></div>
+                <div class="kpi-metric-value"><span>1D–7D</span></div>
+                <div class="kpi-metric-label">Ciclo Digital BIM / CIM</div>
+            </div>
+
+            <div class="kpi-metric-card">
+                <div class="kpi-metric-icon"><i data-lucide="users"></i></div>
+                <div class="kpi-metric-value"><span class="kpi-counter" data-target="2" id="kpiTeamCount">2</span><span>+</span></div>
+                <div class="kpi-metric-label">Especialistas Técnicos</div>
+            </div>
+
+            <div class="kpi-metric-card">
+                <div class="kpi-metric-icon"><i data-lucide="shield-check"></i></div>
+                <div class="kpi-metric-value"><span class="kpi-counter" data-target="100">100</span><span>%</span></div>
+                <div class="kpi-metric-label">Estándar OpenBIM / ISO</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ADN DIGITAL + MISIÓN & VISIÓN 2031 -->
+    <section class="page-section">
+        <div class="section-heading">
+            <div class="section-kicker"><i data-lucide="dna" style="width: 14px; height: 14px;"></i> Filosofía de Marca</div>
+            <h2>Nuestro ADN Digital</h2>
+            <p>Cada sílaba de <strong>InnovArqZ</strong> representa un compromiso técnico verificable en la formulación, ejecución y operación de activos.</p>
+        </div>
+
+        <div class="adn-cards-2x2">
+            <div class="esencia-card-2x2">
+                <span class="esencia-badge-hero">IN</span>
+                <span class="esencia-tag-pill">Criterio + Estructura</span>
+                <h3>Rigor Técnico & Estructural</h3>
+                <p>La ingeniería civil representa solidez. Aplicamos análisis y cálculos computacionales de vanguardia para garantizar seguridad, cumplimiento normativo y obras perdurables.</p>
+            </div>
+
+            <div class="esencia-card-2x2">
+                <span class="esencia-badge-hero">NOV</span>
+                <span class="esencia-tag-pill">Tec + Data</span>
+                <h3>Innovación Conectada</h3>
+                <p>Adoptamos la tecnología como eje transversal. Implementamos entornos comunes de datos (CDE) y metodologías predictivas para anticipar interferencias y optimizar presupuestos.</p>
+            </div>
+
+            <div class="esencia-card-2x2">
+                <span class="esencia-badge-hero">ARQ</span>
+                <span class="esencia-tag-pill">Entorno + Hábitat</span>
+                <h3>Diseño Funcional & Resiliente</h3>
+                <p>La arquitectura responde al territorio mediante criterios ambientales rigurosos, adaptabilidad al cambio climático, eficiencia espacial y pertenencia comunitaria.</p>
+            </div>
+
+            <div class="esencia-card-2x2">
+                <span class="esencia-badge-hero">Z</span>
+                <span class="esencia-tag-pill">Control + Activo</span>
+                <h3>Compromiso de A a Z</h3>
+                <p>Nuestra promesa concluye con la entrega exacta y verificable. Acompañamos desde la estructuración conceptual (A) hasta la operación y mantenimiento del activo (Z).</p>
+            </div>
+        </div>
+
+        <div class="adn-digital-box">
+            <div class="adn-column">
+                <h3><i data-lucide="compass"></i> Misión</h3>
+                <p>Proveer soluciones integrales en consultoría, diseño, interventoría y construcción mediante la digitalización avanzada, la innovación metodológica BIM/CIM y el suministro de tecnología especializada. Nos comprometemos con el desarrollo sostenible y la mitigación de riesgos.</p>
+            </div>
+            <div class="adn-divider"></div>
+            <div class="adn-column">
+                <h3><i data-lucide="cpu"></i> Visión 2031</h3>
+                <p>Consolidarnos como la firma referente en transformación digital arquitectónica y ordenamiento territorial en Colombia. Pioneros en el desarrollo de <strong>Gemelos Digitales</strong> y modelos CIM aplicados en Smart Cities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. LÍNEA DE TIEMPO DE HITOS CORPORATIVOS -->
+    <section class="page-section">
+        <div class="section-heading">
+            <div class="section-kicker"><i data-lucide="milestone" style="width: 14px; height: 14px;"></i> Evolución & Trayectoria</div>
+            <h2>Hitos Institucionales</h2>
+            <p>Recorrido de consolidación académica, certificación internacional y transformación digital de nuestra práctica profesional.</p>
+        </div>
+
+        <div class="milestones-timeline" id="milestonesTimeline"></div>
+    </section>
+
+    <!-- 6. EQUIPO INTEGRAL COMPLETO -->
+    <section class="page-section">
+        <div class="section-heading">
+            <div class="section-kicker"><i data-lucide="users" style="width: 14px; height: 14px;"></i> Liderazgo Técnico</div>
+            <h2>Equipo Integral</h2>
+            <p>Profesionales al frente del desarrollo digital, estructuración normativa, consultoría BIM/CIM e interventoría técnica.</p>
+        </div>
+
+        <div class="team-full-grid" id="teamFullGrid"></div>
+    </section>
+
+    <!-- 7. RESPALDO NORMATIVO, CERTIFICACIONES Y ECOSISTEMA TECNOLÓGICO -->
+    <section class="page-section">
+        <div class="section-heading">
+            <div class="section-kicker"><i data-lucide="award" style="width: 14px; height: 14px;"></i> Gobernanza & Calidad</div>
+            <h2>Certificaciones & Ecosistema Técnico</h2>
+            <p>Alineación con marcos regulatorios nacionales e internacionales para interoperabilidad de información.</p>
+        </div>
+
+        <div class="credentials-grid">
+            <div class="credential-card">
+                <div class="credential-header">
+                    <div class="credential-icon"><i data-lucide="shield-check"></i></div>
+                    <h3>buildingSMART International</h3>
+                </div>
+                <p>Certificación profesional en fundamentos OpenBIM, flujos de trabajo colaborativos e intercambio de modelos abiertos mediante formato estándar IFC.</p>
+            </div>
+
+            <div class="credential-card">
+                <div class="credential-header">
+                    <div class="credential-icon"><i data-lucide="award"></i></div>
+                    <h3>Registro Profesional CPNAA</h3>
+                </div>
+                <p>Ejercicio profesional respaldado por el Consejo Profesional Nacional de Arquitectura y sus Profesiones Auxiliares (M.P. A137812026-1122783013) y cumplimiento NSR-10.</p>
+            </div>
+
+            <div class="credential-card">
+                <div class="credential-header">
+                    <div class="credential-icon"><i data-lucide="network"></i></div>
+                    <h3>Gestión de Información ISO 19650</h3>
+                </div>
+                <p>Estructuración de Planes de Ejecución BIM (BEP), Entornos Comunes de Datos (CDE), matrices de interferencias y control financiero 5D para obra pública y privada.</p>
+            </div>
+        </div>
+
+        <div class="software-pills-bar">
+            <div class="software-pills-title">
+                <i data-lucide="cpu" style="width: 18px; height: 18px; color: var(--accent-copper);"></i>
+                <span>Ecosistema de Software & Interoperabilidad:</span>
+            </div>
+            <div class="software-pills-list">
+                <span class="soft-chip">Autodesk Revit</span>
+                <span class="soft-chip">Graphisoft Archicad</span>
+                <span class="soft-chip">Autodesk Navisworks</span>
+                <span class="soft-chip">Civil 3D & InfraWorks</span>
+                <span class="soft-chip">QGIS / CIM</span>
+                <span class="soft-chip">OpenBIM / IFC</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. BANNER DE CONVERSIÓN CTA -->
+    <div class="cta-banner-container" id="ctaBannerSection">
+        <div class="cta-banner-box">
+            <div class="cta-left">
+                <h3>Háblame de tu próximo <span>proyecto</span></h3>
+                <p>Disponible para estructuración BIM, consultorías técnicas y coordinación interdisciplinaria de obra.</p>
+            </div>
+            <div class="cta-divider"></div>
+            <div class="cta-right">
+                <div class="cta-btn-row-single">
+                    <a href="https://wa.me/573158505885?text=Hola,%20deseo%20solicitar%20información%20sobre%20InnovArqZ%20Soluciones%20Integrales" target="_blank" class="btn-cta-action btn-cta-whatsapp">
+                        <i data-lucide="message-square" style="width: 16px; height: 16px;"></i> WhatsApp
+                    </a>
+                    <a href="mailto:gerenciabim@innovarqzsas.com?subject=Consulta%20Corporativa%20-%20InnovArqZ" class="btn-cta-action btn-cta-email">
+                        <i data-lucide="mail" style="width: 16px; height: 16px;"></i> Cotizar por Email
+                    </a>
+                    <button type="button" onclick="ejecutarCompartir()" class="btn-cta-action btn-cta-share">
+                        <i data-lucide="share-2" style="width: 16px; height: 16px;"></i> Compartir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTONES FLOTANTES UNIFICADOS -->
+    <div class="floating-actions" id="fabFloatingBar">
+        <a href="https://wa.me/573158505885?text=Hola,%20deseo%20solicitar%20información%20sobre%20InnovArqZ%20Soluciones%20Integrales" target="_blank" class="fab-btn fab-whatsapp" title="WhatsApp Directo">
+            <i data-lucide="message-square"></i>
+            <span class="fab-tooltip">WhatsApp</span>
+        </a>
+        <a href="mailto:gerenciabim@innovarqzsas.com?subject=Consulta%20Corporativa%20-%20InnovArqZ" class="fab-btn fab-contact" title="Enviar Correo">
+            <i data-lucide="mail"></i>
+            <span class="fab-tooltip">Cotizar</span>
+        </a>
+        <button type="button" onclick="ejecutarCompartir()" class="fab-btn fab-share" title="Compartir Sitio">
+            <i data-lucide="share-2"></i>
+            <span class="fab-tooltip">Compartir</span>
+        </button>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <strong>InnovArqZ Soluciones Integrales</strong>
+                <p style="font-style: italic; margin-bottom: 0.4rem;">"Construimos juntos el valor de tus espacios de principio a fin"</p>
+                <p><a href="https://www.innovarqzsas.com" target="_blank">www.innovarqzsas.com</a></p>
+            </div>
+
+            <div class="footer-col">
+                <strong>Dirección Técnica</strong>
+                <p>Arq. James Ramiro Zúñiga Caipe</p>
+                <p>M.P CPNAA No: A137812026-1122783013</p>
+                <p>buildingSMART Certified</p>
+            </div>
+
+            <div class="footer-col">
+                <strong>Contacto Oficial</strong>
+                <p>Email: <a href="mailto:gerenciabim@innovarqzsas.com">gerenciabim@innovarqzsas.com</a></p>
+                <p>WhatsApp: (+57) 315 850 5885</p>
+                <p>Ricaurte, Nariño — Colombia</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+            <span>&copy; 2026 InnovArqZ Soluciones Integrales S.A.S. Todos los derechos reservados.</span>
+            <span>Identidad Corporativa V2.0 • Metodología BIM/CIM</span>
+        </div>
+    </footer>
+
+    <!-- MODAL DE PERFIL INDIVIDUAL DE EQUIPO -->
+    <div class="modal-overlay" id="modal-perfil-dinamico">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modal-perfil-dinamico')"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <h3 id="modalPerfilNombre">Nombre del Profesional</h3>
+                <div class="modal-subtitle" id="modalPerfilCargo">Cargo u Ocupación</div>
+                <div id="modalPerfilMeta" style="display: flex; gap: 0.75rem; flex-wrap: wrap; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;"></div>
+            </div>
+            <div class="modal-description">
+                <h5>Perfil Ejecutivo & Dirección Técnica</h5>
+                <p id="modalPerfilBio">---</p>
+                <div id="modalPerfilEducacionArea">
+                    <h5>Formación Académica & Certificaciones</h5>
+                    <p id="modalPerfilEducacion">---</p>
+                </div>
+                <div id="modalPerfilProyectosArea" style="margin-top: 1.25rem;">
+                    <h5>Proyectos Asociados en Portafolio</h5>
+                    <div id="modalPerfilProyectosLista" style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL COMPARTIR CON QR -->
+    <div class="modal-overlay" id="modal-share">
+        <div class="modal-content" style="max-width: 520px;">
+            <button class="modal-close" onclick="closeModal('modal-share')"><i data-lucide="x"></i></button>
+            <div class="modal-header" style="margin-bottom: 0.5rem;">
+                <h3 id="shareModalTitle">Compartir InnovArqZ</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Escanea el código QR o copia el enlace directo.</p>
+            </div>
+
+            <div class="share-card-preview">
+                <div class="share-qr-box">
+                    <img id="shareQrImg" src="" alt="Código QR">
+                </div>
+                <div class="share-card-info">
+                    <h4 id="shareCardHeading">Nosotros | InnovArqZ Soluciones Integrales S.A.S.</h4>
+                    <p id="shareCardUrl">https://www.innovarqzsas.com/nosotros.html</p>
+                </div>
+            </div>
+
+            <div class="copy-alert-box">
+                <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+                <span>¡Enlace copiado en el portapapeles!</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/visor-universal.js"></script>
+    <script>
+        let personalGlobal = [];
+        let proyectosGlobales = [];
+        let activeModalId = null;
+
+        const hitosCorporativos = [
+            {
+                year: "2024 – 2025",
+                title: "Estructuración Técnica & Investigación Territorial",
+                desc: "Desarrollo de proyectos arquitectónicos, planificación espacial y formulación metodológica en entornos urbanos y rurales de Nariño."
+            },
+            {
+                year: "2026 • Hito Académico & BIM",
+                title: "Graduación UDENAR & Certificación buildingSMART",
+                desc: "Culminación de Arquitectura en la Universidad de Nariño, Diplomado en Metodología BIM (BIM Civil) y certificación internacional buildingSMART Entry Level."
+            },
+            {
+                year: "2026 • Consolidación",
+                title: "InnovArqZ Soluciones Integrales S.A.S.",
+                desc: "Lanzamiento de la firma bajo el marco rector ISO 19650, integrando diseño computacional, interventoría, gestión de activos 7D y suministros técnicos."
+            },
+            {
+                year: "2027 – 2031 • Proyección",
+                title: "Gemelos Digitales & Smart Cities (CIM)",
+                desc: "Expansión hacia modelos de información de ciudad (CIM), analítica predictiva de activos y consultoría de infraestructura sostenible a escala regional y nacional."
+            }
+        ];
+
+        const teamMembersDefault = [
+            {
+                id: "james-zuniga",
+                nombre: "Arq. James Ramiro Zúñiga Caipe",
+                cargo: "Director General & Coordinador BIM / CIM",
+                role_modal: "Fundador & Principal Manager",
+                biografia: "Arquitecto egresado de la Universidad de Nariño, con amplia experiencia técnica en metodología BIM y gestión de proyectos de infraestructura y ordenamiento territorial.",
+                foto: "https://lh3.googleusercontent.com/d/1YMsc6TWMfRFTbmHTtWSOB-BKTHr3bImP",
+                etiquetas: ["Arq. UDENAR", "buildingSMART", "BIM 5D"],
+                credenciales: [
+                    { icono: "award", texto: "M.P CPNAA No: A137812026-1122783013" },
+                    { icono: "shield-check", texto: "buildingSMART Certified" },
+                    { icono: "map-pin", texto: "Ricaurte, Nariño" }
+                ],
+                educacion: "• Arquitecto: Universidad de Nariño (Grado: Junio de 2026)\n• buildingSMART Professional Certification — Entry Level (2026)\n• Diplomado en Metodología BIM (BIM Civil) — UDENAR (2026)",
+                proyectosAsociados: []
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            renderMilestones();
+            cargarDatosInstitucionales();
+            initKpiObserver();
+            initFabObserver();
+        });
+
+        function renderMilestones() {
+            const container = document.getElementById('milestonesTimeline');
+            if (!container) return;
+
+            container.innerHTML = hitosCorporativos.map(h => `
+                <div class="milestone-row">
+                    <div class="milestone-card">
+                        <span class="milestone-year">${h.year}</span>
+                        <h4>${h.title}</h4>
+                        <p>${h.desc}</p>
+                    </div>
+                    <div class="milestone-dot"></div>
+                </div>
+            `).join('');
+        }
+
+        async function cargarDatosInstitucionales() {
+            try {
+                const [resProj, resPers] = await Promise.all([
+                    fetch('data/proyectos.json?v=' + Date.now()),
+                    fetch('data/personal.json?v=' + Date.now())
+                ]);
+
+                if (resProj.ok) {
+                    const projs = await resProj.json();
+                    proyectosGlobales = Array.isArray(projs) ? projs : [];
+                    const projCounter = document.getElementById('kpiProjectsCount');
+                    if (projCounter && proyectosGlobales.length > 0) {
+                        projCounter.setAttribute('data-target', proyectosGlobales.length);
+                        projCounter.innerText = proyectosGlobales.length;
+                    }
+                }
+
+                if (resPers.ok) {
+                    const pers = await resPers.json();
+                    personalGlobal = (Array.isArray(pers) && pers.length > 0) ? pers : teamMembersDefault;
+                } else {
+                    personalGlobal = teamMembersDefault;
+                }
+            } catch (err) {
+                console.warn('Cargando respaldo local de personal:', err);
+                personalGlobal = teamMembersDefault;
+            }
+
+            const teamCounter = document.getElementById('kpiTeamCount');
+            if (teamCounter) {
+                teamCounter.setAttribute('data-target', personalGlobal.length);
+                teamCounter.innerText = personalGlobal.length;
+            }
+
+            renderTeamFullGrid();
+        }
+
+        function renderTeamFullGrid() {
+            const grid = document.getElementById('teamFullGrid');
+            if (!grid) return;
+
+            grid.innerHTML = personalGlobal.map((member, idx) => {
+                const nombre = member.nombre || member.name || 'Profesional InnovArqZ';
+                const cargo = member.cargo || member.role || 'Consultor Técnico';
+                const bio = member.biografia || member.desc || '';
+                const tags = member.etiquetas || member.tags || [];
+                const foto = member.foto || member.avatar || '';
+
+                return `
+                    <div class="team-member-card">
+                        <div class="team-member-photo">
+                            ${foto ? `<img src="${foto}" alt="${nombre}" loading="lazy">` : `<i data-lucide="user" style="width: 56px; height: 56px; color: var(--accent-copper);"></i>`}
+                        </div>
+                        <div class="team-member-body">
+                            <div>
+                                <h3>${nombre}</h3>
+                                <div class="team-member-role">${cargo}</div>
+                                <p class="team-member-bio-short">${bio}</p>
+                                <div class="team-tags-row">
+                                    ${tags.map(t => `<span class="tag">${t}</span>`).join('')}
+                                </div>
+                            </div>
+                            <button type="button" class="btn-secondary" style="width: 100%; justify-content: center;" onclick="openPerfilModal(${idx})">
+                                <i data-lucide="user-check" style="width: 16px; height: 16px;"></i> Ver Perfil & Trayectoria
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openPerfilModal(idx) {
+            const member = personalGlobal[idx];
+            if (!member) return;
+
+            document.getElementById('modalPerfilNombre').innerText = member.nombre || 'Profesional InnovArqZ';
+            document.getElementById('modalPerfilCargo').innerText = member.role_modal || member.cargo || 'Consultor Técnico';
+            document.getElementById('modalPerfilBio').innerText = member.biografia || '';
+
+            const metaContainer = document.getElementById('modalPerfilMeta');
+            const credenciales = member.credenciales || [];
+            metaContainer.innerHTML = credenciales.map(c => `
+                <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(217, 119, 6, 0.12); border: 1px solid rgba(217, 119, 6, 0.35); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.82rem; color: var(--text-main);">
+                    <i data-lucide="${c.icono || 'award'}" style="width: 15px; height: 15px; color: var(--accent-copper);"></i>
+                    <span>${c.texto || ''}</span>
+                </div>
+            `).join('');
+
+            const edArea = document.getElementById('modalPerfilEducacionArea');
+            const edText = document.getElementById('modalPerfilEducacion');
+            if (member.educacion && member.educacion.trim() !== '') {
+                edText.innerHTML = member.educacion.replace(/\n/g, '<br>');
+                edArea.style.display = 'block';
+            } else {
+                edArea.style.display = 'none';
+            }
+
+            const projArea = document.getElementById('modalPerfilProyectosArea');
+            const projLista = document.getElementById('modalPerfilProyectosLista');
+            const asociados = member.proyectosAsociados || [];
+
+            if (asociados.length > 0 && proyectosGlobales.length > 0) {
+                const linksHtml = asociados.map(id => {
+                    const p = proyectosGlobales.find(item => item.id === id || item.title === id);
+                    if (!p) return '';
+                    return `
+                        <a href="portafolio.html?proyecto=${encodeURIComponent(p.id)}" style="background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--accent-copper); padding: 0.65rem 1rem; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 0.9rem;">
+                            <span>${p.title} (${p.year || '2026'})</span>
+                            <i data-lucide="arrow-up-right" style="width: 16px; height: 16px;"></i>
+                        </a>
+                    `;
+                }).join('');
+
+                if (linksHtml) {
+                    projLista.innerHTML = linksHtml;
+                    projArea.style.display = 'block';
+                } else {
+                    projArea.style.display = 'none';
+                }
+            } else {
+                projArea.style.display = 'none';
+            }
+
+            if (window.lucide) lucide.createIcons();
+            openModal('modal-perfil-dinamico');
+        }
+
+        function initKpiObserver() {
+            const strip = document.getElementById('kpiStripSection');
+            if (!strip) return;
+
+            let animated = false;
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !animated) {
+                        animated = true;
+                        document.querySelectorAll('.kpi-counter').forEach(el => {
+                            const target = parseInt(el.getAttribute('data-target') || '0', 10);
+                            if (target <= 1) return;
+                            let current = 0;
+                            const step = Math.max(1, Math.ceil(target / 28));
+                            const timer = setInterval(() => {
+                                current += step;
+                                if (current >= target) {
+                                    el.innerText = target;
+                                    clearInterval(timer);
+                                } else {
+                                    el.innerText = current;
+                                }
+                            }, 35);
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            observer.observe(strip);
+        }
+
+        function initFabObserver() {
+            const banner = document.getElementById('ctaBannerSection');
+            const fab = document.getElementById('fabFloatingBar');
+            if (!banner || !fab) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) fab.classList.add('hidden');
+                    else fab.classList.remove('hidden');
+                });
+            }, { threshold: 0.1 });
+
+            observer.observe(banner);
+        }
+
+        function openCvModal() {
+            VisorUniversal.abrirPDF(
+                'https://drive.google.com/file/d/1y8MZH8WUm-PVAgNyAEkc6YGRG5yDFlGk/preview',
+                'Hoja de Vida Oficial • Arq. James Ramiro Zúñiga Caipe (Solo Lectura)'
+            );
+        }
+
+        function ejecutarCompartir(customUrl = window.location.href, customTitle = 'Nosotros | InnovArqZ Soluciones Integrales S.A.S.') {
+            const shareData = {
+                title: customTitle,
+                text: 'Identidad Corporativa, ADN Digital y Equipo Directivo de InnovArqZ Soluciones Integrales S.A.S.',
+                url: customUrl
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData).catch(err => console.log('Compartir cancelado:', err));
+            } else {
+                document.getElementById('shareModalTitle').innerText = customTitle;
+                document.getElementById('shareCardHeading').innerText = customTitle;
+                document.getElementById('shareCardUrl').innerText = customUrl;
+                document.getElementById('shareQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(customUrl)}`;
+
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(customUrl).catch(() => {});
+                }
+                openModal('modal-share');
+            }
+        }
+
+        function openModal(modalId) {
+            const m = document.getElementById(modalId);
+            if (m) {
+                m.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                activeModalId = modalId;
+                history.pushState({ level: 'modal', modalId }, "", window.location.pathname);
+            }
+        }
+
+        function closeModal(modalId) {
+            const m = document.getElementById(modalId);
+            if (m && m.classList.contains('active')) {
+                m.classList.remove('active');
+                if (activeModalId === modalId) activeModalId = null;
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        window.addEventListener('popstate', () => {
+            const vuOverlay = document.getElementById('vu-universal-overlay');
+            if (vuOverlay && vuOverlay.classList.contains('active')) {
+                VisorUniversal.cerrar();
+                return;
+            }
+            if (activeModalId) {
+                const m = document.getElementById(activeModalId);
+                if (m) m.classList.remove('active');
+                activeModalId = null;
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && activeModalId) {
+                closeModal(activeModalId);
+            }
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal(event.target.id);
+            }
+        });
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+    </script>
+</body>
+</html>

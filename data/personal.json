@@ -1,65 +1,65 @@
 [
-    {
-        "id": "james-zuniga",
-        "nombre": "Arq. James Ramiro Zúñiga Caipe",
-        "cargo": "Director General & Coordinador BIM / CIM",
-        "foto": "https://lh3.googleusercontent.com/d/1YMsc6TWMfRFTbmHTtWSOB-BKTHr3bImP",
-        "etiquetas": [
-            "Arq. UDENAR",
-            "buildingSMART",
-            "BIM 5D"
-        ],
-        "role_modal": "Fundador & Principal Manager",
-        "credenciales": [
-            {
-                "icono": "award",
-                "texto": "Matrícula Profesional CPNAA"
-            },
-            {
-                "icono": "shield-check",
-                "texto": "buildingSMART Certification"
-            },
-            {
-                "icono": "map-pin",
-                "texto": "Ricaurte, Nariño, Colombia"
-            }
-        ],
-        "biografia": "Arquitecto egresado de la Universidad de Nariño, con amplia experiencia técnica en metodología BIM (Building Information Modeling) y gestión de proyectos de infraestructura y ordenamiento territorial. Experto en la federación de modelos multidisciplinares (Arquitectura, Estructuras, MEP), detección de interferencias, automatización y control de costos (BIM 5D) bajo estándares ISO 19650 y principios OpenBIM (Certificación buildingSMART).",
-        "educacion": "• Arquitecto — Universidad de Nariño (2026)\n• Máster BIM Manager Internacional (+IA y VR) — Espacio BIM / ATC Autodesk (600 Horas, En Curso)\n• buildingSMART Professional Certification – Entry Level — buildingSMART International (2026)\n• Diplomado en Metodología BIM para Infraestructuras (BIM Civil) — Universidad de Nariño (2026, 180 h)\n• Diplomado en Ordenamiento Territorial (PBOT y EOT) — ESAP (2025, 80 h)\n• Diplomado en Metodología BIM para Arquitectura e Ingeniería — Universidad de Nariño (2023, 124 h)\n• Costos y Presupuestos para Edificaciones (Niveles I, II, III y IV) — SENA (2022–2026, 160 h)\n• Costos y Presupuestos en Proyectos de Construcción — Ingeniería & Construcción (2026)",
-        "proyectosAsociados": [
-            "proj-1787734600992",
-            "proj-1787733492524"
-        ]
-    },
-    {
-        "id": "arley-benavides",
-        "nombre": "Arq. Roberth Arley Benavides Villa",
-        "cargo": "Esp. en Gerencia de Proyectos & Residente de Obra",
-        "foto": "https://lh3.googleusercontent.com/d/1Q4q2ZrB-O4OY6iwyEXNObPhNmpmdWu1y",
-        "etiquetas": [
-            "Arq. FUP",
-            "Gerencia de Proyectos",
-            "Obras Educativas"
-        ],
-        "role_modal": "Dirección Técnica de Interventoría",
-        "credenciales": [
-            {
-                "icono": "award",
-                "texto": "Especialista en Gerencia de Proyectos"
-            },
-            {
-                "icono": "shield-check",
-                "texto": "Trabajo Seguro en Alturas - Nivel Avanzado"
-            },
-            {
-                "icono": "map-pin",
-                "texto": "Ricaurte, Nariño, Colombia"
-            }
-        ],
-        "biografia": "Arquitecto de la Fundación Universitaria de Popayán y Especialista en Gerencia de Proyectos de UNIMINUTO. Profesional con más de 10 años de trayectoria técnica en ejecución, residencia e interventoría de proyectos de infraestructura educativa, vivienda de interés social, obras viales (placa huella) y saneamiento básico en el departamento de Nariño. Experto en modelado 2D/3D (Revit, AutoCAD, Lumion) y dirección de personal de obra.",
-        "educacion": "• Especialista en Gerencia de Proyectos — Corporación Universitaria Minuto de Dios (UNIMINUTO, 2023)\n• Título de Arquitecto — Fundación Universitaria de Popayán (FUP, 2016)\n• Trabajo Seguro en Alturas - Nivel Avanzado (INSEGAL, 2021)",
-        "proyectosAsociados": [
-            "proj-1787730245535"
-        ]
-    }
+  {
+    "id": "james-zuniga",
+    "nombre": "Arq. James Ramiro Zúñiga Caipe",
+    "cargo": "Director General & Coordinador BIM / CIM",
+    "foto": "https://lh3.googleusercontent.com/d/1YMsc6TWMfRFTbmHTtWSOB-BKTHr3bImP",
+    "etiquetas": [
+      "Arq. UDENAR",
+      "buildingSMART",
+      "BIM 5D"
+    ],
+    "role_modal": "Fundador & Principal Manager",
+    "credenciales": [
+      {
+        "icono": "award",
+        "texto": "Matrícula Profesional CPNAA"
+      },
+      {
+        "icono": "shield-check",
+        "texto": "buildingSMART Certification"
+      },
+      {
+        "icono": "map-pin",
+        "texto": "Ricaurte, Nariño, Colombia"
+      }
+    ],
+    "biografia": "Arquitecto egresado de la Universidad de Nariño, con amplia experiencia técnica en metodología BIM (Building Information Modeling) y gestión de proyectos de infraestructura y ordenamiento territorial. Experto en la federación de modelos multidisciplinares (Arquitectura, Estructuras, MEP), detección de interferencias, automatización y control de costos (BIM 5D) bajo estándares ISO 19650 y principios OpenBIM (Certificación buildingSMART).",
+    "educacion": "• Arquitecto — Universidad de Nariño (2026)\n• Máster BIM Manager Internacional (+IA y VR) — Espacio BIM / ATC Autodesk (600 Horas, En Curso)\n• buildingSMART Professional Certification – Entry Level — buildingSMART International (2026)\n• Diplomado en Metodología BIM para Infraestructuras (BIM Civil) — Universidad de Nariño (2026, 180 h)\n• Diplomado en Ordenamiento Territorial (PBOT y EOT) — ESAP (2025, 80 h)\n• Diplomado en Metodología BIM para Arquitectura e Ingeniería — Universidad de Nariño (2023, 124 h)\n• Costos y Presupuestos para Edificaciones (Niveles I, II, III y IV) — SENA (2022–2026, 160 h)\n• Costos y Presupuestos en Proyectos de Construcción — Ingeniería & Construcción (2026)",
+    "proyectosAsociados": [
+      "proj-1787734600992",
+      "proj-1787733492524"
+    ]
+  },
+  {
+    "id": "arley-benavides",
+    "nombre": "Arq. Roberth Arley Benavides Villa",
+    "cargo": "Esp. en Gerencia de Proyectos",
+    "foto": "https://lh3.googleusercontent.com/d/1Q4q2ZrB-O4OY6iwyEXNObPhNmpmdWu1y",
+    "etiquetas": [
+      "Arq. FUP",
+      "Gerencia de Proyectos",
+      "Obras Educativas"
+    ],
+    "role_modal": "Dirección Técnica de Interventoría",
+    "credenciales": [
+      {
+        "icono": "award",
+        "texto": "Especialista en Gerencia de Proyectos"
+      },
+      {
+        "icono": "shield-check",
+        "texto": "Trabajo Seguro en Alturas - Nivel Avanzado"
+      },
+      {
+        "icono": "map-pin",
+        "texto": "Ricaurte, Nariño, Colombia"
+      }
+    ],
+    "biografia": "Arquitecto de la Fundación Universitaria de Popayán y Especialista en Gerencia de Proyectos de UNIMINUTO. Profesional con más de 10 años de trayectoria técnica en ejecución, residencia e interventoría de proyectos de infraestructura educativa, vivienda de interés social, obras viales (placa huella) y saneamiento básico en el departamento de Nariño. Experto en modelado 2D/3D (Revit, AutoCAD, Lumion) y dirección de personal de obra.",
+    "educacion": "• Especialista en Gerencia de Proyectos — Corporación Universitaria Minuto de Dios (UNIMINUTO, 2023)\n• Título de Arquitecto — Fundación Universitaria de Popayán (FUP, 2016)\n• Trabajo Seguro en Alturas - Nivel Avanzado (INSEGAL, 2021)",
+    "proyectosAsociados": [
+      "proj-1787730245535"
+    ]
+  }
 ]

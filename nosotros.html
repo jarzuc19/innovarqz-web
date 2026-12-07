@@ -660,7 +660,7 @@
             font-weight: 700;
         }
 
-        /* 7. RESPALDO NORMATIVO, CERTIFICACIONES Y ECOSISTEMA TECNOLÓGICO */
+        /* 7. RESPALDO NORMATIVO, CERTIFICACIONES Y COMPETENCIAS TÉCNICAS */
         .credentials-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -714,8 +714,82 @@
             line-height: 1.6;
         }
 
-        .software-pills-bar {
+        /* COMPETENCIAS & HABILIDADES CLAVE (INTEGRADO EN GOBERNANZA & CALIDAD) */
+        .skills-card-container {
             margin-top: 2rem;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 1.85rem 2.25rem;
+            box-shadow: 0 14px 32px var(--shadow-color);
+        }
+
+        .skills-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skills-main-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skills-grid-3cols {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem 2.5rem;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .skill-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .skill-percent {
+            color: var(--accent-copper);
+            font-weight: 800;
+            font-size: 0.82rem;
+        }
+
+        .skill-bar-track {
+            height: 7px;
+            background-color: var(--skill-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #b45309, var(--accent-copper));
+            border-radius: 10px;
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .software-pills-bar {
+            margin-top: 1.5rem;
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 14px;
@@ -924,6 +998,7 @@
             .philosophy-split-grid { grid-template-columns: 1fr; }
             .mission-vision-stack { grid-template-rows: auto; }
             .credentials-grid { grid-template-columns: 1fr; }
+            .skills-grid-3cols { grid-template-columns: repeat(2, 1fr); }
             .cta-banner-box, .footer-grid { grid-template-columns: 1fr; }
             .cta-divider { display: none; }
             .cta-right, .cta-btn-row-single { justify-content: flex-start; }
@@ -935,6 +1010,8 @@
             .header-actions { gap: 0.7rem; }
             .btn-nav-link { font-size: 0.8rem; }
             .adn-cards-2x2 { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .skills-card-container { padding: 1.4rem 1.35rem; }
+            .skills-grid-3cols { grid-template-columns: 1fr; gap: 1.2rem; }
             .h-timeline-shell { padding: 1.5rem 1rem 1.35rem; }
             .h-timeline-endpoint { font-size: 0.72rem; padding: 0.32rem 0.65rem; }
             .h-milestone-node { width: 195px; padding: 0 0.75rem; }
@@ -1139,7 +1216,7 @@
         <div class="team-full-grid" id="teamFullGrid"></div>
     </section>
 
-    <!-- 7. RESPALDO NORMATIVO, CERTIFICACIONES Y ECOSISTEMA TECNOLÓGICO -->
+    <!-- 7. RESPALDO NORMATIVO, CERTIFICACIONES Y COMPETENCIAS TÉCNICAS -->
     <section class="page-section">
         <div class="section-heading">
             <div class="section-kicker"><i data-lucide="award" style="width: 14px; height: 14px;"></i> Gobernanza & Calidad</div>
@@ -1170,6 +1247,79 @@
                     <h3>Gestión de Información ISO 19650</h3>
                 </div>
                 <p>Estructuración de Planes de Ejecución BIM (BEP), Entornos Comunes de Datos (CDE), matrices de interferencias y control financiero 5D para obra pública y privada.</p>
+            </div>
+        </div>
+
+        <!-- COMPETENCIAS & HABILIDADES CLAVE -->
+        <div class="skills-card-container" id="skillsSection">
+            <div class="skills-header-row">
+                <div class="skills-main-title">
+                    <i data-lucide="layers" style="width: 18px; height: 18px; color: var(--accent-copper);"></i>
+                    <span>Competencias & Habilidades Clave</span>
+                </div>
+                <span style="font-size: 0.78rem; font-weight: 700; color: var(--accent-copper); letter-spacing: 0.5px;">ESTÁNDAR BIM / ISO 19650</span>
+            </div>
+
+            <div class="skills-grid-3cols">
+                <div class="skill-item">
+                    <div class="skill-meta">
+                        <span>Coordinación y Gestión BIM (3D, 4D, 5D)</span>
+                        <span class="skill-percent">95%</span>
+                    </div>
+                    <div class="skill-bar-track">
+                        <div class="skill-bar-fill" data-progress="95"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-meta">
+                        <span>Control Financiero, APUs y Cantidades</span>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="skill-bar-track">
+                        <div class="skill-bar-fill" data-progress="90"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-meta">
+                        <span>Residencia y Dirección de Obra</span>
+                        <span class="skill-percent">88%</span>
+                    </div>
+                    <div class="skill-bar-track">
+                        <div class="skill-bar-fill" data-progress="88"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-meta">
+                        <span>Gestión del Riesgo de Desastres</span>
+                        <span class="skill-percent">82%</span>
+                    </div>
+                    <div class="skill-bar-track">
+                        <div class="skill-bar-fill" data-progress="82"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-meta">
+                        <span>Estructuración Ordenamiento Territorial</span>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <div class="skill-bar-track">
+                        <div class="skill-bar-fill" data-progress="85"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-meta">
+                        <span>Concertación Intercultural y Gestión Social</span>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <div class="skill-bar-track">
+                        <div class="skill-bar-fill" data-progress="85"></div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -1400,6 +1550,7 @@
             if (window.lucide) lucide.createIcons();
             cargarDatosInstitucionales();
             initKpiObserver();
+            initSkillsObserver();
             initFabObserver();
         });
 
@@ -1660,6 +1811,29 @@
             }, { threshold: 0.3 });
 
             observer.observe(strip);
+        }
+
+        function initSkillsObserver() {
+            const skillsSec = document.getElementById('skillsSection');
+            if (!skillsSec) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const fills = entry.target.querySelectorAll('.skill-bar-fill');
+                    if (entry.isIntersecting) {
+                        fills.forEach(bar => {
+                            const targetVal = bar.getAttribute('data-progress');
+                            bar.style.width = targetVal + '%';
+                        });
+                    } else {
+                        fills.forEach(bar => {
+                            bar.style.width = '0%';
+                        });
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            observer.observe(skillsSec);
         }
 
         function initFabObserver() {

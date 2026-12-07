@@ -105,10 +105,48 @@
             margin: 4rem auto;
         }
 
+        .panel-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            min-height: 38px;
+        }
+
+        .contextual-actions-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            background-color: var(--bg-input);
+            border: 1px solid rgba(217, 119, 6, 0.45);
+            padding: 0.35rem 0.55rem;
+            border-radius: 9px;
+            animation: fadeInBar 0.2s ease;
+        }
+
+        @keyframes fadeInBar {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .contextual-selected-hint {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-copper);
+            margin-right: 0.35rem;
+            max-width: 220px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
         h2 {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 1.35rem;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.25rem;
         }
 
         p.sub {
@@ -158,7 +196,7 @@
         }
 
         textarea {
-            min-height: 95px;
+            min-height: 90px;
             resize: vertical;
         }
 
@@ -175,10 +213,11 @@
             align-items: center;
             justify-content: center;
             gap: 0.45rem;
-            transition: background-color 0.2s;
+            transition: background-color 0.2s, opacity 0.2s;
         }
 
-        .btn:hover { background-color: var(--accent-copper-hover); }
+        .btn:hover:not(:disabled) { background-color: var(--accent-copper-hover); }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
         .btn-secondary {
             background-color: var(--bg-input);
@@ -186,7 +225,7 @@
             color: var(--text-main);
         }
 
-        .btn-secondary:hover {
+        .btn-secondary:hover:not(:disabled) {
             border-color: var(--accent-copper);
             color: var(--accent-copper);
             background-color: var(--bg-input);
@@ -198,58 +237,218 @@
             color: var(--danger);
         }
 
-        .btn-danger:hover {
+        .btn-danger:hover:not(:disabled) {
             background-color: var(--danger);
             color: #ffffff;
         }
 
         .btn-sm {
-            padding: 0.42rem 0.75rem;
+            padding: 0.38rem 0.72rem;
             font-size: 0.78rem;
         }
 
+        /* SUBIDA DE ARCHIVOS Y PREVIEW */
+        .upload-box {
+            background-color: var(--bg-input);
+            border: 1px dashed var(--border-color);
+            border-radius: 10px;
+            padding: 0.95rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .upload-row {
+            display: flex;
+            gap: 0.65rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .file-label-btn {
+            background-color: rgba(217, 119, 6, 0.16);
+            border: 1px solid var(--accent-copper);
+            color: var(--accent-copper);
+            padding: 0.55rem 0.95rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .file-label-btn:hover {
+            background-color: var(--accent-copper);
+            color: #ffffff;
+        }
+
+        .cover-preview-strip {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .cover-thumb {
+            width: 72px;
+            height: 48px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-dark);
+            flex-shrink: 0;
+        }
+
+        /* GESTOR VISUAL DE GALERÍA CON DESCRIPCIÓN */
+        .gallery-builder-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .gallery-builder-item {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.75rem 0.9rem;
+            display: grid;
+            grid-template-columns: 76px 1fr auto;
+            gap: 0.85rem;
+            align-items: center;
+        }
+
+        .gallery-item-thumb {
+            width: 76px;
+            height: 54px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-input);
+        }
+
+        .gallery-item-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .gallery-item-inputs input {
+            padding: 0.48rem 0.75rem;
+            font-size: 0.82rem;
+        }
+
+        .gallery-item-ctrls {
+            display: flex;
+            gap: 0.35rem;
+            align-items: center;
+        }
+
+        /* CONSTRUCTOR DE CREDENCIALES / ETIQUETAS CON ÍCONO */
+        .cred-builder-bar {
+            display: grid;
+            grid-template-columns: 200px 1fr auto;
+            gap: 0.6rem;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .cred-chips-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .cred-chip-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: var(--bg-input);
+            border: 1px solid rgba(217, 119, 6, 0.4);
+            color: var(--text-main);
+            padding: 0.38rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .cred-chip-item i { color: var(--accent-copper); }
+
+        .cred-chip-remove {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            margin-left: 0.2rem;
+        }
+
+        .cred-chip-remove:hover { color: var(--danger); }
+
+        /* LISTADO LIMPIO SELECCIONABLE */
         .item-list {
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            gap: 0.65rem;
         }
 
         .list-row {
             background-color: var(--bg-input);
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 1rem 1.2rem;
+            padding: 0.9rem 1.15rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 1rem;
-            flex-wrap: wrap;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+        }
+
+        .list-row:hover {
+            border-color: rgba(217, 119, 6, 0.55);
+        }
+
+        .list-row.selected {
+            border-color: var(--accent-copper);
+            background-color: rgba(217, 119, 6, 0.11);
+            box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.35);
+        }
+
+        .list-row-info {
+            min-width: 0;
+            flex: 1;
         }
 
         .list-row-info h4 {
-            font-size: 1rem;
-            margin-bottom: 0.2rem;
+            font-size: 0.98rem;
+            margin-bottom: 0.18rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .list-row-info span {
             font-size: 0.8rem;
             color: var(--text-muted);
-        }
-
-        .list-row-actions {
-            display: flex;
-            gap: 0.45rem;
-            align-items: center;
-            flex-wrap: wrap;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .badge-copper {
             display: inline-block;
-            background-color: rgba(217, 119, 6, 0.15);
+            background-color: rgba(217, 119, 6, 0.16);
             color: var(--accent-copper);
             font-size: 0.72rem;
             font-weight: 800;
-            padding: 0.18rem 0.55rem;
+            padding: 0.16rem 0.52rem;
             border-radius: 5px;
             margin-right: 0.4rem;
         }
@@ -257,14 +456,13 @@
         .icon-preview-box {
             display: inline-flex;
             align-items: center;
-            gap: 0.55rem;
+            justify-content: center;
             background-color: var(--bg-input);
             border: 1px solid var(--border-color);
-            padding: 0.5rem 0.85rem;
+            padding: 0.52rem 0.75rem;
             border-radius: 8px;
             color: var(--accent-copper);
-            font-size: 0.84rem;
-            font-weight: 600;
+            flex-shrink: 0;
         }
 
         .toast {
@@ -287,7 +485,9 @@
         .tab-panel.active { display: block; }
 
         @media (max-width: 768px) {
-            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .grid-2, .grid-3, .cred-builder-bar { grid-template-columns: 1fr; }
+            .gallery-builder-item { grid-template-columns: 60px 1fr; }
+            .gallery-item-ctrls { grid-column: 1 / -1; justify-content: flex-end; }
         }
     </style>
 </head>
@@ -322,7 +522,7 @@
             <p class="sub">Ingresa tu Personal Access Token de GitHub para sincronizar directamente con <strong>jarzuc19/innovarqz-web</strong>.</p>
             <div class="form-group">
                 <label for="ghTokenInput">GitHub Personal Access Token (PAT)</label>
-                <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+                <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" onkeydown="if(event.key==='Enter') iniciarSesionAdmin()">
             </div>
             <button type="button" class="btn" style="width: 100%;" onclick="iniciarSesionAdmin()">
                 <i data-lucide="key-round" style="width: 16px; height: 16px;"></i> Conectar Repositorio
@@ -337,7 +537,7 @@
         <div class="tab-panel active" id="panel-proyectos">
             <div class="panel-card">
                 <h2 id="projFormTitle">Nuevo / Editar Proyecto</h2>
-                <p class="sub">Gestiona el catálogo publicado en <code>data/proyectos.json</code>.</p>
+                <p class="sub">Sube imágenes secuenciales al repositorio o pega enlaces de Google Drive, con descripción individual por entregable.</p>
 
                 <input type="hidden" id="projEditIndex" value="-1">
 
@@ -401,14 +601,42 @@
                     </div>
                 </div>
 
+                <!-- PORTADA DEL PROYECTO (SUBIDA SECUENCIAL O DRIVE) -->
                 <div class="form-group">
-                    <label>URL Imagen de Portada</label>
-                    <input type="text" id="projCoverUrl" placeholder="https://lh3.googleusercontent.com/d/...">
+                    <label>Imagen de Portada (se guardará como <code>{id}-portada.ext</code>)</label>
+                    <div class="upload-box">
+                        <div class="upload-row">
+                            <label class="file-label-btn" for="projCoverFile">
+                                <i data-lucide="upload" style="width: 15px; height: 15px;"></i> Subir Portada
+                            </label>
+                            <input type="file" id="projCoverFile" accept="image/*" style="display: none;" onchange="subirPortadaProyecto(this)">
+                            <input type="text" id="projCoverUrl" placeholder="URL directa o enlace de Google Drive..." oninput="normalizarInputDrive(this); actualizarPreviewPortada();" style="flex: 1; min-width: 220px;">
+                        </div>
+                        <div class="cover-preview-strip" id="projCoverPreviewBox" style="display: none;">
+                            <img id="projCoverPreviewImg" class="cover-thumb" src="" alt="Vista previa portada">
+                            <span id="projCoverFileName" style="font-size: 0.78rem; color: var(--text-muted); word-break: break-all;"></span>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- GALERÍA SECUENCIAL CON DESCRIPCIÓN -->
                 <div class="form-group">
-                    <label>URLs de Galería (una por línea)</label>
-                    <textarea id="projGalleryUrls" placeholder="https://lh3.googleusercontent.com/d/..."></textarea>
+                    <label>Galería de Entregables (renombrado secuencial <code>{id}-01.ext</code>, <code>02</code>... + descripción)</label>
+                    <div class="upload-box">
+                        <div class="upload-row">
+                            <label class="file-label-btn" for="projGalleryFiles">
+                                <i data-lucide="images" style="width: 15px; height: 15px;"></i> Subir Imágenes
+                            </label>
+                            <input type="file" id="projGalleryFiles" accept="image/*" multiple style="display: none;" onchange="subirImagenesGaleria(this)">
+
+                            <input type="text" id="newGalleryUrlInput" placeholder="O pega enlace de imagen/video Drive..." style="flex: 1; min-width: 200px;">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="agregarUrlGaleriaManual()">
+                                <i data-lucide="plus" style="width: 14px; height: 14px;"></i> Añadir Enlace
+                            </button>
+                        </div>
+
+                        <div class="gallery-builder-list" id="galleryBuilderList"></div>
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -430,8 +658,23 @@
             </div>
 
             <div class="panel-card">
-                <h2>Proyectos Registrados (<span id="projCountBadge">0</span>)</h2>
-                <div class="item-list" id="projListContainer" style="margin-top: 1rem;"></div>
+                <div class="panel-header-bar">
+                    <div>
+                        <h2>Proyectos Registrados (<span id="projCountBadge">0</span>)</h2>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">Haz clic sobre un proyecto para activar sus opciones arriba a la derecha.</span>
+                    </div>
+                    <div class="contextual-actions-bar" id="projContextualBar" style="display: none;">
+                        <span class="contextual-selected-hint" id="projSelectedLabel">Seleccionado</span>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="editarProyectoSeleccionado()">
+                            <i data-lucide="pencil" style="width: 13px; height: 13px;"></i> Editar
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="eliminarProyectoSeleccionado()">
+                            <i data-lucide="trash-2" style="width: 13px; height: 13px;"></i> Eliminar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="item-list" id="projListContainer"></div>
             </div>
         </div>
 
@@ -439,7 +682,7 @@
         <div class="tab-panel" id="panel-equipo">
             <div class="panel-card">
                 <h2 id="teamFormTitle">Integrante del Equipo</h2>
-                <p class="sub">Gestiona los perfiles publicados en <code>data/personal.json</code>.</p>
+                <p class="sub">Gestiona los perfiles, fotografía y etiquetas/credenciales con ícono en <code>data/personal.json</code>.</p>
 
                 <input type="hidden" id="teamEditIndex" value="-1">
 
@@ -460,14 +703,52 @@
                         <input type="text" id="teamCargo" placeholder="Director General & Coordinador BIM / CIM">
                     </div>
                     <div class="form-group">
-                        <label>URL Fotografía</label>
-                        <input type="text" id="teamFoto" placeholder="https://lh3.googleusercontent.com/d/...">
+                        <label>Subtítulo Modal (opcional)</label>
+                        <input type="text" id="teamRoleModal" placeholder="Fundador & Principal Manager">
                     </div>
                 </div>
 
+                <!-- FOTOGRAFÍA DEL INTEGRANTE -->
                 <div class="form-group">
-                    <label>Etiquetas (separadas por coma)</label>
+                    <label>Fotografía del Integrante (se guardará como <code>equipo-{id}.ext</code>)</label>
+                    <div class="upload-box">
+                        <div class="upload-row">
+                            <label class="file-label-btn" for="teamFotoFile">
+                                <i data-lucide="upload" style="width: 15px; height: 15px;"></i> Subir Foto
+                            </label>
+                            <input type="file" id="teamFotoFile" accept="image/*" style="display: none;" onchange="subirFotoIntegrante(this)">
+                            <input type="text" id="teamFoto" placeholder="URL directa o enlace de Google Drive..." oninput="normalizarInputDrive(this)" style="flex: 1; min-width: 220px;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETIQUETAS RÁPIDAS -->
+                <div class="form-group">
+                    <label>Etiquetas Cortas de Tarjeta (separadas por coma)</label>
                     <input type="text" id="teamTags" placeholder="Arq. UDENAR, buildingSMART, BIM 5D">
+                </div>
+
+                <!-- CREDENCIALES CON ÍCONO Y BOTÓN + -->
+                <div class="form-group">
+                    <label>Etiquetas / Credenciales con Ícono (Perfil Detallado)</label>
+                    <div class="upload-box">
+                        <div class="cred-builder-bar">
+                            <select id="newCredIcon">
+                                <option value="award">award (Medalla / Matrícula)</option>
+                                <option value="shield-check">shield-check (Certificación)</option>
+                                <option value="map-pin">map-pin (Ubicación)</option>
+                                <option value="graduation-cap">graduation-cap (Título Académico)</option>
+                                <option value="briefcase">briefcase (Experiencia / Rol)</option>
+                                <option value="cpu">cpu (Especialidad BIM / CIM)</option>
+                                <option value="check-circle">check-circle (Acreditación)</option>
+                            </select>
+                            <input type="text" id="newCredText" placeholder="Ej. M.P CPNAA No: A137812026-1122783013" onkeydown="if(event.key==='Enter'){event.preventDefault(); agregarCredencialEquipo();}">
+                            <button type="button" class="btn btn-sm" onclick="agregarCredencialEquipo()" title="Añadir etiqueta con ícono">
+                                <i data-lucide="plus" style="width: 16px; height: 16px;"></i> Añadir
+                            </button>
+                        </div>
+                        <div class="cred-chips-list" id="teamCredencialesList"></div>
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -489,8 +770,23 @@
             </div>
 
             <div class="panel-card">
-                <h2>Equipo Registrado (<span id="teamCountBadge">0</span>)</h2>
-                <div class="item-list" id="teamListContainer" style="margin-top: 1rem;"></div>
+                <div class="panel-header-bar">
+                    <div>
+                        <h2>Equipo Registrado (<span id="teamCountBadge">0</span>)</h2>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">Haz clic sobre un integrante para activar sus opciones arriba a la derecha.</span>
+                    </div>
+                    <div class="contextual-actions-bar" id="teamContextualBar" style="display: none;">
+                        <span class="contextual-selected-hint" id="teamSelectedLabel">Seleccionado</span>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="editarIntegranteSeleccionado()">
+                            <i data-lucide="pencil" style="width: 13px; height: 13px;"></i> Editar
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="eliminarIntegranteSeleccionado()">
+                            <i data-lucide="trash-2" style="width: 13px; height: 13px;"></i> Eliminar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="item-list" id="teamListContainer"></div>
             </div>
         </div>
 
@@ -558,8 +854,24 @@
             </div>
 
             <div class="panel-card">
-                <h2>Hitos en Línea de Tiempo (<span id="hitoCountBadge">0</span>)</h2>
-                <p class="sub" style="margin-bottom: 1rem;">El primer hito define la fecha inicial de la barra y el último define la fecha final.</p>
+                <div class="panel-header-bar">
+                    <div>
+                        <h2>Hitos en Línea de Tiempo (<span id="hitoCountBadge">0</span>)</h2>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">Haz clic sobre un hito para activar subir, bajar, editar o eliminar arriba a la derecha.</span>
+                    </div>
+                    <div class="contextual-actions-bar" id="hitoContextualBar" style="display: none;">
+                        <span class="contextual-selected-hint" id="hitoSelectedLabel">Seleccionado</span>
+                        <button type="button" class="btn btn-secondary btn-sm" id="btnHitoUp" onclick="moverHitoSeleccionado(-1)" title="Subir">▲</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="btnHitoDown" onclick="moverHitoSeleccionado(1)" title="Bajar">▼</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="editarHitoSeleccionado()">
+                            <i data-lucide="pencil" style="width: 13px; height: 13px;"></i> Editar
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="eliminarHitoSeleccionado()">
+                            <i data-lucide="trash-2" style="width: 13px; height: 13px;"></i> Eliminar
+                        </button>
+                    </div>
+                </div>
+
                 <div class="item-list" id="hitoListContainer"></div>
             </div>
         </div>
@@ -604,8 +916,14 @@
                         <input type="text" id="promoEnlaceBoton" placeholder="#contacto">
                     </div>
                     <div class="form-group">
-                        <label>URL Imagen Fundida Izquierda</label>
-                        <input type="text" id="promoImagenUrl" placeholder="https://lh3.googleusercontent.com/d/...">
+                        <label>Imagen Fundida Izquierda</label>
+                        <div class="upload-row">
+                            <label class="file-label-btn" for="promoImgFile">
+                                <i data-lucide="upload" style="width: 14px; height: 14px;"></i> Subir
+                            </label>
+                            <input type="file" id="promoImgFile" accept="image/*" style="display: none;" onchange="subirImagenPromo(this)">
+                            <input type="text" id="promoImagenUrl" placeholder="URL imagen..." oninput="normalizarInputDrive(this)" style="flex: 1; min-width: 140px;">
+                        </div>
                     </div>
                 </div>
 
@@ -630,6 +948,15 @@
         let hitosData = [], hitosSha = null;
         let promoData = {}, promoSha = null;
 
+        // Estado de selección contextual en listas
+        let selectedProjIdx = -1;
+        let selectedTeamIdx = -1;
+        let selectedHitoIdx = -1;
+
+        // Estado temporal en formularios
+        let currentGalleryItems = []; // [{ url, descripcion }]
+        let currentTeamCredenciales = []; // [{ icono, texto }]
+
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
             if (ghToken) {
@@ -642,7 +969,34 @@
             t.innerText = msg;
             t.style.borderColor = isError ? 'var(--danger)' : 'var(--success)';
             t.style.display = 'block';
-            setTimeout(() => { t.style.display = 'none'; }, 3600);
+            setTimeout(() => { t.style.display = 'none'; }, 3800);
+        }
+
+        function slugify(str) {
+            return (str || '')
+                .toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+        }
+
+        function convertirEnlaceDrive(url) {
+            if (!url || typeof url !== 'string') return url;
+            const trimmed = url.trim();
+            if (trimmed.includes('drive.google.com')) {
+                const match = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+                if (match && match[1]) {
+                    return `https://lh3.googleusercontent.com/d/${match[1]}`;
+                }
+            }
+            return trimmed;
+        }
+
+        function normalizarInputDrive(inputEl) {
+            const converted = convertirEnlaceDrive(inputEl.value);
+            if (converted !== inputEl.value) {
+                inputEl.value = converted;
+            }
         }
 
         function iniciarSesionAdmin() {
@@ -747,22 +1101,237 @@
             return updated.content.sha;
         }
 
-        /* ================= PROYECTOS ================= */
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const result = reader.result;
+                    const base64 = result.split(',')[1];
+                    resolve(base64);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function subirBinarioGitHub(repoPath, file, commitMsg) {
+            // Verificar si ya existe para obtener su sha y poder sobrescribirlo limpiamente
+            let existingSha = null;
+            try {
+                const checkRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${repoPath}?ref=${BRANCH}&t=${Date.now()}`, {
+                    headers: {
+                        'Authorization': `token ${ghToken}`,
+                        'Accept': 'application/vnd.github.v3+json'
+                    }
+                });
+                if (checkRes.ok) {
+                    const existingJson = await checkRes.json();
+                    existingSha = existingJson.sha;
+                }
+            } catch (_) {}
+
+            const base64Content = await fileToBase64(file);
+            const body = {
+                message: commitMsg,
+                content: base64Content,
+                branch: BRANCH
+            };
+            if (existingSha) body.sha = existingSha;
+
+            const putRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${repoPath}`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `token ${ghToken}`,
+                    'Accept': 'application/vnd.github.v3+json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body)
+            });
+
+            if (!putRes.ok) {
+                const err = await putRes.json();
+                throw new Error(err.message || `Error subiendo ${repoPath}`);
+            }
+
+            return `${repoPath}?v=${Date.now()}`;
+        }
+
+        function obtenerSlugProyectoActual() {
+            const rawId = document.getElementById('projId').value.trim();
+            const rawTitle = document.getElementById('projTitle').value.trim();
+            return slugify(rawId || rawTitle || `proyecto-${Date.now().toString().slice(-4)}`);
+        }
+
+        /* ================= SUBIDA SECUENCIAL DE IMÁGENES ================= */
+        async function subirPortadaProyecto(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            const slug = obtenerSlugProyectoActual();
+            if (!document.getElementById('projId').value.trim()) {
+                document.getElementById('projId').value = slug;
+            }
+
+            const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+            const repoPath = `assets/media/${slug}-portada.${ext}`;
+
+            try {
+                showToast(`Subiendo portada como ${slug}-portada.${ext}...`);
+                const relativeUrl = await subirBinarioGitHub(repoPath, file, `Media: portada ${slug}`);
+                document.getElementById('projCoverUrl').value = relativeUrl;
+                actualizarPreviewPortada();
+                showToast(`Portada guardada: ${slug}-portada.${ext}`);
+            } catch (err) {
+                showToast(err.message, true);
+            } finally {
+                input.value = '';
+            }
+        }
+
+        function actualizarPreviewPortada() {
+            const url = document.getElementById('projCoverUrl').value.trim();
+            const box = document.getElementById('projCoverPreviewBox');
+            const img = document.getElementById('projCoverPreviewImg');
+            const lbl = document.getElementById('projCoverFileName');
+
+            if (url) {
+                img.src = url.startsWith('http') ? url : `../${url}`;
+                lbl.innerText = url;
+                box.style.display = 'flex';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+
+        async function subirImagenesGaleria(input) {
+            const files = Array.from(input.files || []);
+            if (!files.length) return;
+
+            const slug = obtenerSlugProyectoActual();
+            if (!document.getElementById('projId').value.trim()) {
+                document.getElementById('projId').value = slug;
+            }
+
+            try {
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    const seqNumber = String(currentGalleryItems.length + 1).padStart(2, '0');
+                    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+                    const fileName = `${slug}-${seqNumber}.${ext}`;
+                    const repoPath = `assets/media/${fileName}`;
+
+                    showToast(`Subiendo imagen ${i + 1}/${files.length}: ${fileName}...`);
+                    const relativeUrl = await subirBinarioGitHub(repoPath, file, `Media: galería ${fileName}`);
+
+                    currentGalleryItems.push({
+                        url: relativeUrl,
+                        descripcion: ''
+                    });
+                    renderGalleryBuilder();
+                }
+                showToast(`${files.length} imagen(es) agregadas con nombre secuencial`);
+            } catch (err) {
+                showToast(err.message, true);
+            } finally {
+                input.value = '';
+            }
+        }
+
+        function agregarUrlGaleriaManual() {
+            const inp = document.getElementById('newGalleryUrlInput');
+            const converted = convertirEnlaceDrive(inp.value);
+            if (!converted) return;
+
+            currentGalleryItems.push({
+                url: converted,
+                descripcion: ''
+            });
+            inp.value = '';
+            renderGalleryBuilder();
+        }
+
+        function renderGalleryBuilder() {
+            const list = document.getElementById('galleryBuilderList');
+            if (!list) return;
+
+            list.innerHTML = currentGalleryItems.map((item, idx) => {
+                const thumbSrc = item.url.startsWith('http') ? item.url : `../${item.url}`;
+                return `
+                    <div class="gallery-builder-item">
+                        <img src="${thumbSrc}" class="gallery-item-thumb" alt="Entregable ${idx + 1}" onerror="this.style.opacity='0.3'">
+                        <div class="gallery-item-inputs">
+                            <input type="text" value="${(item.descripcion || '').replace(/"/g, '&quot;')}" placeholder="Descripción o pie de foto técnico (ej. Modelo estructural federado...)" oninput="actualizarDescGaleria(${idx}, this.value)">
+                            <input type="text" value="${item.url.replace(/"/g, '&quot;')}" readonly style="opacity: 0.68; font-size: 0.74rem;">
+                        </div>
+                        <div class="gallery-item-ctrls">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="moverItemGaleria(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Subir">▲</button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="moverItemGaleria(${idx}, 1)" ${idx === currentGalleryItems.length - 1 ? 'disabled' : ''} title="Bajar">▼</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="eliminarItemGaleria(${idx})" title="Quitar">×</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function actualizarDescGaleria(idx, texto) {
+            if (currentGalleryItems[idx]) {
+                currentGalleryItems[idx].descripcion = texto;
+            }
+        }
+
+        function moverItemGaleria(idx, delta) {
+            const target = idx + delta;
+            if (target < 0 || target >= currentGalleryItems.length) return;
+            const tmp = currentGalleryItems[idx];
+            currentGalleryItems[idx] = currentGalleryItems[target];
+            currentGalleryItems[target] = tmp;
+            renderGalleryBuilder();
+        }
+
+        function eliminarItemGaleria(idx) {
+            currentGalleryItems.splice(idx, 1);
+            renderGalleryBuilder();
+        }
+
+        /* ================= PROYECTOS (LISTA CONTEXTUAL) ================= */
+        function seleccionarFilaProyecto(idx) {
+            selectedProjIdx = (selectedProjIdx === idx) ? -1 : idx;
+            renderProyectosAdmin();
+        }
+
         function renderProyectosAdmin() {
             document.getElementById('projCountBadge').innerText = projectsData.length;
+            const bar = document.getElementById('projContextualBar');
+            const label = document.getElementById('projSelectedLabel');
+
+            if (selectedProjIdx >= 0 && projectsData[selectedProjIdx]) {
+                bar.style.display = 'flex';
+                label.innerText = projectsData[selectedProjIdx].title;
+            } else {
+                selectedProjIdx = -1;
+                bar.style.display = 'none';
+            }
+
             const list = document.getElementById('projListContainer');
             list.innerHTML = projectsData.map((p, idx) => `
-                <div class="list-row">
+                <div class="list-row ${idx === selectedProjIdx ? 'selected' : ''}" onclick="seleccionarFilaProyecto(${idx})">
                     <div class="list-row-info">
                         <h4><span class="badge-copper">${p.year || '2026'}</span> ${p.title}</h4>
                         <span>${p.subtitle || ''} • ${p.destacado ? '★ Destacado' : 'Estándar'}</span>
                     </div>
-                    <div class="list-row-actions">
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="editarProyecto(${idx})">Editar</button>
-                        <button type="button" class="btn btn-danger btn-sm" onclick="eliminarProyecto(${idx})">Eliminar</button>
-                    </div>
                 </div>
             `).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function editarProyectoSeleccionado() {
+            if (selectedProjIdx < 0) return;
+            editarProyecto(selectedProjIdx);
+        }
+
+        async function eliminarProyectoSeleccionado() {
+            if (selectedProjIdx < 0) return;
+            await eliminarProyecto(selectedProjIdx);
         }
 
         function editarProyecto(idx) {
@@ -779,7 +1348,15 @@
             document.getElementById('projStandard').value = p.standard || '';
             document.getElementById('projSoftware').value = p.software || '';
             document.getElementById('projCoverUrl').value = p.coverUrl || '';
-            document.getElementById('projGalleryUrls').value = (p.galleryUrls || []).join('\n');
+            actualizarPreviewPortada();
+
+            // Normalizar galleryUrls (soporta strings antiguos y objetos { url, descripcion })
+            currentGalleryItems = (p.galleryUrls || []).map(entry => {
+                if (typeof entry === 'string') return { url: entry, descripcion: '' };
+                return { url: entry.url || '', descripcion: entry.descripcion || entry.desc || '' };
+            });
+            renderGalleryBuilder();
+
             document.getElementById('projScope').value = p.scope || '';
             document.getElementById('projTools').value = p.tools || '';
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -787,11 +1364,14 @@
 
         function limpiarFormProyecto() {
             document.getElementById('projEditIndex').value = '-1';
-            ['projId', 'projTitle', 'projSubtitle', 'projStandard', 'projSoftware', 'projCoverUrl', 'projGalleryUrls', 'projScope', 'projTools'].forEach(id => {
+            ['projId', 'projTitle', 'projSubtitle', 'projStandard', 'projSoftware', 'projCoverUrl', 'newGalleryUrlInput', 'projScope', 'projTools'].forEach(id => {
                 document.getElementById(id).value = '';
             });
             document.getElementById('projYear').value = '2026';
             document.getElementById('projDestacado').value = 'false';
+            currentGalleryItems = [];
+            renderGalleryBuilder();
+            actualizarPreviewPortada();
         }
 
         async function guardarProyecto() {
@@ -799,8 +1379,14 @@
             const title = document.getElementById('projTitle').value.trim();
             if (!title) return showToast('El título del proyecto es obligatorio', true);
 
-            const idVal = document.getElementById('projId').value.trim() || title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-            const galleryRaw = document.getElementById('projGalleryUrls').value.split('\n').map(s => s.trim()).filter(Boolean);
+            const idVal = slugify(document.getElementById('projId').value.trim() || title);
+
+            // Si todas las descripciones están vacías, guardamos limpio; si alguna tiene texto, guardamos objeto { url, descripcion }
+            const serializedGallery = currentGalleryItems.map(item => {
+                const cleanUrl = item.url.trim();
+                const cleanDesc = (item.descripcion || '').trim();
+                return cleanDesc ? { url: cleanUrl, descripcion: cleanDesc } : cleanUrl;
+            });
 
             const obj = {
                 id: idVal,
@@ -813,7 +1399,7 @@
                 standard: document.getElementById('projStandard').value.trim(),
                 software: document.getElementById('projSoftware').value.trim(),
                 coverUrl: document.getElementById('projCoverUrl').value.trim(),
-                galleryUrls: galleryRaw,
+                galleryUrls: serializedGallery,
                 scope: document.getElementById('projScope').value.trim(),
                 tools: document.getElementById('projTools').value.trim()
             };
@@ -823,6 +1409,7 @@
 
             try {
                 projectsSha = await guardarArchivoGitHub('data/proyectos.json', projectsData, projectsSha, `Admin: actualizar proyecto ${title}`);
+                selectedProjIdx = -1;
                 renderProyectosAdmin();
                 limpiarFormProyecto();
                 showToast('Proyectos actualizados en GitHub');
@@ -836,6 +1423,7 @@
             projectsData.splice(idx, 1);
             try {
                 projectsSha = await guardarArchivoGitHub('data/proyectos.json', projectsData, projectsSha, 'Admin: eliminar proyecto');
+                selectedProjIdx = -1;
                 renderProyectosAdmin();
                 showToast('Proyecto eliminado');
             } catch (e) {
@@ -843,22 +1431,99 @@
             }
         }
 
-        /* ================= EQUIPO ================= */
+        /* ================= EQUIPO (CREDENCIALES CON ÍCONO + LISTA CONTEXTUAL) ================= */
+        async function subirFotoIntegrante(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            const slug = slugify(document.getElementById('teamId').value.trim() || document.getElementById('teamNombre').value.trim() || `integrante-${Date.now().toString().slice(-4)}`);
+            if (!document.getElementById('teamId').value.trim()) {
+                document.getElementById('teamId').value = slug;
+            }
+
+            const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+            const repoPath = `assets/media/equipo-${slug}.${ext}`;
+
+            try {
+                showToast(`Subiendo foto como equipo-${slug}.${ext}...`);
+                const relativeUrl = await subirBinarioGitHub(repoPath, file, `Media: foto equipo ${slug}`);
+                document.getElementById('teamFoto').value = relativeUrl;
+                showToast('Fotografía guardada correctamente');
+            } catch (err) {
+                showToast(err.message, true);
+            } finally {
+                input.value = '';
+            }
+        }
+
+        function agregarCredencialEquipo() {
+            const icono = document.getElementById('newCredIcon').value;
+            const textoInput = document.getElementById('newCredText');
+            const texto = textoInput.value.trim();
+            if (!texto) return;
+
+            currentTeamCredenciales.push({ icono, texto });
+            textoInput.value = '';
+            renderCredencialesEquipo();
+        }
+
+        function eliminarCredencialEquipo(idx) {
+            currentTeamCredenciales.splice(idx, 1);
+            renderCredencialesEquipo();
+        }
+
+        function renderCredencialesEquipo() {
+            const container = document.getElementById('teamCredencialesList');
+            if (!container) return;
+
+            container.innerHTML = currentTeamCredenciales.map((c, idx) => `
+                <div class="cred-chip-item">
+                    <i data-lucide="${c.icono || 'award'}" style="width: 15px; height: 15px;"></i>
+                    <span>${c.texto}</span>
+                    <button type="button" class="cred-chip-remove" onclick="eliminarCredencialEquipo(${idx})" title="Quitar">×</button>
+                </div>
+            `).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function seleccionarFilaEquipo(idx) {
+            selectedTeamIdx = (selectedTeamIdx === idx) ? -1 : idx;
+            renderEquipoAdmin();
+        }
+
         function renderEquipoAdmin() {
             document.getElementById('teamCountBadge').innerText = personalData.length;
+            const bar = document.getElementById('teamContextualBar');
+            const label = document.getElementById('teamSelectedLabel');
+
+            if (selectedTeamIdx >= 0 && personalData[selectedTeamIdx]) {
+                bar.style.display = 'flex';
+                label.innerText = personalData[selectedTeamIdx].nombre;
+            } else {
+                selectedTeamIdx = -1;
+                bar.style.display = 'none';
+            }
+
             const list = document.getElementById('teamListContainer');
             list.innerHTML = personalData.map((m, idx) => `
-                <div class="list-row">
+                <div class="list-row ${idx === selectedTeamIdx ? 'selected' : ''}" onclick="seleccionarFilaEquipo(${idx})">
                     <div class="list-row-info">
                         <h4>${m.nombre}</h4>
                         <span>${m.cargo || ''}</span>
                     </div>
-                    <div class="list-row-actions">
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="editarIntegrante(${idx})">Editar</button>
-                        <button type="button" class="btn btn-danger btn-sm" onclick="eliminarIntegrante(${idx})">Eliminar</button>
-                    </div>
                 </div>
             `).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function editarIntegranteSeleccionado() {
+            if (selectedTeamIdx < 0) return;
+            editarIntegrante(selectedTeamIdx);
+        }
+
+        async function eliminarIntegranteSeleccionado() {
+            if (selectedTeamIdx < 0) return;
+            await eliminarIntegrante(selectedTeamIdx);
         }
 
         function editarIntegrante(idx) {
@@ -868,18 +1533,27 @@
             document.getElementById('teamId').value = m.id || '';
             document.getElementById('teamNombre').value = m.nombre || '';
             document.getElementById('teamCargo').value = m.cargo || '';
+            document.getElementById('teamRoleModal').value = m.role_modal || '';
             document.getElementById('teamFoto').value = m.foto || '';
             document.getElementById('teamTags').value = (m.etiquetas || []).join(', ');
             document.getElementById('teamBio').value = m.biografia || '';
             document.getElementById('teamEducacion').value = m.educacion || '';
+
+            currentTeamCredenciales = Array.isArray(m.credenciales)
+                ? m.credenciales.map(c => typeof c === 'string' ? { icono: 'award', texto: c } : { icono: c.icono || 'award', texto: c.texto || '' })
+                : [];
+            renderCredencialesEquipo();
+
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function limpiarFormEquipo() {
             document.getElementById('teamEditIndex').value = '-1';
-            ['teamId', 'teamNombre', 'teamCargo', 'teamFoto', 'teamTags', 'teamBio', 'teamEducacion'].forEach(id => {
+            ['teamId', 'teamNombre', 'teamCargo', 'teamRoleModal', 'teamFoto', 'teamTags', 'newCredText', 'teamBio', 'teamEducacion'].forEach(id => {
                 document.getElementById(id).value = '';
             });
+            currentTeamCredenciales = [];
+            renderCredencialesEquipo();
         }
 
         async function guardarIntegrante() {
@@ -890,11 +1564,13 @@
             const prev = idx >= 0 ? personalData[idx] : {};
             const obj = {
                 ...prev,
-                id: document.getElementById('teamId').value.trim() || nombre.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                id: slugify(document.getElementById('teamId').value.trim() || nombre),
                 nombre,
                 cargo: document.getElementById('teamCargo').value.trim(),
+                role_modal: document.getElementById('teamRoleModal').value.trim(),
                 foto: document.getElementById('teamFoto').value.trim(),
                 etiquetas: document.getElementById('teamTags').value.split(',').map(s => s.trim()).filter(Boolean),
+                credenciales: currentTeamCredenciales,
                 biografia: document.getElementById('teamBio').value.trim(),
                 educacion: document.getElementById('teamEducacion').value.trim()
             };
@@ -904,6 +1580,7 @@
 
             try {
                 personalSha = await guardarArchivoGitHub('data/personal.json', personalData, personalSha, `Admin: actualizar integrante ${nombre}`);
+                selectedTeamIdx = -1;
                 renderEquipoAdmin();
                 limpiarFormEquipo();
                 showToast('Equipo actualizado en GitHub');
@@ -917,6 +1594,7 @@
             personalData.splice(idx, 1);
             try {
                 personalSha = await guardarArchivoGitHub('data/personal.json', personalData, personalSha, 'Admin: eliminar integrante');
+                selectedTeamIdx = -1;
                 renderEquipoAdmin();
                 showToast('Integrante eliminado');
             } catch (e) {
@@ -924,7 +1602,7 @@
             }
         }
 
-        /* ================= HITOS INSTITUCIONALES ================= */
+        /* ================= HITOS INSTITUCIONALES (LISTA CONTEXTUAL) ================= */
         function actualizarPreviewIconoHito() {
             const iconName = document.getElementById('hitoIcon').value || 'compass';
             const box = document.getElementById('hitoIconPreview');
@@ -934,29 +1612,70 @@
             }
         }
 
+        function seleccionarFilaHito(idx) {
+            selectedHitoIdx = (selectedHitoIdx === idx) ? -1 : idx;
+            renderHitosAdmin();
+        }
+
         function renderHitosAdmin() {
             document.getElementById('hitoCountBadge').innerText = hitosData.length;
+            const bar = document.getElementById('hitoContextualBar');
+            const label = document.getElementById('hitoSelectedLabel');
+
+            if (selectedHitoIdx >= 0 && hitosData[selectedHitoIdx]) {
+                bar.style.display = 'flex';
+                label.innerText = hitosData[selectedHitoIdx].title;
+                document.getElementById('btnHitoUp').disabled = (selectedHitoIdx === 0);
+                document.getElementById('btnHitoDown').disabled = (selectedHitoIdx === hitosData.length - 1);
+            } else {
+                selectedHitoIdx = -1;
+                bar.style.display = 'none';
+            }
+
             const list = document.getElementById('hitoListContainer');
             list.innerHTML = hitosData.map((h, idx) => `
-                <div class="list-row">
+                <div class="list-row ${idx === selectedHitoIdx ? 'selected' : ''}" onclick="seleccionarFilaHito(${idx})">
                     <div class="list-row-info" style="display: flex; align-items: center; gap: 0.85rem;">
-                        <div style="width: 38px; height: 38px; border-radius: 50%; background: rgba(217, 119, 6, 0.15); color: var(--accent-copper); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                            <i data-lucide="${h.icon || 'milestone'}" style="width: 18px; height: 18px;"></i>
+                        <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(217, 119, 6, 0.15); color: var(--accent-copper); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i data-lucide="${h.icon || 'milestone'}" style="width: 17px; height: 17px;"></i>
                         </div>
-                        <div>
+                        <div style="min-width: 0;">
                             <h4><span class="badge-copper">${h.year}</span> ${h.title}</h4>
                             <span>Extremos: ${h.startYear || '—'} → ${h.endYear || '—'}</span>
                         </div>
                     </div>
-                    <div class="list-row-actions">
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="moverHito(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Subir">▲</button>
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="moverHito(${idx}, 1)" ${idx === hitosData.length - 1 ? 'disabled' : ''} title="Bajar">▼</button>
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="editarHito(${idx})">Editar</button>
-                        <button type="button" class="btn btn-danger btn-sm" onclick="eliminarHito(${idx})">Eliminar</button>
-                    </div>
                 </div>
             `).join('');
             if (window.lucide) lucide.createIcons();
+        }
+
+        async function moverHitoSeleccionado(delta) {
+            if (selectedHitoIdx < 0) return;
+            const target = selectedHitoIdx + delta;
+            if (target < 0 || target >= hitosData.length) return;
+
+            const temp = hitosData[selectedHitoIdx];
+            hitosData[selectedHitoIdx] = hitosData[target];
+            hitosData[target] = temp;
+            selectedHitoIdx = target;
+
+            try {
+                hitosSha = await guardarArchivoGitHub('data/hitos.json', hitosData, hitosSha, 'Admin: reordenar hitos institucionales');
+                renderHitosAdmin();
+                showToast('Orden de hitos actualizado');
+            } catch (e) {
+                showToast(e.message, true);
+            }
+        }
+
+        function editarHitoSeleccionado() {
+            if (selectedHitoIdx < 0) return;
+            editarHito(selectedHitoIdx);
+        }
+
+        async function eliminarHitoSeleccionado() {
+            if (selectedHitoIdx < 0) return;
+            await eliminarHito(selectedHitoIdx);
         }
 
         function editarHito(idx) {
@@ -980,22 +1699,6 @@
             });
             document.getElementById('hitoIcon').value = 'compass';
             actualizarPreviewIconoHito();
-        }
-
-        async function moverHito(idx, delta) {
-            const target = idx + delta;
-            if (target < 0 || target >= hitosData.length) return;
-            const temp = hitosData[idx];
-            hitosData[idx] = hitosData[target];
-            hitosData[target] = temp;
-
-            try {
-                hitosSha = await guardarArchivoGitHub('data/hitos.json', hitosData, hitosSha, 'Admin: reordenar hitos institucionales');
-                renderHitosAdmin();
-                showToast('Orden de hitos actualizado');
-            } catch (e) {
-                showToast(e.message, true);
-            }
         }
 
         async function guardarHito() {
@@ -1023,6 +1726,7 @@
 
             try {
                 hitosSha = await guardarArchivoGitHub('data/hitos.json', hitosData, hitosSha, `Admin: actualizar hito ${title}`);
+                selectedHitoIdx = -1;
                 renderHitosAdmin();
                 limpiarFormHito();
                 showToast('Hitos publicados en GitHub');
@@ -1036,6 +1740,7 @@
             hitosData.splice(idx, 1);
             try {
                 hitosSha = await guardarArchivoGitHub('data/hitos.json', hitosData, hitosSha, 'Admin: eliminar hito');
+                selectedHitoIdx = -1;
                 renderHitosAdmin();
                 showToast('Hito eliminado');
             } catch (e) {
@@ -1044,6 +1749,23 @@
         }
 
         /* ================= BANNER PROMOCIONAL ================= */
+        async function subirImagenPromo(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+            const repoPath = `assets/media/promo-banner.${ext}`;
+            try {
+                showToast('Subiendo imagen promocional...');
+                const relativeUrl = await subirBinarioGitHub(repoPath, file, 'Media: imagen banner promocional');
+                document.getElementById('promoImagenUrl').value = relativeUrl;
+                showToast('Imagen promocional subida');
+            } catch (err) {
+                showToast(err.message, true);
+            } finally {
+                input.value = '';
+            }
+        }
+
         function cargarFormPromo() {
             document.getElementById('promoActivo').value = promoData.activo === false ? 'false' : 'true';
             document.getElementById('promoEtiqueta').value = promoData.etiqueta || '';

@@ -140,9 +140,7 @@
             justify-content: space-between;
         }
 
-        /* =========================================================
-           BANNER PROMOCIONAL CON IMAGEN FUNDIDA + PESTAÑA INFERIOR
-           ========================================================= */
+        /* BANNER PROMOCIONAL CON IMAGEN FUNDIDA + PESTAÑA INFERIOR */
         .promo-banner-wrapper {
             width: 100%;
             max-width: 100%;
@@ -317,9 +315,7 @@
             box-shadow: 0 10px 24px rgba(217, 119, 6, 0.48);
         }
 
-        /* =========================================================
-           SECCIONES CONTINUAS LIMPIAS (SIN CORTES NI BORDES)
-           ========================================================= */
+        /* SECCIONES CONTINUAS LIMPIAS */
         section {
             padding: 5.5rem 5%;
             max-width: 1200px;
@@ -565,9 +561,7 @@
             margin: 0 auto;
         }
 
-        /* =========================================================
-           BANNER VITRINA EJECUTIVO DE PROYECTOS DESTACADOS (ALTURA FIJA + CROSSFADE)
-           ========================================================= */
+        /* BANNER VITRINA EJECUTIVO DE PROYECTOS DESTACADOS */
         .featured-showcase-box {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -731,9 +725,7 @@
             color: #ffffff;
         }
 
-        /* =========================================================
-           CARRUSEL PILARES DE SERVICIO
-           ========================================================= */
+        /* CARRUSEL PILARES DE SERVICIO */
         .carousel-wrapper {
             position: relative;
             width: 100%;
@@ -915,25 +907,7 @@
             width: 56px;
         }
 
-        .portfolio-tags {
-            display: flex;
-            gap: 0.4rem;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
-        }
-
-        .tag {
-            background-color: rgba(217, 119, 6, 0.15);
-            color: var(--accent-copper);
-            font-size: 0.75rem;
-            padding: 0.15rem 0.5rem;
-            border-radius: 4px;
-            font-weight: 600;
-        }
-
-        /* =========================================================
-           ECOSISTEMA METODOLÓGICO BIM / CIM (ALTURA FIJA + SCROLL + FLIP 3D)
-           ========================================================= */
+        /* ECOSISTEMA METODOLÓGICO BIM / CIM */
         .bim-container {
             max-width: 1100px;
             margin: 0 auto;
@@ -1029,22 +1003,10 @@
             opacity: 0.35;
         }
 
-        .dim-panel::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .dim-panel::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .dim-panel::-webkit-scrollbar-thumb {
-            background-color: var(--border-strong);
-            border-radius: 6px;
-        }
-
-        .dim-panel::-webkit-scrollbar-thumb:hover {
-            background-color: var(--accent-copper);
-        }
+        .dim-panel::-webkit-scrollbar { width: 6px; }
+        .dim-panel::-webkit-scrollbar-track { background: transparent; }
+        .dim-panel::-webkit-scrollbar-thumb { background-color: var(--border-strong); border-radius: 6px; }
+        .dim-panel::-webkit-scrollbar-thumb:hover { background-color: var(--accent-copper); }
 
         .dim-badge {
             display: inline-block;
@@ -1116,9 +1078,7 @@
         .dim-bar-fill.trad { background: linear-gradient(90deg, #b91c1c, var(--trad-color)); }
         .dim-bar-fill.bim { background: linear-gradient(90deg, #059669, var(--bim-color)); }
 
-        /* =========================================================
-           MODALES COMPARTIDOS
-           ========================================================= */
+        /* MODALES COMPARTIDOS */
         .modal-header { margin-bottom: 1.5rem; }
         .modal-header h3 { font-size: 1.8rem; margin-bottom: 0.25rem; color: var(--text-main); }
         .modal-subtitle { color: var(--accent-copper); font-weight: 600; font-size: 1.05rem; margin-bottom: 0.75rem; }
@@ -1160,7 +1120,7 @@
         .gallery-item::before {
             content: '';
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(180deg, rgba(15,23,42,0.1) 0%, rgba(15,23,42,0.85) 100%);
+            background: linear-gradient(180deg, rgba(15,23,42,0.1) 0%, rgba(15,23,42,0.88) 100%);
             z-index: 1; transition: background 0.3s ease;
         }
 
@@ -1168,10 +1128,12 @@
             position: relative; z-index: 2;
             background: var(--bg-card-solid);
             border: 1px solid var(--border-color);
-            padding: 4px 10px; border-radius: 6px;
+            padding: 5px 10px; border-radius: 6px;
             font-size: 0.78rem; font-weight: 600;
             display: inline-flex; align-items: center; gap: 6px;
             color: var(--text-main);
+            max-width: 100%;
+            line-height: 1.3;
         }
 
         .gallery-item-zoom-icon {
@@ -1209,17 +1171,8 @@
             justify-content: center;
         }
 
-        .share-qr-box img {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .share-card-info {
-            min-width: 0;
-            flex: 1;
-        }
-
+        .share-qr-box img { width: 100%; height: 100%; display: block; }
+        .share-card-info { min-width: 0; flex: 1; }
         .share-card-info h4 { font-size: 1.05rem; color: var(--text-main); margin-bottom: 0.3rem; }
         .share-card-info p { font-size: 0.8rem; color: var(--text-muted); word-break: break-all; }
 
@@ -1241,7 +1194,7 @@
         .modal-description h5 { color: var(--text-main); font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
 
         /* =========================================================
-           NOSOTROS & ESENCIA DIGITAL (RESUMEN EJECUTIVO COMPACTO)
+           NOSOTROS & ESENCIA DIGITAL (100% CORPORATIVO EN INDEX)
            ========================================================= */
         .about-container {
             max-width: 1120px;
@@ -1267,8 +1220,8 @@
 
         .essence-summary-grid {
             display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
-            gap: 2.25rem;
+            grid-template-columns: 1.18fr 0.82fr;
+            gap: 2rem;
             align-items: stretch;
         }
 
@@ -1301,7 +1254,7 @@
         }
 
         .essence-manifesto-card h3 {
-            font-size: 1.65rem;
+            font-size: 1.62rem;
             font-weight: 800;
             color: var(--text-main);
             line-height: 1.28;
@@ -1332,7 +1285,7 @@
         .essence-mini-stat strong {
             display: block;
             font-family: var(--font-display);
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 800;
             color: var(--accent-copper);
             margin-bottom: 0.2rem;
@@ -1345,81 +1298,57 @@
             display: block;
         }
 
-        .team-card-proportioned {
+        .governance-stack-col {
+            display: grid;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .governance-card-item {
             background-color: var(--bg-card);
-            backdrop-filter: blur(12px);
-            border-radius: 18px;
             border: 1px solid var(--border-color);
-            overflow: hidden;
+            border-left: 3px solid var(--accent-copper);
+            backdrop-filter: blur(12px);
+            border-radius: 14px;
+            padding: 1.25rem 1.35rem;
             display: flex;
-            flex-direction: column;
-            width: 100%;
-            height: 100%;
-            box-shadow: 0 18px 40px var(--shadow-color);
+            align-items: flex-start;
+            gap: 0.95rem;
+            box-shadow: 0 12px 28px var(--shadow-color);
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
-        .team-portrait-header {
-            width: 100%;
-            height: 295px;
+        .governance-card-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-copper);
+        }
+
+        .governance-icon-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: rgba(217, 119, 6, 0.14);
+            color: var(--accent-copper);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
-            position: relative;
-            overflow: hidden;
-            background-color: var(--bg-dark);
-            border-bottom: 1px solid var(--border-color);
         }
 
-        .team-portrait-header img {
-            width: 100%; height: 100%;
-            object-fit: cover; object-position: center top;
-        }
-
-        .team-card-content {
-            padding: 1.45rem 1.65rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            flex: 1;
-        }
-
-        .team-card-content h4 {
-            font-size: 1.2rem;
+        .governance-card-item h4 {
+            font-size: 1.02rem;
+            font-weight: 800;
             color: var(--text-main);
-            font-weight: 700;
             margin-bottom: 0.25rem;
         }
 
-        .team-card-content .team-role {
-            color: var(--accent-copper);
-            font-size: 0.86rem;
-            font-weight: 600;
-            margin-bottom: 0.8rem;
+        .governance-card-item p {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            line-height: 1.5;
         }
 
-        .btn-modal-trigger {
-            background-color: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            padding: 0.62rem 1rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center; justify-content: center;
-            gap: 0.45rem;
-            transition: all 0.3s;
-            width: 100%;
-        }
-
-        .btn-modal-trigger:hover {
-            background-color: var(--accent-copper);
-            border-color: var(--accent-copper);
-            color: #fff;
-        }
-
-        /* =========================================================
-           CONTACTO
-           ========================================================= */
+        /* CONTACTO */
         .contact-container {
             max-width: 1150px;
             margin: 0 auto;
@@ -1522,7 +1451,7 @@
             .featured-visual-col { min-height: 260px; height: 260px; }
             .featured-details-col { height: auto; }
             .essence-summary-grid, .contact-grid { grid-template-columns: 1fr; }
-            .team-card-proportioned { max-width: 440px; margin: 0 auto; }
+            .governance-stack-col { grid-template-rows: auto; }
         }
 
         @media (max-width: 900px) {
@@ -1559,7 +1488,6 @@
 </head>
 <body>
 
-    <!-- LIENZO VECTORIAL CONTINUO ÚNICO -->
     <div class="unified-ambient-bg" aria-hidden="true"></div>
 
     <header>
@@ -1681,7 +1609,7 @@
         </div>
     </div>
 
-    <!-- BOTONES FLOTANTES UNIFICADOS (ORDEN: WHATSAPP -> COTIZAR -> COMPARTIR) -->
+    <!-- BOTONES FLOTANTES UNIFICADOS -->
     <div class="floating-actions" id="floatingActions">
         <a href="https://wa.me/573158505885?text=Hola,%20deseo%20solicitar%20información%20sobre%20los%20servicios%20de%20InnovArqZ" target="_blank" class="fab-btn fab-whatsapp" title="WhatsApp Directo">
             <i data-lucide="message-square"></i>
@@ -1914,7 +1842,7 @@
         </div>
     </section>
 
-    <!-- Modal Portafolio Dinámico con Botón Enlace Directo Inamovible -->
+    <!-- Modal Portafolio Dinámico con Soporte de Descripciones por Entregable -->
     <div class="modal-overlay" id="modal-portfolio">
         <div class="modal-content" id="modalPortfolioContent">
             <button type="button" class="modal-share-fixed-btn" id="btnShareModalProject">
@@ -1945,30 +1873,6 @@
         </div>
     </div>
 
-    <!-- Modal Dinámico de Perfil de Integrante -->
-    <div class="modal-overlay" id="modal-perfil-dinamico">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('modal-perfil-dinamico')"><i data-lucide="x"></i></button>
-            <div class="modal-header">
-                <h3 id="modalPerfilNombre">Nombre del Profesional</h3>
-                <div class="modal-subtitle" id="modalPerfilCargo">Cargo u Ocupación</div>
-                <div class="modal-meta" id="modalPerfilMeta" style="display: flex; gap: 0.75rem; flex-wrap: wrap;"></div>
-            </div>
-            <div class="modal-description">
-                <h5>Perfil Ejecutivo & Dirección Técnica</h5>
-                <p id="modalPerfilBio">Biografía profesional y rol en la empresa...</p>
-                <div id="modalPerfilEducacionArea">
-                    <h5>Formación Académica & Certificaciones</h5>
-                    <p id="modalPerfilEducacion">Detalles académicos...</p>
-                </div>
-                <div id="modalPerfilProyectosArea" style="margin-top: 1.25rem;">
-                    <h5>Proyectos Asociados</h5>
-                    <div id="modalPerfilProyectosLista" style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Modal Respaldo Compartir con Código QR -->
     <div class="modal-overlay" id="modal-share">
         <div class="modal-content" style="max-width: 520px;">
@@ -1995,7 +1899,7 @@
         </div>
     </div>
 
-    <!-- SECCIÓN NOSOTROS (RESUMEN EJECUTIVO CON ENLACE A NOSOTROS.HTML) -->
+    <!-- SECCIÓN NOSOTROS (100% ENFOQUE FIRMA CORPORATIVA EN INDEX) -->
     <section id="nosotros">
         <div class="about-container">
             <div class="section-title" style="margin-bottom: 1rem;">
@@ -2044,26 +1948,29 @@
                     </a>
                 </div>
 
-                <div class="team-card-proportioned">
-                    <div class="team-portrait-header" id="teamActiveAvatar">
-                        <img src="https://lh3.googleusercontent.com/d/1YMsc6TWMfRFTbmHTtWSOB-BKTHr3bImP" alt="Arq. James Ramiro Zúñiga Caipe">
-                    </div>
-                    
-                    <div class="team-card-content">
+                <div class="governance-stack-col">
+                    <div class="governance-card-item">
+                        <div class="governance-icon-badge"><i data-lucide="shield-check"></i></div>
                         <div>
-                            <h4 id="teamActiveName">Arq. James Ramiro Zúñiga Caipe</h4>
-                            <div class="team-role" id="teamActiveRole">Director General & Coordinador BIM / CIM</div>
-                            
-                            <div class="portfolio-tags" id="teamActiveTags">
-                                <span class="tag">Arq. UDENAR</span>
-                                <span class="tag">buildingSMART</span>
-                                <span class="tag">BIM 5D</span>
-                            </div>
+                            <h4>Certificación buildingSMART</h4>
+                            <p>Flujos de trabajo colaborativos e intercambio de información bajo formato estándar abierto IFC.</p>
                         </div>
+                    </div>
 
-                        <button class="btn-modal-trigger" id="teamActiveBtn" onclick="openPerfilDinamicoModal(0)">
-                            <i data-lucide="user" style="width: 15px; height: 15px;"></i> Ver Perfil Directivo
-                        </button>
+                    <div class="governance-card-item">
+                        <div class="governance-icon-badge"><i data-lucide="award"></i></div>
+                        <div>
+                            <h4>Respaldo Profesional CPNAA</h4>
+                            <p>Dirección técnica acreditada en Colombia y cumplimiento estricto de normativa sismorresistente NSR-10.</p>
+                        </div>
+                    </div>
+
+                    <div class="governance-card-item">
+                        <div class="governance-icon-badge"><i data-lucide="network"></i></div>
+                        <div>
+                            <h4>Control Integral de Activos</h4>
+                            <p>Trazabilidad documental desde prefactibilidad y coordinación 3D/5D hasta operación As-Built 7D.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2163,7 +2070,6 @@
         let autoPlayDestacados = null;
         let isFeaturedTransitioning = false;
 
-        let personalGlobal = [];
         let isIsoStateActive = true;
         let isDimFlipping = false;
         let activeModalId = null;
@@ -2171,25 +2077,6 @@
         let autoPlayServices = null;
 
         const carouselIndices = { 'servicesTrack': 0 };
-
-        const teamMembersDefault = [
-            {
-                id: "james-zuniga",
-                nombre: "Arq. James Ramiro Zúñiga Caipe",
-                cargo: "Director General & Coordinador BIM / CIM",
-                role_modal: "Fundador & Principal Manager",
-                biografia: "Arquitecto egresado de la Universidad de Nariño, con amplia experiencia técnica en metodología BIM y gestión de proyectos de infraestructura y ordenamiento territorial.",
-                foto: "https://lh3.googleusercontent.com/d/1YMsc6TWMfRFTbmHTtWSOB-BKTHr3bImP",
-                etiquetas: ["Arq. UDENAR", "buildingSMART", "BIM 5D"],
-                credenciales: [
-                    { icono: "award", texto: "Matrícula Profesional CPNAA" },
-                    { icono: "shield-check", texto: "buildingSMART Certified" },
-                    { icono: "map-pin", texto: "Ricaurte, Nariño" }
-                ],
-                educacion: "• Arquitecto: Universidad de Nariño (Grado: Junio de 2026)\n• buildingSMART Professional Certification — Entry Level (2026)\n• Diplomado en Metodología BIM (BIM Civil) — UDENAR (2026)",
-                proyectosAsociados: []
-            }
-        ];
 
         const dimData = [
             {
@@ -2266,7 +2153,7 @@
             { id: 'portafolio', title: 'Proyectos Destacados', icon: 'box', snippet: 'Vitrina ejecutiva y acceso al portafolio completo' },
             { id: 'bim-cim', title: 'Metodología BIM / CIM', icon: 'cpu', snippet: 'Dimensiones del modelo virtual (1D a 7D) y simulación' },
             { id: 'servicios', title: 'Nuestros Pilares de Servicio', icon: 'layers', snippet: 'OpenBIM ISO 19650, Interventoría de Obra, FM y Suministros' },
-            { id: 'nosotros', title: 'Esencia Digital & ADN InnovArqZ', icon: 'dna', snippet: 'Misión, Visión 2031 y Dirección Técnica' },
+            { id: 'nosotros', title: 'Esencia Digital & ADN InnovArqZ', icon: 'dna', snippet: 'Gobernanza ISO 19650, buildingSMART y Visión 2031' },
             { id: 'contacto', title: 'Contacto & Formulario Directo', icon: 'mail', snippet: 'Solicita cotización de servicios o asesoría técnica' }
         ];
 
@@ -2310,9 +2197,7 @@
             iniciarAutoplayServicios();
 
             cargarBannerPromocional();
-            cargarPortafolioDestacado().then(() => {
-                cargarPersonalDinamico();
-            });
+            cargarPortafolioDestacado();
             selectDimension('iso', false);
 
             setupSwipe('servicesWrapper', 'servicesTrack', 'service-slide');
@@ -2493,132 +2378,6 @@
             }, { passive: true });
         }
 
-        async function cargarPersonalDinamico() {
-            try {
-                const res = await fetch('data/personal.json?v=' + Date.now());
-                if (!res.ok) throw new Error('No se pudo cargar data/personal.json');
-                
-                const data = await res.json();
-                personalGlobal = (Array.isArray(data) && data.length > 0) ? data : teamMembersDefault;
-            } catch (err) {
-                personalGlobal = teamMembersDefault;
-            }
-
-            const directorIdx = Math.max(0, personalGlobal.findIndex(p => p.id === 'james-zuniga' || (p.cargo && p.cargo.includes('Director'))));
-            renderDirectorCard(directorIdx);
-        }
-
-        function renderDirectorCard(idx) {
-            const member = personalGlobal[idx];
-            if (!member) return;
-
-            const nombre = member.nombre || member.name || 'Arq. James Ramiro Zúñiga Caipe';
-            const cargo = member.cargo || member.role || 'Director General & Coordinador BIM / CIM';
-            const tags = member.etiquetas || member.tags || [];
-            const foto = member.foto || member.avatar;
-
-            document.getElementById('teamActiveName').innerText = nombre;
-            document.getElementById('teamActiveRole').innerText = cargo;
-
-            const avatarContainer = document.getElementById('teamActiveAvatar');
-            if (foto && foto.trim() !== '') {
-                avatarContainer.innerHTML = `<img src="${foto}" alt="${nombre}">`;
-            }
-
-            const tagsContainer = document.getElementById('teamActiveTags');
-            tagsContainer.innerHTML = tags.map(t => `<span class="tag">${t}</span>`).join('');
-
-            const btn = document.getElementById('teamActiveBtn');
-            btn.setAttribute('onclick', `openPerfilDinamicoModal(${idx})`);
-
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function openPerfilDinamicoModal(idx) {
-            const member = personalGlobal[idx];
-            if (!member) return;
-
-            const nombre = member.nombre || member.name || 'Profesional InnovArqZ';
-            const cargo = member.role_modal || member.cargo || member.role || 'Consultor Técnico';
-            const bio = member.biografia || member.desc || 'Sin descripción detallada disponible.';
-            const credenciales = member.credenciales || [];
-            const educacion = member.educacion || member.formacion || '';
-            const proyectosAsociados = member.proyectosAsociados || [];
-
-            document.getElementById('modalPerfilNombre').innerText = nombre;
-            document.getElementById('modalPerfilCargo').innerText = cargo;
-            document.getElementById('modalPerfilBio').innerText = bio;
-
-            const metaContainer = document.getElementById('modalPerfilMeta');
-            let credsHtml = '';
-            if (Array.isArray(credenciales) && credenciales.length > 0) {
-                credenciales.forEach(cred => {
-                    let iconoNombre = 'award';
-                    let textoCred = '';
-                    if (typeof cred === 'string') {
-                        textoCred = cred;
-                    } else if (typeof cred === 'object' && cred !== null) {
-                        iconoNombre = cred.icono || 'award';
-                        textoCred = cred.texto || '';
-                    }
-                    if (textoCred) {
-                        credsHtml += `
-                            <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(217, 119, 6, 0.1); border: 1px solid rgba(217, 119, 6, 0.3); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; color: var(--text-main);">
-                                <i data-lucide="${iconoNombre}" style="width: 16px; height: 16px; color: var(--accent-copper);"></i>
-                                <span>${textoCred}</span>
-                            </div>
-                        `;
-                    }
-                });
-            }
-            metaContainer.innerHTML = credsHtml || '<span><i data-lucide="award"></i> Equipo InnovArqZ S.A.S.</span>';
-
-            const edArea = document.getElementById('modalPerfilEducacionArea');
-            const edText = document.getElementById('modalPerfilEducacion');
-            if (educacion && educacion.trim() !== '') {
-                edText.innerHTML = educacion.replace(/\n/g, '<br>');
-                edArea.style.display = 'block';
-            } else {
-                edArea.style.display = 'none';
-            }
-
-            const projArea = document.getElementById('modalPerfilProyectosArea');
-            const projLista = document.getElementById('modalPerfilProyectosLista');
-            
-            if (Array.isArray(proyectosAsociados) && proyectosAsociados.length > 0 && proyectosGlobales.length > 0) {
-                let htmlProjs = '';
-                proyectosAsociados.forEach(projId => {
-                    const p = proyectosGlobales.find(item => item.id === projId || item.title === projId);
-                    if (p) {
-                        htmlProjs += `
-                            <button type="button" class="btn-proyecto-asociado" onclick="cambiarAModalPortafolio('${p.id}');" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--accent-copper); padding: 0.6rem 1rem; border-radius: 8px; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; width: 100%; transition: border-color 0.3s;">
-                                <span style="font-weight: 600; font-size: 0.9rem;">${p.title} (${p.year || '2026'})</span>
-                                <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
-                            </button>
-                        `;
-                    }
-                });
-                if (htmlProjs !== '') {
-                    projLista.innerHTML = htmlProjs;
-                    projArea.style.display = 'block';
-                } else {
-                    projArea.style.display = 'none';
-                }
-            } else {
-                projArea.style.display = 'none';
-            }
-
-            if (window.lucide) lucide.createIcons();
-            openModal('modal-perfil-dinamico');
-        }
-
-        function cambiarAModalPortafolio(projId) {
-            const modalPerfil = document.getElementById('modal-perfil-dinamico');
-            if (modalPerfil) modalPerfil.classList.remove('active');
-            activeModalId = null;
-            setTimeout(() => openPortfolioModal(projId), 50);
-        }
-
         function iniciarAutoplayServicios() {
             if (!autoPlayServices) {
                 autoPlayServices = setInterval(() => {
@@ -2758,23 +2517,6 @@
                 }
             });
 
-            personalGlobal.forEach((mem, idx) => {
-                const poolTeam = `${mem.nombre || mem.name || ''} ${mem.cargo || mem.role || ''} ${mem.biografia || mem.desc || ''} ${(mem.etiquetas || mem.tags || []).join(' ')} ${(mem.educacion || '')}`.toLowerCase();
-                if (poolTeam.includes(query)) {
-                    count++;
-                    htmlResults += `
-                        <div class="search-result-card" data-index="${count-1}" onclick="ejecutarAccionResultado('perfil-dinamico', ${idx})">
-                            <div class="result-badge-icon"><i data-lucide="user"></i></div>
-                            <div class="result-text-body">
-                                <span class="result-item-title">${mem.nombre || mem.name}</span>
-                                <span class="result-item-cat">Equipo & Consultoría</span>
-                                <span class="result-item-desc">${mem.cargo || mem.role} - ${mem.biografia || mem.desc || ''}</span>
-                            </div>
-                        </div>
-                    `;
-                }
-            });
-
             proyectosGlobales.forEach(proj => {
                 const searchPool = `${proj.title} ${proj.subtitle || ''} ${proj.scope || ''} ${proj.tools || ''} ${proj.standard || ''} ${proj.software || ''} ${proj.category || ''} ${proj.year || ''}`.toLowerCase();
                 if (searchPool.includes(query)) {
@@ -2822,8 +2564,6 @@
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                 } else if (tipo === 'proyecto') {
                     openPortfolioModal(destinoId);
-                } else if (tipo === 'perfil-dinamico') {
-                    openPerfilDinamicoModal(destinoId);
                 }
             }, 150);
         }
@@ -3121,6 +2861,19 @@
             return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.toLowerCase().includes('video');
         }
 
+        function normalizeGalleryEntry(entry, idx) {
+            if (typeof entry === 'string') {
+                return { url: entry, descripcion: '' };
+            }
+            if (entry && typeof entry === 'object') {
+                return {
+                    url: entry.url || '',
+                    descripcion: entry.descripcion || entry.desc || ''
+                };
+            }
+            return { url: '', descripcion: '' };
+        }
+
         function openPortfolioModal(id) {
             const proj = proyectosGlobales.find(p => p.id === id);
             if (!proj) return;
@@ -3148,7 +2901,8 @@
 
             if (currentGallery.length > 0) {
                 gallerySection.style.display = 'block';
-                currentGallery.forEach((url, i) => {
+                currentGallery.forEach((rawEntry, i) => {
+                    const { url, descripcion } = normalizeGalleryEntry(rawEntry, i);
                     const item = document.createElement('div');
                     item.className = 'gallery-item';
                     const isVid = isVideoResource(url);
@@ -3158,15 +2912,17 @@
                         if (driveId) {
                             item.style.backgroundImage = `url('https://lh3.googleusercontent.com/d/${driveId}')`;
                         }
+                        const caption = descripcion || `Clip de Video ${i + 1}`;
                         item.innerHTML = `
                             <div class="gallery-item-zoom-icon" style="opacity: 1; transform: scale(1); z-index:3;"><i data-lucide="play" style="width:16px; height:16px;"></i></div>
-                            <span class="gallery-item-badge" style="z-index:3;"><i data-lucide="video" style="width:14px; height:14px;"></i> Clip de Video ${i + 1}</span>
+                            <span class="gallery-item-badge" style="z-index:3;"><i data-lucide="video" style="width:14px; height:14px; flex-shrink:0;"></i> <span>${caption}</span></span>
                         `;
                     } else {
+                        const caption = descripcion || `Entregable ${i + 1}`;
                         item.style.backgroundImage = `url('${url}')`;
                         item.innerHTML = `
                             <div class="gallery-item-zoom-icon"><i data-lucide="maximize-2" style="width:16px; height:16px;"></i></div>
-                            <span class="gallery-item-badge"><i data-lucide="image" style="width:14px; height:14px;"></i> Entregable ${i + 1}</span>
+                            <span class="gallery-item-badge"><i data-lucide="image" style="width:14px; height:14px; flex-shrink:0;"></i> <span>${caption}</span></span>
                         `;
                     }
 

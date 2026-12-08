@@ -19,38 +19,44 @@
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
-            padding: 1.5rem 4% 4rem;
+            padding: 0 4% 4rem;
             position: relative;
         }
 
-        header, .auth-master-bar, .global-status, .admin-nav-tabs, .tab-panel {
+        .auth-master-bar, .global-status, .admin-nav-tabs, .tab-panel {
             position: relative;
             z-index: 2;
         }
 
         header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-bottom: 1.25rem;
+            padding: 1.1rem 4%;
+            margin: 0 -4% 1.5rem;
+            background-color: var(--header-bg);
             border-bottom: 1px solid var(--border-color);
-            margin-bottom: 1.5rem;
+            backdrop-filter: blur(12px);
             gap: 1rem;
         }
 
         .brand-area h1 {
-            font-size: 1.65rem;
+            font-size: 1.55rem;
             font-weight: 900;
             letter-spacing: -0.5px;
         }
 
         .brand-area h1 span { color: var(--accent-copper); }
-        .brand-area p { color: var(--text-muted); font-size: 0.85rem; }
+        .brand-area p { color: var(--text-muted); font-size: 0.82rem; }
 
         .header-controls {
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            flex-shrink: 0;
         }
 
         /* BARRA DE CONEXIÓN ÚNICA */
@@ -661,8 +667,9 @@
         }
 
         @media (max-width: 640px) {
-            .brand-area h1 { font-size: 1.32rem; }
-            .brand-area p { font-size: 0.76rem; }
+            header { padding: 0.85rem 4%; }
+            .brand-area h1 { font-size: 1.25rem; }
+            .brand-area p { display: none; }
             .auth-master-bar { padding: 0.85rem 1rem; }
         }
     </style>
@@ -704,8 +711,15 @@
         </div>
     </header>
 
-    <!-- CAJÓN DE NAVEGACIÓN MÓVIL -->
+    <!-- BACKDROP Y CAJÓN DE NAVEGACIÓN MÓVIL CON CIERRE -->
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop" onclick="closeMobileMenu()"></div>
     <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-brand">Innov<span>ArqZ</span> Admin</div>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileMenu()" aria-label="Cerrar Menú">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
         <a href="../index.html" onclick="closeMobileMenu()">
             <span>Sitio Web Principal</span>
             <i data-lucide="globe" style="width:17px;height:17px;"></i>
@@ -719,7 +733,7 @@
             <i data-lucide="compass" style="width:17px;height:17px;"></i>
         </a>
         <button type="button" class="drawer-action-link" onclick="closeMobileMenu(); conectarGoogleDrive();">
-            <span>Conectar Google Drive</span>
+            <span id="mobileDriveLabel">Conectar Google Drive</span>
             <i data-lucide="hard-drive" style="width:17px;height:17px; color: var(--accent-copper);"></i>
         </button>
     </div>
@@ -1238,6 +1252,12 @@
             cargarDatosGerenciales();
         });
 
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+            }
+        });
+
         function toggleTheme() {
             document.body.classList.toggle('light-mode');
             const isLight = document.body.classList.contains('light-mode');
@@ -1250,12 +1270,19 @@
 
         function toggleMobileMenu() {
             const drawer = document.getElementById('mobileNavDrawer');
-            if (drawer) drawer.classList.toggle('active');
+            const backdrop = document.getElementById('mobileNavBackdrop');
+            if (drawer) {
+                const willOpen = !drawer.classList.contains('active');
+                drawer.classList.toggle('active', willOpen);
+                if (backdrop) backdrop.classList.toggle('active', willOpen);
+            }
         }
 
         function closeMobileMenu() {
             const drawer = document.getElementById('mobileNavDrawer');
+            const backdrop = document.getElementById('mobileNavBackdrop');
             if (drawer) drawer.classList.remove('active');
+            if (backdrop) backdrop.classList.remove('active');
         }
 
         function cambiarPestana(tabId, btn) {
@@ -1304,6 +1331,8 @@
                             btn.innerHTML = `<i data-lucide="check-circle" style="width:15px;height:15px; color:var(--success-color);"></i> Drive Conectado`;
                             btn.style.borderColor = 'var(--success-color)';
                         }
+                        const mobLbl = document.getElementById('mobileDriveLabel');
+                        if (mobLbl) mobLbl.innerText = 'Google Drive Conectado ✓';
                         if (window.lucide) lucide.createIcons();
                         mostrarAlerta('Google Drive conectado correctamente para subida de archivos.', 'success');
                     }

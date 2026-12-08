@@ -71,7 +71,7 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 1.2rem;
+            gap: 0.9rem;
         }
 
         .btn-nav-link {
@@ -819,8 +819,7 @@
         @media (max-width: 768px) {
             header { padding: 0.75rem 4%; }
             .brand-title { font-size: 1.35rem; }
-            .header-actions { gap: 0.75rem; }
-            .btn-nav-link { font-size: 0.8rem; gap: 0.35rem; }
+            .header-actions { gap: 0.6rem; }
             .perspective-top-section { padding: 1.5rem 4% 0.5rem; }
             .face-btn { padding: 0.55rem 1rem; font-size: 0.8rem; }
             .category-counters-grid { gap: 1rem; }
@@ -840,9 +839,7 @@
             header { padding: 0.65rem 3.5%; }
             .brand-title { font-size: 1.22rem; }
             .brand-subtitle { font-size: 0.55rem; letter-spacing: 1.2px; }
-            .header-actions { gap: 0.5rem; }
-            .btn-nav-link { font-size: 0.75rem; padding: 0.3rem 0.4rem; }
-            .theme-toggle-btn { width: 34px; height: 34px; }
+            .theme-toggle-btn { width: 36px; height: 36px; }
             .face-selector-pill { width: 100%; justify-content: space-between; }
             .face-btn { padding: 0.5rem 0.65rem; font-size: 0.74rem; flex: 1; }
             .cat-counter-item { width: 92px; }
@@ -862,7 +859,7 @@
     <!-- LIENZO VECTORIAL CONTINUO ÚNICO -->
     <div class="unified-ambient-bg" aria-hidden="true"></div>
 
-    <!-- 1. ENCABEZADO OFICIAL -->
+    <!-- 1. ENCABEZADO OFICIAL CON NAVEGACIÓN MÓVIL UNIFICADA -->
     <header>
         <a href="index.html" class="brand-logo">
             <div class="brand-title">Innov<span>ArqZ</span></div>
@@ -870,26 +867,48 @@
         </a>
 
         <div class="header-actions">
-            <a href="index.html" class="btn-nav-link" title="Regresar a Inicio">
-                <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
-                <span>Sitio Principal</span>
-            </a>
+            <div class="desktop-nav-links">
+                <a href="index.html" class="btn-nav-link" title="Regresar a Inicio">
+                    <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+                    <span>Sitio Principal</span>
+                </a>
 
-            <a href="nosotros.html" class="btn-nav-link" title="Identidad Corporativa y Equipo">
-                <i data-lucide="compass" style="width: 16px; height: 16px;"></i>
-                <span>Nosotros</span>
-            </a>
+                <a href="nosotros.html" class="btn-nav-link" title="Identidad Corporativa y Equipo">
+                    <i data-lucide="compass" style="width: 16px; height: 16px;"></i>
+                    <span>Nosotros</span>
+                </a>
 
-            <button type="button" class="btn-nav-link" onclick="openCvModal()" title="Consultar Hoja de Vida Completa">
-                <i data-lucide="file-text" style="width: 16px; height: 16px; color: var(--accent-copper);"></i>
-                <span>Hoja de Vida</span>
-            </button>
+                <button type="button" class="btn-nav-link" onclick="openCvModal()" title="Consultar Hoja de Vida Completa">
+                    <i data-lucide="file-text" style="width: 16px; height: 16px; color: var(--accent-copper);"></i>
+                    <span>Hoja de Vida</span>
+                </button>
+            </div>
 
             <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar Tema" aria-label="Cambiar Tema">
                 <i data-lucide="sun" id="themeIcon"></i>
             </button>
+
+            <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menú de Navegación">
+                <i data-lucide="menu"></i>
+            </button>
         </div>
     </header>
+
+    <!-- CAJÓN DE NAVEGACIÓN MÓVIL -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <a href="index.html" onclick="closeMobileMenu()">
+            <span>Sitio Principal</span>
+            <i data-lucide="arrow-left" style="width: 17px; height: 17px;"></i>
+        </a>
+        <a href="nosotros.html" onclick="closeMobileMenu()">
+            <span>Nosotros & Equipo</span>
+            <i data-lucide="compass" style="width: 17px; height: 17px;"></i>
+        </a>
+        <button type="button" class="drawer-action-link" onclick="closeMobileMenu(); openCvModal();">
+            <span>Hoja de Vida Oficial</span>
+            <i data-lucide="file-text" style="width: 17px; height: 17px; color: var(--accent-copper);"></i>
+        </button>
+    </div>
 
     <!-- 2. PÍLDORAS SUPERIORES DE PERSPECTIVA -->
     <section class="perspective-top-section">
@@ -1130,6 +1149,16 @@
             fetchProjects();
             initFabObserver();
         });
+
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            if (drawer) drawer.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            if (drawer) drawer.classList.remove('active');
+        }
 
         async function fetchProjects() {
             try {

@@ -297,9 +297,16 @@ const VisorUniversal = (() => {
         return match ? match[1] : null;
     }
 
-    function isVideo(url) {
+    function isVideo(entry) {
+        const url = (entry && typeof entry === 'object') ? (entry.url || '') : entry;
         if (typeof url !== 'string') return false;
-        return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.toLowerCase().includes('video');
+        const lower = url.toLowerCase();
+        return lower.endsWith('.mp4') ||
+               lower.endsWith('.webm') ||
+               lower.endsWith('.mov') ||
+               lower.includes('type=video') ||
+               lower.includes('/preview') ||
+               lower.includes('video');
     }
 
     function isTouchOrMobileDevice() {
@@ -308,13 +315,14 @@ const VisorUniversal = (() => {
         return coarsePointer || mobileUA || window.innerWidth <= 1024;
     }
 
-    function getNativeVideoExternalUrl(url) {
+    function getVideoExternalUrl(entry) {
+        const url = (entry && typeof entry === 'object') ? (entry.url || '') : entry;
         const driveId = getDriveFileId(url);
         if (driveId) {
-            // URL directa de streaming web en navegador (evita el bloqueo de cookies de /preview y el fallo de la app de Drive)
-            return `https://drive.google.com/uc?export=view&id=${driveId}`;
+            // /preview en pestaña nueva abre el reproductor web nativo sin que la app móvil de Drive intercepte el enlace
+            return `https://drive.google.com/file/d/${driveId}/preview`;
         }
-        return url.replace(/[?&]type=video/g, '');
+        return typeof url === 'string' ? url.replace(/[?&]type=video/g, '') : '';
     }
 
     function renderCurrentMedia() {
@@ -334,9 +342,9 @@ const VisorUniversal = (() => {
 
             const driveId = getDriveFileId(item.url);
 
-            // En móvil y tablet: tarjeta táctil directa que abre el reproductor web nativo del navegador
+            // En móvil y tablet al deslizar en galería: tarjeta con enlace directo <a> al reproductor web
             if (isTouchOrMobileDevice()) {
-                const extUrl = getNativeVideoExternalUrl(item.url);
+                const extUrl = getVideoExternalUrl(item.url);
                 const posterUrl = driveId ? `https://lh3.googleusercontent.com/d/${driveId}` : '';
                 wrapperEl.innerHTML = `
                     <div style="position:relative; width:min(90vw, 560px); aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1px solid #334155; background:#0f172a; display:flex; align-items:center; justify-content:center; box-shadow:0 18px 40px rgba(0,0,0,0.65);">
@@ -374,13 +382,6 @@ const VisorUniversal = (() => {
         if (!Array.isArray(items) || items.length === 0) return;
         const normalized = items.map((entry, idx) => normalizeItem(entry, idx));
         const safeIdx = Math.max(0, Math.min(startIndex, normalized.length - 1));
-        const targetItem = normalized[safeIdx];
-
-        // Si en móvil/tablet se toca directamente un video en la galería del proyecto, abrirlo de inmediato en el navegador nativo
-        if (isTouchOrMobileDevice() && targetItem && isVideo(targetItem.url)) {
-            window.open(getNativeVideoExternalUrl(targetItem.url), '_blank', 'noopener');
-            return;
-        }
 
         ensureDOM();
         currentItems = normalized;
@@ -431,6 +432,10 @@ const VisorUniversal = (() => {
     return {
         abrirGaleria,
         abrirPDF,
-        cerrar
+        cerrar,
+        isVideo,
+        isTouchOrMobileDevice,
+        getVideoExternalUrl
     };
 })();
+            

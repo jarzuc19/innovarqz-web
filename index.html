@@ -98,48 +98,6 @@
             box-shadow: 0 0 8px rgba(217, 119, 6, 0.6);
         }
 
-        .mobile-menu-btn {
-            display: none;
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            width: 42px;
-            height: 42px;
-            border-radius: 8px;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .mobile-nav-drawer {
-            position: fixed;
-            top: 70px;
-            left: 0;
-            width: 100%;
-            background-color: var(--bg-card-solid);
-            border-bottom: 1px solid var(--border-color);
-            padding: 1.5rem 5%;
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-            box-shadow: 0 10px 25px var(--shadow-color);
-            transform: translateY(-150%);
-            transition: transform 0.4s ease;
-            z-index: 999;
-        }
-
-        .mobile-nav-drawer.active { transform: translateY(0); }
-
-        .mobile-nav-drawer a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 1.05rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
         /* BANNER PROMOCIONAL CON IMAGEN FUNDIDA + PESTAÑA INFERIOR */
         .promo-banner-wrapper {
             width: 100%;
@@ -1456,7 +1414,6 @@
 
         @media (max-width: 900px) {
             nav { display: none; }
-            .mobile-menu-btn { display: flex; }
             .promo-banner-wrapper { margin-bottom: 2.25rem; }
             .promo-inner-layout { flex-direction: column; gap: 0.75rem; }
             .promo-floating-visual { width: 100%; height: 140px; margin: 0; mask-image: none; -webkit-mask-image: none; border-radius: 10px; }
@@ -1511,19 +1468,27 @@
                 <i data-lucide="sun" id="themeIcon"></i>
             </button>
 
-            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menú Principal">
+            <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menú Principal">
                 <i data-lucide="menu"></i>
             </button>
         </div>
     </header>
 
+    <!-- BACKDROP Y CAJÓN DE NAVEGACIÓN MÓVIL CON CIERRE -->
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop" onclick="closeMobileMenu()"></div>
     <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-brand">Innov<span>ArqZ</span></div>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileMenu()" aria-label="Cerrar Menú">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
         <a href="#inicio" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Inicio</span> <i data-lucide="chevron-right"></i></a>
         <a href="#portafolio" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Proyectos Destacados</span> <i data-lucide="chevron-right"></i></a>
-        <a href="portafolio.html"><span>Portafolio Completo</span> <i data-lucide="external-link"></i></a>
+        <a href="portafolio.html" onclick="closeMobileMenu()"><span>Portafolio Completo</span> <i data-lucide="external-link"></i></a>
         <a href="#bim-cim" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Metodología BIM/CIM</span> <i data-lucide="chevron-right"></i></a>
         <a href="#servicios" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Servicios</span> <i data-lucide="chevron-right"></i></a>
-        <a href="nosotros.html"><span>Nosotros</span> <i data-lucide="external-link"></i></a>
+        <a href="nosotros.html" onclick="closeMobileMenu()"><span>Nosotros</span> <i data-lucide="external-link"></i></a>
         <a href="#contacto" onclick="closeMobileMenu(); cerrarCapasPorNavegacion();"><span>Contacto</span> <i data-lucide="chevron-right"></i></a>
     </div>
 
@@ -2394,6 +2359,7 @@
         }
 
         function cerrarCapasPorNavegacion() {
+            closeMobileMenu();
             VisorUniversal.cerrar();
             if (activeModalId) {
                 const m = document.getElementById(activeModalId);
@@ -2404,6 +2370,7 @@
         }
 
         window.addEventListener('popstate', () => {
+            closeMobileMenu();
             const vuOverlay = document.getElementById('vu-universal-overlay');
             if (vuOverlay && vuOverlay.classList.contains('active')) {
                 VisorUniversal.cerrar();
@@ -2419,6 +2386,10 @@
         });
 
         window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+            }
+
             const vuOverlay = document.getElementById('vu-universal-overlay');
             if (vuOverlay && vuOverlay.classList.contains('active')) return;
 
@@ -2581,12 +2552,19 @@
 
         function toggleMobileMenu() {
             const drawer = document.getElementById('mobileNavDrawer');
-            if (drawer) drawer.classList.toggle('active');
+            const backdrop = document.getElementById('mobileNavBackdrop');
+            if (drawer) {
+                const willOpen = !drawer.classList.contains('active');
+                drawer.classList.toggle('active', willOpen);
+                if (backdrop) backdrop.classList.toggle('active', willOpen);
+            }
         }
 
         function closeMobileMenu() {
             const drawer = document.getElementById('mobileNavDrawer');
+            const backdrop = document.getElementById('mobileNavBackdrop');
             if (drawer) drawer.classList.remove('active');
+            if (backdrop) backdrop.classList.remove('active');
         }
 
         function ejecutarCompartir(customUrl = window.location.href, customTitle = 'InnovArqZ Soluciones Integrales S.A.S.') {

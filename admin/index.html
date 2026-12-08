@@ -20,6 +20,12 @@
             background-color: var(--bg-dark);
             color: var(--text-main);
             padding: 1.5rem 4% 4rem;
+            position: relative;
+        }
+
+        header, .auth-master-bar, .global-status, .admin-nav-tabs, .tab-panel {
+            position: relative;
+            z-index: 2;
         }
 
         header {
@@ -29,7 +35,6 @@
             padding-bottom: 1.25rem;
             border-bottom: 1px solid var(--border-color);
             margin-bottom: 1.5rem;
-            flex-wrap: wrap;
             gap: 1rem;
         }
 
@@ -46,13 +51,13 @@
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            flex-wrap: wrap;
         }
 
         /* BARRA DE CONEXIÓN ÚNICA */
         .auth-master-bar {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
             border-radius: 12px;
             padding: 1rem 1.25rem;
             display: flex;
@@ -90,6 +95,7 @@
         .tab-trigger {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
             color: var(--text-muted);
             padding: 0.75rem 1.35rem;
             border-radius: 10px;
@@ -128,6 +134,7 @@
             display: none;
             align-items: center;
             gap: 0.6rem;
+            backdrop-filter: blur(10px);
         }
 
         .global-status.success {
@@ -177,6 +184,7 @@
         .card-preview {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
             border-radius: 16px;
             padding: 2rem;
             position: relative;
@@ -253,6 +261,7 @@
         .modal-editor-box {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
             border-radius: 16px;
             padding: 1.75rem;
         }
@@ -363,6 +372,7 @@
         .projects-list-box {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
             border-radius: 16px;
             padding: 1.75rem;
         }
@@ -404,6 +414,7 @@
         .team-sidebar {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
             border-radius: 14px;
             padding: 1.25rem;
             display: flex;
@@ -432,6 +443,7 @@
         .team-form-panel {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
             border-radius: 14px;
             padding: 2rem;
             display: flex;
@@ -563,6 +575,7 @@
         .kpi-card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
             border-radius: 12px;
             padding: 1.25rem 1.4rem;
             position: relative;
@@ -593,6 +606,7 @@
         .panel-box {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
             border-radius: 12px;
             padding: 1.5rem;
         }
@@ -645,9 +659,18 @@
             .team-admin-grid, .gerencial-grid, .profile-top-row, .grid-2-cols, .grid-3-cols { grid-template-columns: 1fr; }
             .metadata-row, .proj-check-grid { grid-template-columns: 1fr; }
         }
+
+        @media (max-width: 640px) {
+            .brand-area h1 { font-size: 1.32rem; }
+            .brand-area p { font-size: 0.76rem; }
+            .auth-master-bar { padding: 0.85rem 1rem; }
+        }
     </style>
 </head>
 <body>
+
+    <!-- LIENZO VECTORIAL CONTINUO ÚNICO -->
+    <div class="unified-ambient-bg" aria-hidden="true"></div>
 
     <header>
         <div class="brand-area">
@@ -656,20 +679,50 @@
         </div>
 
         <div class="header-controls">
-            <a href="../index.html" class="btn-secondary" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
-                <i data-lucide="globe" style="width:15px;height:15px;"></i> Sitio Web
-            </a>
-            <a href="../portafolio.html" class="btn-secondary" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
-                <i data-lucide="briefcase" style="width:15px;height:15px;"></i> Portafolio
-            </a>
-            <a href="../nosotros.html" class="btn-secondary" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
-                <i data-lucide="compass" style="width:15px;height:15px;"></i> Nosotros
-            </a>
-            <button id="btnDriveAuth" type="button" class="btn-secondary" onclick="conectarGoogleDrive()" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
-                <i data-lucide="hard-drive" style="width:15px;height:15px; color: var(--accent-copper);"></i> Conectar Google Drive
+            <div class="desktop-nav-links">
+                <a href="../index.html" class="btn-secondary" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
+                    <i data-lucide="globe" style="width:15px;height:15px;"></i> Sitio Web
+                </a>
+                <a href="../portafolio.html" class="btn-secondary" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
+                    <i data-lucide="briefcase" style="width:15px;height:15px;"></i> Portafolio
+                </a>
+                <a href="../nosotros.html" class="btn-secondary" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
+                    <i data-lucide="compass" style="width:15px;height:15px;"></i> Nosotros
+                </a>
+                <button id="btnDriveAuth" type="button" class="btn-secondary" onclick="conectarGoogleDrive()" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
+                    <i data-lucide="hard-drive" style="width:15px;height:15px; color: var(--accent-copper);"></i> Conectar Google Drive
+                </button>
+            </div>
+
+            <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar Tema" aria-label="Cambiar Tema">
+                <i data-lucide="sun" id="themeIcon"></i>
+            </button>
+
+            <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menú Administrativo">
+                <i data-lucide="menu"></i>
             </button>
         </div>
     </header>
+
+    <!-- CAJÓN DE NAVEGACIÓN MÓVIL -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <a href="../index.html" onclick="closeMobileMenu()">
+            <span>Sitio Web Principal</span>
+            <i data-lucide="globe" style="width:17px;height:17px;"></i>
+        </a>
+        <a href="../portafolio.html" onclick="closeMobileMenu()">
+            <span>Portafolio Oficial</span>
+            <i data-lucide="briefcase" style="width:17px;height:17px;"></i>
+        </a>
+        <a href="../nosotros.html" onclick="closeMobileMenu()">
+            <span>Nosotros & Equipo</span>
+            <i data-lucide="compass" style="width:17px;height:17px;"></i>
+        </a>
+        <button type="button" class="drawer-action-link" onclick="closeMobileMenu(); conectarGoogleDrive();">
+            <span>Conectar Google Drive</span>
+            <i data-lucide="hard-drive" style="width:17px;height:17px; color: var(--accent-copper);"></i>
+        </button>
+    </div>
 
     <!-- BARRA DE CONEXIÓN ÚNICA GITHUB -->
     <div class="auth-master-bar">
@@ -1185,6 +1238,26 @@
             cargarDatosGerenciales();
         });
 
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            if (drawer) drawer.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            if (drawer) drawer.classList.remove('active');
+        }
+
         function cambiarPestana(tabId, btn) {
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.tab-trigger').forEach(b => b.classList.remove('active'));
@@ -1227,8 +1300,10 @@
                     if (tokenResponse && tokenResponse.access_token) {
                         driveAccessToken = tokenResponse.access_token;
                         const btn = document.getElementById('btnDriveAuth');
-                        btn.innerHTML = `<i data-lucide="check-circle" style="width:15px;height:15px; color:var(--success-color);"></i> Drive Conectado`;
-                        btn.style.borderColor = 'var(--success-color)';
+                        if (btn) {
+                            btn.innerHTML = `<i data-lucide="check-circle" style="width:15px;height:15px; color:var(--success-color);"></i> Drive Conectado`;
+                            btn.style.borderColor = 'var(--success-color)';
+                        }
                         if (window.lucide) lucide.createIcons();
                         mostrarAlerta('Google Drive conectado correctamente para subida de archivos.', 'success');
                     }

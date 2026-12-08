@@ -1066,6 +1066,7 @@
             color: var(--text-main); font-size: 0.85rem; padding: 0.75rem;
             background-size: cover; background-position: center;
             cursor: pointer; position: relative; overflow: hidden;
+            text-decoration: none;
             transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
@@ -2834,11 +2835,6 @@
             return match ? match[1] : null;
         }
 
-        function isVideoResource(url) {
-            if (typeof url !== 'string') return false;
-            return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.toLowerCase().includes('video');
-        }
-
         function normalizeGalleryEntry(entry, idx) {
             if (typeof entry === 'string') {
                 return { url: entry, descripcion: '' };
@@ -2876,14 +2872,36 @@
             galleryGrid.innerHTML = '';
 
             const currentGallery = proj.galleryUrls || [];
+            const isTouch = VisorUniversal.isTouchOrMobileDevice();
 
             if (currentGallery.length > 0) {
                 gallerySection.style.display = 'block';
                 currentGallery.forEach((rawEntry, i) => {
                     const { url, descripcion } = normalizeGalleryEntry(rawEntry, i);
+                    const isVid = VisorUniversal.isVideo(url);
+
+                    if (isVid && isTouch) {
+                        const linkItem = document.createElement('a');
+                        linkItem.className = 'gallery-item';
+                        linkItem.href = VisorUniversal.getVideoExternalUrl(url);
+                        linkItem.target = '_blank';
+                        linkItem.rel = 'noopener';
+                        const driveId = getDriveId(url);
+                        if (driveId) {
+                            linkItem.style.backgroundImage = `url('https://lh3.googleusercontent.com/d/${driveId}')`;
+                        }
+                        const caption = descripcion || `Clip de Video ${i + 1}`;
+                        linkItem.innerHTML = `
+                            <div class="gallery-item-zoom-icon" style="opacity: 1; transform: scale(1); z-index:3;"><i data-lucide="play" style="width:16px; height:16px;"></i></div>
+                            <span class="gallery-item-badge" style="z-index:3;"><i data-lucide="video" style="width:14px; height:14px; flex-shrink:0;"></i> <span>${caption} ↗</span></span>
+                        `;
+                        linkItem.onclick = (e) => e.stopPropagation();
+                        galleryGrid.appendChild(linkItem);
+                        return;
+                    }
+
                     const item = document.createElement('div');
                     item.className = 'gallery-item';
-                    const isVid = isVideoResource(url);
 
                     if (isVid) {
                         const driveId = getDriveId(url);

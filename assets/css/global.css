@@ -173,7 +173,7 @@ body.light-mode .unified-ambient-bg {
 }
 
 /* ==========================================================================
-   BOTÓN DE CAMBIO DE TEMA
+   BOTÓN DE CAMBIO DE TEMA Y NAVEGACIÓN MÓVIL UNIFICADA
    ========================================================================== */
 .theme-toggle-btn {
     background: transparent;
@@ -194,6 +194,84 @@ body.light-mode .unified-ambient-bg {
     border-color: var(--accent-copper);
     color: var(--accent-copper);
     transform: scale(1.05);
+}
+
+.desktop-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.25s, color 0.25s;
+}
+
+.mobile-menu-btn:hover {
+    border-color: var(--accent-copper);
+    color: var(--accent-copper);
+}
+
+.mobile-nav-drawer {
+    position: fixed;
+    top: 66px;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-card-solid);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.35rem 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    box-shadow: 0 12px 28px var(--shadow-color);
+    transform: translateY(-160%);
+    transition: transform 0.35s ease;
+    z-index: 999;
+}
+
+.mobile-nav-drawer.active {
+    transform: translateY(0);
+}
+
+.mobile-nav-drawer a,
+.mobile-nav-drawer button.drawer-action-link {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    padding: 0.2rem 0;
+}
+
+.mobile-nav-drawer a:hover,
+.mobile-nav-drawer button.drawer-action-link:hover {
+    color: var(--accent-copper);
+}
+
+@media (max-width: 900px) {
+    .desktop-nav-links {
+        display: none !important;
+    }
+    .mobile-menu-btn {
+        display: flex !important;
+    }
 }
 
 /* ==========================================================================

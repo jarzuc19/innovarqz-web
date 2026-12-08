@@ -1,7 +1,7 @@
 /**
  * VisorUniversal - Módulo unificado de visualización de imágenes, videos, galerías y documentos PDF
  * InnovArqZ Soluciones Integrales S.A.S.
- * En móvil (<= 768px), los videos se abren en el reproductor nativo externo para máxima fluidez.
+ * En dispositivos táctiles (móvil y tablet), los videos abren en el reproductor web nativo del navegador.
  */
 const VisorUniversal = (() => {
     let overlayEl = null;
@@ -302,14 +302,17 @@ const VisorUniversal = (() => {
         return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.toLowerCase().includes('video');
     }
 
-    function isMobileViewport() {
-        return window.innerWidth <= 768;
+    function isTouchOrMobileDevice() {
+        const coarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        const mobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        return coarsePointer || mobileUA || window.innerWidth <= 1024;
     }
 
     function getNativeVideoExternalUrl(url) {
         const driveId = getDriveFileId(url);
         if (driveId) {
-            return `https://drive.google.com/file/d/${driveId}/view`;
+            // URL directa de streaming web en navegador (evita el bloqueo de cookies de /preview y el fallo de la app de Drive)
+            return `https://drive.google.com/uc?export=view&id=${driveId}`;
         }
         return url.replace(/[?&]type=video/g, '');
     }
@@ -330,6 +333,24 @@ const VisorUniversal = (() => {
             setZoomToolbarVisible(false);
 
             const driveId = getDriveFileId(item.url);
+
+            // En móvil y tablet: tarjeta táctil directa que abre el reproductor web nativo del navegador
+            if (isTouchOrMobileDevice()) {
+                const extUrl = getNativeVideoExternalUrl(item.url);
+                const posterUrl = driveId ? `https://lh3.googleusercontent.com/d/${driveId}` : '';
+                wrapperEl.innerHTML = `
+                    <div style="position:relative; width:min(90vw, 560px); aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1px solid #334155; background:#0f172a; display:flex; align-items:center; justify-content:center; box-shadow:0 18px 40px rgba(0,0,0,0.65);">
+                        ${posterUrl ? `<img src="${posterUrl}" alt="${desc}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.55;">` : ''}
+                        <a href="${extUrl}" target="_blank" rel="noopener" style="position:relative; z-index:2; display:inline-flex; align-items:center; gap:0.6rem; background:#d97706; color:#ffffff; text-decoration:none; font-weight:800; font-size:0.95rem; padding:0.85rem 1.45rem; border-radius:30px; box-shadow:0 8px 24px rgba(217,119,6,0.55);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span>Reproducir Video</span>
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            // En PC de escritorio: reproducción integrada
             if (driveId) {
                 const previewUrl = `https://drive.google.com/file/d/${driveId}/preview`;
                 wrapperEl.innerHTML = `<iframe src="${previewUrl}" class="vu-video-iframe" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
@@ -345,16 +366,7 @@ const VisorUniversal = (() => {
 
     function navegar(delta) {
         if (currentMode === 'pdf' || currentItems.length <= 1) return;
-        const nextIndex = (currentIndex + delta + currentItems.length) % currentItems.length;
-        const nextItem = currentItems[nextIndex];
-
-        // Si en móvil el siguiente elemento es video, abrir directamente en el reproductor nativo externo
-        if (isMobileViewport() && nextItem && isVideo(nextItem.url)) {
-            window.open(getNativeVideoExternalUrl(nextItem.url), '_blank', 'noopener');
-            return;
-        }
-
-        currentIndex = nextIndex;
+        currentIndex = (currentIndex + delta + currentItems.length) % currentItems.length;
         renderCurrentMedia();
     }
 
@@ -364,8 +376,8 @@ const VisorUniversal = (() => {
         const safeIdx = Math.max(0, Math.min(startIndex, normalized.length - 1));
         const targetItem = normalized[safeIdx];
 
-        // En móvil, abrir los videos directamente fuera del visor con el reproductor nativo de Google / dispositivo
-        if (isMobileViewport() && targetItem && isVideo(targetItem.url)) {
+        // Si en móvil/tablet se toca directamente un video en la galería del proyecto, abrirlo de inmediato en el navegador nativo
+        if (isTouchOrMobileDevice() && targetItem && isVideo(targetItem.url)) {
             window.open(getNativeVideoExternalUrl(targetItem.url), '_blank', 'noopener');
             return;
         }
@@ -422,4 +434,3 @@ const VisorUniversal = (() => {
         cerrar
     };
 })();
-                                 

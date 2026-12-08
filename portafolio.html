@@ -894,8 +894,15 @@
         </div>
     </header>
 
-    <!-- CAJÓN DE NAVEGACIÓN MÓVIL -->
+    <!-- BACKDROP Y CAJÓN DE NAVEGACIÓN MÓVIL CON CIERRE -->
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop" onclick="closeMobileMenu()"></div>
     <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-brand">Innov<span>ArqZ</span></div>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileMenu()" aria-label="Cerrar Menú">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
         <a href="index.html" onclick="closeMobileMenu()">
             <span>Sitio Principal</span>
             <i data-lucide="arrow-left" style="width: 17px; height: 17px;"></i>
@@ -1152,12 +1159,19 @@
 
         function toggleMobileMenu() {
             const drawer = document.getElementById('mobileNavDrawer');
-            if (drawer) drawer.classList.toggle('active');
+            const backdrop = document.getElementById('mobileNavBackdrop');
+            if (drawer) {
+                const willOpen = !drawer.classList.contains('active');
+                drawer.classList.toggle('active', willOpen);
+                if (backdrop) backdrop.classList.toggle('active', willOpen);
+            }
         }
 
         function closeMobileMenu() {
             const drawer = document.getElementById('mobileNavDrawer');
+            const backdrop = document.getElementById('mobileNavBackdrop');
             if (drawer) drawer.classList.remove('active');
+            if (backdrop) backdrop.classList.remove('active');
         }
 
         async function fetchProjects() {
@@ -1554,6 +1568,7 @@
         }
 
         window.addEventListener('popstate', () => {
+            closeMobileMenu();
             const vuOverlay = document.getElementById('vu-universal-overlay');
             if (vuOverlay && vuOverlay.classList.contains('active')) {
                 VisorUniversal.cerrar();
@@ -1568,6 +1583,10 @@
         });
 
         window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+            }
+
             const vuOverlay = document.getElementById('vu-universal-overlay');
             if (vuOverlay && vuOverlay.classList.contains('active')) return;
 

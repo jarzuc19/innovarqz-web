@@ -1050,6 +1050,83 @@
         .modal-description { color: var(--text-muted); font-size: 0.96rem; line-height: 1.7; }
         .modal-description h5 { color: var(--text-main); font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
 
+        .proj-assoc-btn {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--accent-copper);
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+        }
+
+        .proj-assoc-btn:hover {
+            border-color: var(--accent-copper);
+            background-color: rgba(217, 119, 6, 0.08);
+            transform: translateX(3px);
+        }
+
+        /* GALERÍA INTERNA DEL MODAL DE PROYECTO */
+        .modal-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin: 1.25rem 0 1.75rem;
+        }
+
+        .gallery-item {
+            height: 200px;
+            background-color: var(--bg-dark);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 0.75rem;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-copper);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15,23,42,0.1) 0%, rgba(15,23,42,0.85) 100%);
+            z-index: 1;
+        }
+
+        .gallery-badge {
+            position: relative;
+            z-index: 2;
+            background: var(--bg-card-solid);
+            border: 1px solid var(--border-color);
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            max-width: 100%;
+            line-height: 1.3;
+        }
+
         .share-card-preview {
             border: 1px solid var(--border-color);
             border-radius: 12px;
@@ -1109,6 +1186,7 @@
             .h-timeline-shell { padding: 1.5rem 1rem 1.35rem; }
             .h-timeline-endpoint { font-size: 0.72rem; padding: 0.32rem 0.65rem; }
             .h-milestone-node { width: 195px; padding: 0 0.75rem; }
+            .modal-gallery-grid { grid-template-columns: 1fr; }
             .share-card-preview { flex-direction: column; text-align: center; }
 
             /* Carrusel de Equipo en Móvil: 1 tarjeta + flechas abajo */
@@ -1612,6 +1690,46 @@
         </div>
     </div>
 
+    <!-- MODAL INTEGRADO DE PROYECTO ASOCIADO (SIN SALIR DE NOSOTROS) -->
+    <div class="modal-overlay" id="modal-proyecto-nosotros">
+        <div class="modal-content">
+            <button type="button" class="modal-share-fixed-btn" id="btnShareProjNosotros">
+                <i data-lucide="share-2" style="width: 14px; height: 14px;"></i> Enlace Directo
+            </button>
+            <button class="modal-close" onclick="closeModal('modal-proyecto-nosotros')" aria-label="Cerrar Ficha"><i data-lucide="x"></i></button>
+
+            <h3 id="npTitle" class="modal-title-safe" style="font-size: 1.75rem; margin-bottom: 0.3rem;">Título del Proyecto</h3>
+            <div id="npSubtitle" style="color: var(--accent-copper); font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem;">Subtítulo</div>
+
+            <div style="display: flex; gap: 1.2rem; font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
+                <span id="npYear"><i data-lucide="calendar" style="width:14px; height:14px;"></i> 2026</span>
+                <span id="npStandard"><i data-lucide="tag" style="width:14px; height:14px;"></i> ISO 19650</span>
+                <span id="npSoftware"><i data-lucide="cpu" style="width:14px; height:14px;"></i> Autodesk Revit</span>
+            </div>
+
+            <div id="npGallerySection" style="display: none;">
+                <div class="modal-gallery-grid" id="npGalleryGrid"></div>
+            </div>
+
+            <div class="modal-description">
+                <h5>Alcance & Desglose Técnico</h5>
+                <p id="npScope" style="margin-bottom: 1.2rem;">---</p>
+                <h5>Herramientas & Ecosistema de Modelado</h5>
+                <p id="npTools">---</p>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; padding-top: 1.15rem; border-top: 1px solid var(--border-color);">
+                <button type="button" class="btn-secondary" onclick="closeModal('modal-proyecto-nosotros')">
+                    <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> Volver al Perfil
+                </button>
+                <a id="npFullPortfolioLink" href="portafolio.html" class="btn-primary">
+                    <span>Explorar en Portafolio Completo</span>
+                    <i data-lucide="arrow-up-right" style="width: 16px; height: 16px;"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL COMPARTIR CON QR -->
     <div class="modal-overlay" id="modal-share">
         <div class="modal-content" style="max-width: 520px;">
@@ -1644,6 +1762,7 @@
         let proyectosGlobales = [];
         let hitosGlobal = [];
         let activeModalId = null;
+        let returnToMemberIdx = null;
 
         let timelineAnimId = null;
         let isTimelinePaused = false;
@@ -1816,6 +1935,7 @@
             const hito = hitosGlobal[idx];
             if (!hito) return;
 
+            returnToMemberIdx = null;
             document.getElementById('hitoModalYear').innerText = hito.year;
             document.getElementById('hitoModalTitle').innerText = hito.title;
             document.getElementById('hitoModalDesc').innerText = hito.desc;
@@ -2036,6 +2156,7 @@
             const member = personalGlobal[idx];
             if (!member) return;
 
+            returnToMemberIdx = null;
             document.getElementById('modalPerfilNombre').innerText = member.nombre || 'Profesional InnovArqZ';
             document.getElementById('modalPerfilCargo').innerText = member.role_modal || member.cargo || 'Consultor Técnico';
             document.getElementById('modalPerfilBio').innerText = member.biografia || '';
@@ -2066,11 +2187,12 @@
                 const linksHtml = asociados.map(id => {
                     const p = proyectosGlobales.find(item => item.id === id || item.title === id);
                     if (!p) return '';
+                    const safeId = String(p.id).replace(/'/g, "\\'");
                     return `
-                        <a href="portafolio.html?proyecto=${encodeURIComponent(p.id)}" style="background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--accent-copper); padding: 0.65rem 1rem; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 0.9rem;">
+                        <button type="button" class="proj-assoc-btn" onclick="openProyectoEnNosotros('${safeId}', ${idx})">
                             <span>${p.title} (${p.year || '2026'})</span>
-                            <i data-lucide="arrow-up-right" style="width: 16px; height: 16px;"></i>
-                        </a>
+                            <i data-lucide="eye" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
+                        </button>
                     `;
                 }).join('');
 
@@ -2086,6 +2208,95 @@
 
             if (window.lucide) lucide.createIcons();
             openModal('modal-perfil-dinamico');
+        }
+
+        function normalizeGalleryEntry(entry) {
+            if (typeof entry === 'string') return { url: entry, descripcion: '' };
+            if (entry && typeof entry === 'object') {
+                return {
+                    url: entry.url || '',
+                    descripcion: entry.descripcion || entry.desc || ''
+                };
+            }
+            return { url: '', descripcion: '' };
+        }
+
+        function isVideoResource(url) {
+            if (typeof url !== 'string') return false;
+            return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.toLowerCase().includes('video');
+        }
+
+        function getDriveId(url) {
+            if (!url || typeof url !== 'string') return null;
+            const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : null;
+        }
+
+        function openProyectoEnNosotros(projectId, memberIdx) {
+            const proj = proyectosGlobales.find(p => p.id === projectId || p.title === projectId);
+            if (!proj) return;
+
+            returnToMemberIdx = (typeof memberIdx === 'number') ? memberIdx : null;
+
+            // Ocultar temporalmente el modal de perfil sin restaurar scroll todavía
+            const perfilModal = document.getElementById('modal-perfil-dinamico');
+            if (perfilModal) perfilModal.classList.remove('active');
+
+            document.getElementById('npTitle').innerText = proj.title || 'Proyecto';
+            document.getElementById('npSubtitle').innerText = proj.subtitle || '';
+            document.getElementById('npYear').innerHTML = `<i data-lucide="calendar" style="width:14px;height:14px;"></i> ${proj.year || '2026'}`;
+            document.getElementById('npStandard').innerHTML = `<i data-lucide="tag" style="width:14px;height:14px;"></i> ${proj.standard || 'ISO 19650'}`;
+            document.getElementById('npSoftware').innerHTML = `<i data-lucide="cpu" style="width:14px;height:14px;"></i> ${proj.software || 'BIM'}`;
+            document.getElementById('npScope').innerText = proj.scope || 'Sin descripción técnica disponible.';
+            document.getElementById('npTools').innerText = proj.tools || 'Sin herramientas especificadas.';
+
+            const directUrl = `${window.location.origin}/portafolio.html?proyecto=${encodeURIComponent(proj.id)}`;
+            const btnShareProj = document.getElementById('btnShareProjNosotros');
+            if (btnShareProj) {
+                btnShareProj.onclick = () => ejecutarCompartir(directUrl, `${proj.title} | InnovArqZ`);
+            }
+
+            const fullLink = document.getElementById('npFullPortfolioLink');
+            if (fullLink) {
+                fullLink.href = `portafolio.html?proyecto=${encodeURIComponent(proj.id)}`;
+            }
+
+            const gallerySection = document.getElementById('npGallerySection');
+            const grid = document.getElementById('npGalleryGrid');
+            grid.innerHTML = '';
+            const activeGallery = proj.galleryUrls || [];
+
+            if (activeGallery.length > 0) {
+                gallerySection.style.display = 'block';
+                activeGallery.forEach((rawEntry, idx) => {
+                    const { url, descripcion } = normalizeGalleryEntry(rawEntry);
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+                    const isVid = isVideoResource(url);
+
+                    if (isVid) {
+                        const driveId = getDriveId(url);
+                        if (driveId) item.style.backgroundImage = `url('https://lh3.googleusercontent.com/d/${driveId}')`;
+                        const caption = descripcion || `Video ${idx + 1}`;
+                        item.innerHTML = `<span class="gallery-badge"><i data-lucide="video" style="width:12px;height:12px;flex-shrink:0;"></i> <span>${caption}</span></span>`;
+                    } else {
+                        const caption = descripcion || `Imagen ${idx + 1}`;
+                        item.style.backgroundImage = `url('${url}')`;
+                        item.innerHTML = `<span class="gallery-badge"><i data-lucide="image" style="width:12px;height:12px;flex-shrink:0;"></i> <span>${caption}</span></span>`;
+                    }
+
+                    item.onclick = (e) => {
+                        e.stopPropagation();
+                        VisorUniversal.abrirGaleria(activeGallery, idx);
+                    };
+                    grid.appendChild(item);
+                });
+            } else {
+                gallerySection.style.display = 'none';
+            }
+
+            if (window.lucide) lucide.createIcons();
+            openModal('modal-proyecto-nosotros');
         }
 
         function initKpiObserver() {
@@ -2201,6 +2412,23 @@
             if (m && m.classList.contains('active')) {
                 m.classList.remove('active');
                 if (activeModalId === modalId) activeModalId = null;
+
+                // Si se cierra el proyecto integrado y venía de un perfil de profesional, reabrir el perfil
+                if (modalId === 'modal-proyecto-nosotros' && returnToMemberIdx !== null) {
+                    const idxToRestore = returnToMemberIdx;
+                    returnToMemberIdx = null;
+                    const perfilModal = document.getElementById('modal-perfil-dinamico');
+                    if (perfilModal) {
+                        perfilModal.classList.add('active');
+                        activeModalId = 'modal-perfil-dinamico';
+                        return;
+                    }
+                }
+
+                if (modalId === 'modal-perfil-dinamico') {
+                    returnToMemberIdx = null;
+                }
+
                 document.body.style.overflow = 'auto';
             }
         }
@@ -2213,10 +2441,7 @@
                 return;
             }
             if (activeModalId) {
-                const m = document.getElementById(activeModalId);
-                if (m) m.classList.remove('active');
-                activeModalId = null;
-                document.body.style.overflow = 'auto';
+                closeModal(activeModalId);
             }
         });
 
@@ -2224,6 +2449,9 @@
             if (e.key === 'Escape') {
                 closeMobileMenu();
             }
+            const vuOverlay = document.getElementById('vu-universal-overlay');
+            if (vuOverlay && vuOverlay.classList.contains('active')) return;
+
             if (e.key === 'Escape' && activeModalId) {
                 closeModal(activeModalId);
             }

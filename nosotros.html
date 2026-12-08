@@ -921,7 +921,7 @@
         /* 8. BANNER DE CONVERSIÓN CTA Y PIE DE PÁGINA */
         .cta-banner-container {
             padding: 1rem 5% 4.5rem;
-            max-width: 1220px;
+            max-width: 1250px;
             margin: 0 auto;
             width: 100%;
             position: relative;
@@ -939,6 +939,7 @@
             gap: 2.5rem;
             align-items: center;
             box-shadow: 0 18px 40px var(--shadow-color);
+            width: 100%;
         }
 
         .cta-left h3 {
@@ -968,13 +969,16 @@
             display: flex;
             justify-content: flex-end;
             align-items: center;
+            width: 100%;
         }
 
         .cta-btn-row-single {
             display: flex;
             gap: 0.8rem;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             justify-content: flex-end;
+            align-items: center;
+            width: 100%;
         }
 
         .btn-cta-action {
@@ -1009,7 +1013,7 @@
         }
 
         .footer-grid {
-            max-width: 1220px;
+            max-width: 1250px;
             margin: 0 auto 2.5rem;
             display: grid;
             grid-template-columns: 1.3fr 1fr 1fr;
@@ -1027,7 +1031,7 @@
         .footer-col a { color: var(--accent-copper); text-decoration: none; font-weight: 600; }
 
         .footer-bottom-bar {
-            max-width: 1220px;
+            max-width: 1250px;
             margin: 0 auto;
             padding-top: 1.5rem;
             border-top: 1px solid var(--border-color);
@@ -1092,7 +1096,7 @@
             .skills-grid-3cols { grid-template-columns: repeat(2, 1fr); }
             .cta-banner-box, .footer-grid { grid-template-columns: 1fr; }
             .cta-divider { display: none; }
-            .cta-right, .cta-btn-row-single { justify-content: flex-start; }
+            .cta-right, .cta-btn-row-single { justify-content: flex-start; flex-wrap: wrap; }
         }
 
         @media (max-width: 768px) {
@@ -1960,7 +1964,6 @@
                 if (bottomPrev) bottomPrev.classList.add('visible-mobile-ctrl');
                 if (bottomNext) bottomNext.classList.add('visible-mobile-ctrl');
             } else {
-                // En PC: 2 tarjetas con gap de 2rem (32px) -> cada paso avanza calc(50% + 1rem)
                 track.style.transform = `translateX(calc(-${teamSlideIndex * 50}% - ${teamSlideIndex * 1}rem))`;
                 if (sidePrev) sidePrev.style.display = 'flex';
                 if (sideNext) sideNext.style.display = 'flex';

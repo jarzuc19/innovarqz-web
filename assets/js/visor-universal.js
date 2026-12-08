@@ -1,7 +1,7 @@
 /**
  * VisorUniversal - Módulo unificado de visualización de imágenes, videos, galerías y documentos PDF
  * InnovArqZ Soluciones Integrales S.A.S.
- * Soporta Zoom con botones, rueda del mouse, doble toque/clic y pellizco con dos dedos (Pinch-to-Zoom).
+ * En móvil (<= 768px), los videos se abren en el reproductor nativo externo para máxima fluidez.
  */
 const VisorUniversal = (() => {
     let overlayEl = null;
@@ -161,7 +161,6 @@ const VisorUniversal = (() => {
                 touchStartX = e.touches[0].clientX;
                 touchStartY = e.touches[0].clientY;
 
-                // Detectar doble toque rápido en móvil/tablet
                 const now = Date.now();
                 if (currentMode !== 'video' && (now - lastTapTime) < 280) {
                     if (scale > 1) resetearZoom();
@@ -303,19 +302,16 @@ const VisorUniversal = (() => {
         return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.toLowerCase().includes('video');
     }
 
-    function renderVideoElement(url) {
+    function isMobileViewport() {
+        return window.innerWidth <= 768;
+    }
+
+    function getNativeVideoExternalUrl(url) {
         const driveId = getDriveFileId(url);
         if (driveId) {
-            // Intentar primero reproducción nativa HTML5 compacta (sin botones gigantes de Drive) y caer al iframe si falla
-            const directStream = `https://drive.google.com/uc?export=download&id=${driveId}`;
-            const previewUrl = `https://drive.google.com/file/d/${driveId}/preview`;
-            return `
-                <video src="${directStream}" class="vu-video" controls autoplay playsinline
-                    onerror="this.outerHTML='<iframe src=\\'${previewUrl}\\' class=\\'vu-video-iframe\\' allow=\\'autoplay; fullscreen\\' allowfullscreen></iframe>'">
-                </video>
-            `;
+            return `https://drive.google.com/file/d/${driveId}/view`;
         }
-        return `<video src="${url}" class="vu-video" controls autoplay playsinline></video>`;
+        return url.replace(/[?&]type=video/g, '');
     }
 
     function renderCurrentMedia() {
@@ -332,7 +328,14 @@ const VisorUniversal = (() => {
         if (isVideo(item.url)) {
             currentMode = 'video';
             setZoomToolbarVisible(false);
-            wrapperEl.innerHTML = renderVideoElement(item.url);
+
+            const driveId = getDriveFileId(item.url);
+            if (driveId) {
+                const previewUrl = `https://drive.google.com/file/d/${driveId}/preview`;
+                wrapperEl.innerHTML = `<iframe src="${previewUrl}" class="vu-video-iframe" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+            } else {
+                wrapperEl.innerHTML = `<video src="${item.url}" class="vu-video" controls autoplay playsinline></video>`;
+            }
         } else {
             currentMode = 'gallery';
             setZoomToolbarVisible(true);
@@ -342,16 +345,34 @@ const VisorUniversal = (() => {
 
     function navegar(delta) {
         if (currentMode === 'pdf' || currentItems.length <= 1) return;
-        currentIndex = (currentIndex + delta + currentItems.length) % currentItems.length;
+        const nextIndex = (currentIndex + delta + currentItems.length) % currentItems.length;
+        const nextItem = currentItems[nextIndex];
+
+        // Si en móvil el siguiente elemento es video, abrir directamente en el reproductor nativo externo
+        if (isMobileViewport() && nextItem && isVideo(nextItem.url)) {
+            window.open(getNativeVideoExternalUrl(nextItem.url), '_blank', 'noopener');
+            return;
+        }
+
+        currentIndex = nextIndex;
         renderCurrentMedia();
     }
 
     function abrirGaleria(items, startIndex = 0) {
         if (!Array.isArray(items) || items.length === 0) return;
-        ensureDOM();
+        const normalized = items.map((entry, idx) => normalizeItem(entry, idx));
+        const safeIdx = Math.max(0, Math.min(startIndex, normalized.length - 1));
+        const targetItem = normalized[safeIdx];
 
-        currentItems = items.map((entry, idx) => normalizeItem(entry, idx));
-        currentIndex = Math.max(0, Math.min(startIndex, currentItems.length - 1));
+        // En móvil, abrir los videos directamente fuera del visor con el reproductor nativo de Google / dispositivo
+        if (isMobileViewport() && targetItem && isVideo(targetItem.url)) {
+            window.open(getNativeVideoExternalUrl(targetItem.url), '_blank', 'noopener');
+            return;
+        }
+
+        ensureDOM();
+        currentItems = normalized;
+        currentIndex = safeIdx;
 
         prevBtn.style.display = currentItems.length > 1 ? 'flex' : 'none';
         nextBtn.style.display = currentItems.length > 1 ? 'flex' : 'none';
@@ -369,7 +390,6 @@ const VisorUniversal = (() => {
         currentItems = [];
         resetearZoom();
 
-        // Habilitar barra de zoom (+ / - / 100%) y pellizco con 2 dedos también en PDF
         setZoomToolbarVisible(true);
         prevBtn.style.display = 'none';
         nextBtn.style.display = 'none';
@@ -402,4 +422,4 @@ const VisorUniversal = (() => {
         cerrar
     };
 })();
-        
+                                 

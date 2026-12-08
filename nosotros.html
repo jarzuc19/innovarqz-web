@@ -1094,6 +1094,7 @@
             display: flex;
             align-items: flex-end;
             padding: 0.75rem;
+            text-decoration: none;
             transition: transform 0.25s, border-color 0.25s;
         }
 
@@ -2221,11 +2222,6 @@
             return { url: '', descripcion: '' };
         }
 
-        function isVideoResource(url) {
-            if (typeof url !== 'string') return false;
-            return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.toLowerCase().includes('video');
-        }
-
         function getDriveId(url) {
             if (!url || typeof url !== 'string') return null;
             const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
@@ -2238,7 +2234,6 @@
 
             returnToMemberIdx = (typeof memberIdx === 'number') ? memberIdx : null;
 
-            // Ocultar temporalmente el modal de perfil sin restaurar scroll todavía
             const perfilModal = document.getElementById('modal-perfil-dinamico');
             if (perfilModal) perfilModal.classList.remove('active');
 
@@ -2265,14 +2260,31 @@
             const grid = document.getElementById('npGalleryGrid');
             grid.innerHTML = '';
             const activeGallery = proj.galleryUrls || [];
+            const isTouch = VisorUniversal.isTouchOrMobileDevice();
 
             if (activeGallery.length > 0) {
                 gallerySection.style.display = 'block';
                 activeGallery.forEach((rawEntry, idx) => {
                     const { url, descripcion } = normalizeGalleryEntry(rawEntry);
+                    const isVid = VisorUniversal.isVideo(url);
+
+                    if (isVid && isTouch) {
+                        const linkItem = document.createElement('a');
+                        linkItem.className = 'gallery-item';
+                        linkItem.href = VisorUniversal.getVideoExternalUrl(url);
+                        linkItem.target = '_blank';
+                        linkItem.rel = 'noopener';
+                        const driveId = getDriveId(url);
+                        if (driveId) linkItem.style.backgroundImage = `url('https://lh3.googleusercontent.com/d/${driveId}')`;
+                        const caption = descripcion || `Video ${idx + 1}`;
+                        linkItem.innerHTML = `<span class="gallery-badge"><i data-lucide="play-circle" style="width:13px;height:13px;flex-shrink:0;color:var(--accent-copper);"></i> <span>${caption} ↗</span></span>`;
+                        linkItem.onclick = (e) => e.stopPropagation();
+                        grid.appendChild(linkItem);
+                        return;
+                    }
+
                     const item = document.createElement('div');
                     item.className = 'gallery-item';
-                    const isVid = isVideoResource(url);
 
                     if (isVid) {
                         const driveId = getDriveId(url);
@@ -2413,9 +2425,7 @@
                 m.classList.remove('active');
                 if (activeModalId === modalId) activeModalId = null;
 
-                // Si se cierra el proyecto integrado y venía de un perfil de profesional, reabrir el perfil
                 if (modalId === 'modal-proyecto-nosotros' && returnToMemberIdx !== null) {
-                    const idxToRestore = returnToMemberIdx;
                     returnToMemberIdx = null;
                     const perfilModal = document.getElementById('modal-perfil-dinamico');
                     if (perfilModal) {

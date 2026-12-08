@@ -1,22 +1,20 @@
 /**
- * VisorUniversal - Módulo unificado de visualización de imágenes, galerías y documentos PDF
+ * VisorUniversal - Módulo unificado de visualización de imágenes, videos, galerías y documentos PDF
  * InnovArqZ Soluciones Integrales S.A.S.
- * Compatible con visor-universal.css (Zoom, Pan, Flechas Circulares y Descripciones por Entregable)
+ * Soporta Zoom con botones, rueda del mouse, doble toque/clic y pellizco con dos dedos (Pinch-to-Zoom).
  */
 const VisorUniversal = (() => {
     let overlayEl = null;
     let stageEl = null;
     let wrapperEl = null;
-    let pdfScrollEl = null;
     let captionEl = null;
     let zoomBadgeEl = null;
     let prevBtn = null;
     let nextBtn = null;
-    let zoomControls = [];
 
     let currentItems = [];
     let currentIndex = 0;
-    let isGalleryMode = false;
+    let currentMode = 'gallery'; // 'gallery' | 'video' | 'pdf'
 
     // Estado de Zoom y Arrastre (Pan)
     let scale = 1;
@@ -26,6 +24,12 @@ const VisorUniversal = (() => {
     let dragStartX = 0;
     let dragStartY = 0;
 
+    // Estado Pinch-to-Zoom (2 dedos)
+    let isPinching = false;
+    let initialPinchDist = 0;
+    let initialPinchScale = 1;
+    let lastTapTime = 0;
+
     function ensureDOM() {
         if (overlayEl) return;
 
@@ -34,15 +38,15 @@ const VisorUniversal = (() => {
         overlayEl.className = 'vu-overlay';
         overlayEl.innerHTML = `
             <div class="vu-toolbar" id="vuToolbar">
-                <button type="button" class="vu-tool-btn vu-zoom-ctrl" id="vuZoomOutBtn" title="Alejar (-)" aria-label="Alejar">
+                <button type="button" class="vu-tool-btn" id="vuZoomOutBtn" title="Alejar (-)" aria-label="Alejar">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
                 </button>
-                <span class="vu-zoom-badge vu-zoom-ctrl" id="vuZoomBadge">100%</span>
-                <button type="button" class="vu-tool-btn vu-zoom-ctrl" id="vuZoomInBtn" title="Acercar (+)" aria-label="Acercar">
+                <span class="vu-zoom-badge" id="vuZoomBadge">100%</span>
+                <button type="button" class="vu-tool-btn" id="vuZoomInBtn" title="Acercar (+)" aria-label="Acercar">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
                 </button>
-                <div class="vu-divider vu-zoom-ctrl"></div>
-                <button type="button" class="vu-tool-btn vu-zoom-ctrl" id="vuResetZoomBtn" title="Ajustar a pantalla (100%)" aria-label="Restablecer zoom">
+                <div class="vu-divider"></div>
+                <button type="button" class="vu-tool-btn" id="vuResetZoomBtn" title="Ajustar a pantalla (100%)" aria-label="Restablecer zoom">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                 </button>
             </div>
@@ -57,7 +61,6 @@ const VisorUniversal = (() => {
 
             <div class="vu-stage" id="vuStage">
                 <div class="vu-media-wrapper" id="vuMediaWrapper"></div>
-                <div class="vu-pdf-scroll-area" id="vuPdfScrollArea"></div>
             </div>
 
             <button type="button" class="vu-arrow vu-next" id="vuNextBtn" title="Siguiente (→)" aria-label="Siguiente">
@@ -71,12 +74,10 @@ const VisorUniversal = (() => {
 
         stageEl = document.getElementById('vuStage');
         wrapperEl = document.getElementById('vuMediaWrapper');
-        pdfScrollEl = document.getElementById('vuPdfScrollArea');
         captionEl = document.getElementById('vuCaption');
         zoomBadgeEl = document.getElementById('vuZoomBadge');
         prevBtn = document.getElementById('vuPrevBtn');
         nextBtn = document.getElementById('vuNextBtn');
-        zoomControls = Array.from(overlayEl.querySelectorAll('.vu-zoom-ctrl'));
 
         document.getElementById('vuCloseBtn').addEventListener('click', cerrar);
         document.getElementById('vuZoomInBtn').addEventListener('click', (e) => { e.stopPropagation(); ajustarZoom(0.35); });
@@ -86,21 +87,21 @@ const VisorUniversal = (() => {
         prevBtn.addEventListener('click', (e) => { e.stopPropagation(); navegar(-1); });
         nextBtn.addEventListener('click', (e) => { e.stopPropagation(); navegar(1); });
 
-        // Cerrar al hacer clic fuera de la imagen / controles
         stageEl.addEventListener('click', (e) => {
             if (e.target === stageEl) cerrar();
         });
 
-        // Zoom con rueda del mouse en escritorio
+        // Zoom con rueda del mouse en escritorio (imágenes y PDF)
         stageEl.addEventListener('wheel', (e) => {
-            if (!overlayEl.classList.contains('active') || !isGalleryMode) return;
+            if (!overlayEl.classList.contains('active') || currentMode === 'video') return;
             e.preventDefault();
             const delta = e.deltaY < 0 ? 0.25 : -0.25;
             ajustarZoom(delta);
         }, { passive: false });
 
-        // Doble clic para alternar zoom rápido (100% <-> 200%)
+        // Doble clic en PC para alternar zoom (100% <-> 200%)
         wrapperEl.addEventListener('dblclick', (e) => {
+            if (currentMode === 'video') return;
             e.stopPropagation();
             if (scale > 1) {
                 resetearZoom();
@@ -112,9 +113,10 @@ const VisorUniversal = (() => {
 
         // Arrastre (Pan) con Mouse cuando hay zoom
         wrapperEl.addEventListener('mousedown', (e) => {
-            if (scale <= 1) return;
+            if (scale <= 1 || currentMode === 'video') return;
             e.preventDefault();
             isDragging = true;
+            wrapperEl.classList.add('is-dragging');
             dragStartX = e.clientX - translateX;
             dragStartY = e.clientY - translateY;
         });
@@ -127,49 +129,114 @@ const VisorUniversal = (() => {
         });
 
         window.addEventListener('mouseup', () => {
-            isDragging = false;
+            if (isDragging) {
+                isDragging = false;
+                if (wrapperEl) wrapperEl.classList.remove('is-dragging');
+            }
         });
 
-        // Soporte táctil en móvil (arrastre con zoom + swipe entre imágenes sin zoom)
+        // Gestos táctiles en móvil/tablet: Pinch-to-Zoom (2 dedos), Pan (1 dedo con zoom), Swipe (1 dedo sin zoom) y Doble Toque
         let touchStartX = 0;
         let touchStartY = 0;
 
-        wrapperEl.addEventListener('touchstart', (e) => {
-            if (e.touches.length !== 1) return;
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
-            if (scale > 1) {
-                isDragging = true;
-                dragStartX = touchStartX - translateX;
-                dragStartY = touchStartY - translateY;
+        function getTouchDistance(touches) {
+            const dx = touches[0].clientX - touches[1].clientX;
+            const dy = touches[0].clientY - touches[1].clientY;
+            return Math.hypot(dx, dy);
+        }
+
+        stageEl.addEventListener('touchstart', (e) => {
+            if (!overlayEl.classList.contains('active')) return;
+
+            if (e.touches.length === 2 && currentMode !== 'video') {
+                isPinching = true;
+                isDragging = false;
+                wrapperEl.classList.add('is-dragging');
+                initialPinchDist = getTouchDistance(e.touches);
+                initialPinchScale = scale;
+                return;
+            }
+
+            if (e.touches.length === 1) {
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+
+                // Detectar doble toque rápido en móvil/tablet
+                const now = Date.now();
+                if (currentMode !== 'video' && (now - lastTapTime) < 280) {
+                    if (scale > 1) resetearZoom();
+                    else {
+                        scale = 2;
+                        aplicarTransformacion();
+                    }
+                    lastTapTime = 0;
+                    return;
+                }
+                lastTapTime = now;
+
+                if (scale > 1 && currentMode !== 'video') {
+                    isDragging = true;
+                    wrapperEl.classList.add('is-dragging');
+                    dragStartX = touchStartX - translateX;
+                    dragStartY = touchStartY - translateY;
+                }
             }
         }, { passive: true });
 
-        wrapperEl.addEventListener('touchmove', (e) => {
-            if (!isDragging || scale <= 1 || e.touches.length !== 1) return;
-            translateX = e.touches[0].clientX - dragStartX;
-            translateY = e.touches[0].clientY - dragStartY;
-            aplicarTransformacion();
-        }, { passive: true });
+        stageEl.addEventListener('touchmove', (e) => {
+            if (!overlayEl.classList.contains('active')) return;
 
-        wrapperEl.addEventListener('touchend', (e) => {
-            if (scale <= 1 && isGalleryMode && e.changedTouches.length === 1) {
+            if (isPinching && e.touches.length === 2 && currentMode !== 'video') {
+                e.preventDefault();
+                const currentDist = getTouchDistance(e.touches);
+                if (initialPinchDist > 0) {
+                    const nextScale = initialPinchScale * (currentDist / initialPinchDist);
+                    scale = Math.min(4, Math.max(1, Number(nextScale.toFixed(2))));
+                    if (scale === 1) {
+                        translateX = 0;
+                        translateY = 0;
+                    }
+                    aplicarTransformacion();
+                }
+                return;
+            }
+
+            if (isDragging && scale > 1 && e.touches.length === 1 && currentMode !== 'video') {
+                e.preventDefault();
+                translateX = e.touches[0].clientX - dragStartX;
+                translateY = e.touches[0].clientY - dragStartY;
+                aplicarTransformacion();
+            }
+        }, { passive: false });
+
+        stageEl.addEventListener('touchend', (e) => {
+            if (isPinching && e.touches.length < 2) {
+                isPinching = false;
+                wrapperEl.classList.remove('is-dragging');
+                return;
+            }
+
+            if (scale <= 1 && currentMode !== 'pdf' && e.changedTouches.length === 1) {
                 const diffX = touchStartX - e.changedTouches[0].clientX;
                 const diffY = touchStartY - e.changedTouches[0].clientY;
                 if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
                     navegar(diffX > 0 ? 1 : -1);
                 }
             }
+
             isDragging = false;
+            wrapperEl.classList.remove('is-dragging');
         }, { passive: true });
 
         // Atajos de teclado
         window.addEventListener('keydown', (e) => {
             if (!overlayEl || !overlayEl.classList.contains('active')) return;
             if (e.key === 'Escape') cerrar();
-            if (isGalleryMode) {
+            if (currentItems.length > 1 && currentMode !== 'pdf') {
                 if (e.key === 'ArrowLeft') navegar(-1);
                 if (e.key === 'ArrowRight') navegar(1);
+            }
+            if (currentMode !== 'video') {
                 if (e.key === '+' || e.key === '=') ajustarZoom(0.35);
                 if (e.key === '-') ajustarZoom(-0.35);
                 if (e.key === '0') resetearZoom();
@@ -210,9 +277,6 @@ const VisorUniversal = (() => {
     function setZoomToolbarVisible(visible) {
         const toolbar = document.getElementById('vuToolbar');
         if (toolbar) toolbar.style.display = visible ? 'flex' : 'none';
-        zoomControls.forEach(el => {
-            el.style.display = visible ? '' : 'none';
-        });
     }
 
     function normalizeItem(entry, idx) {
@@ -228,9 +292,30 @@ const VisorUniversal = (() => {
         return { url: '', descripcion: '' };
     }
 
+    function getDriveFileId(url) {
+        if (!url || typeof url !== 'string') return null;
+        const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        return match ? match[1] : null;
+    }
+
     function isVideo(url) {
         if (typeof url !== 'string') return false;
         return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('type=video') || url.includes('/preview') || url.toLowerCase().includes('video');
+    }
+
+    function renderVideoElement(url) {
+        const driveId = getDriveFileId(url);
+        if (driveId) {
+            // Intentar primero reproducción nativa HTML5 compacta (sin botones gigantes de Drive) y caer al iframe si falla
+            const directStream = `https://drive.google.com/uc?export=download&id=${driveId}`;
+            const previewUrl = `https://drive.google.com/file/d/${driveId}/preview`;
+            return `
+                <video src="${directStream}" class="vu-video" controls autoplay playsinline
+                    onerror="this.outerHTML='<iframe src=\\'${previewUrl}\\' class=\\'vu-video-iframe\\' allow=\\'autoplay; fullscreen\\' allowfullscreen></iframe>'">
+                </video>
+            `;
+        }
+        return `<video src="${url}" class="vu-video" controls autoplay playsinline></video>`;
     }
 
     function renderCurrentMedia() {
@@ -244,25 +329,19 @@ const VisorUniversal = (() => {
             ? `${currentIndex + 1} / ${currentItems.length} • ${desc}`
             : desc;
 
-        pdfScrollEl.style.display = 'none';
-        pdfScrollEl.innerHTML = '';
-        wrapperEl.style.display = 'flex';
-
         if (isVideo(item.url)) {
+            currentMode = 'video';
             setZoomToolbarVisible(false);
-            if (item.url.includes('drive.google.com')) {
-                wrapperEl.innerHTML = `<iframe src="${item.url}" class="vu-iframe" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-            } else {
-                wrapperEl.innerHTML = `<video src="${item.url}" class="vu-video" controls autoplay playsinline></video>`;
-            }
+            wrapperEl.innerHTML = renderVideoElement(item.url);
         } else {
+            currentMode = 'gallery';
             setZoomToolbarVisible(true);
             wrapperEl.innerHTML = `<img src="${item.url}" alt="${desc}" class="vu-img">`;
         }
     }
 
     function navegar(delta) {
-        if (!isGalleryMode || currentItems.length <= 1) return;
+        if (currentMode === 'pdf' || currentItems.length <= 1) return;
         currentIndex = (currentIndex + delta + currentItems.length) % currentItems.length;
         renderCurrentMedia();
     }
@@ -273,7 +352,6 @@ const VisorUniversal = (() => {
 
         currentItems = items.map((entry, idx) => normalizeItem(entry, idx));
         currentIndex = Math.max(0, Math.min(startIndex, currentItems.length - 1));
-        isGalleryMode = true;
 
         prevBtn.style.display = currentItems.length > 1 ? 'flex' : 'none';
         nextBtn.style.display = currentItems.length > 1 ? 'flex' : 'none';
@@ -287,18 +365,20 @@ const VisorUniversal = (() => {
 
     function abrirPDF(url, titulo = 'Documento Oficial') {
         ensureDOM();
-        isGalleryMode = false;
+        currentMode = 'pdf';
         currentItems = [];
         resetearZoom();
 
-        setZoomToolbarVisible(false);
+        // Habilitar barra de zoom (+ / - / 100%) y pellizco con 2 dedos también en PDF
+        setZoomToolbarVisible(true);
         prevBtn.style.display = 'none';
         nextBtn.style.display = 'none';
 
-        pdfScrollEl.style.display = 'none';
-        pdfScrollEl.innerHTML = '';
-        wrapperEl.style.display = 'flex';
-        wrapperEl.innerHTML = `<iframe src="${url}" class="vu-iframe" allowfullscreen></iframe>`;
+        wrapperEl.innerHTML = `
+            <div class="vu-pdf-frame-box">
+                <iframe src="${url}" class="vu-pdf-iframe" allowfullscreen></iframe>
+            </div>
+        `;
 
         captionEl.textContent = titulo;
         captionEl.style.display = 'block';
@@ -312,7 +392,6 @@ const VisorUniversal = (() => {
         if (!overlayEl || !overlayEl.classList.contains('active')) return;
         overlayEl.classList.remove('active');
         wrapperEl.innerHTML = '';
-        pdfScrollEl.innerHTML = '';
         resetearZoom();
         document.body.style.overflow = 'auto';
     }
@@ -323,3 +402,4 @@ const VisorUniversal = (() => {
         cerrar
     };
 })();
+        

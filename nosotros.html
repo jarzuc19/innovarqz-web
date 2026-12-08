@@ -564,16 +564,65 @@
             gap: 0.45rem;
         }
 
-        /* 6. EQUIPO INTEGRAL COMPLETO */
-        .team-full-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 2rem;
-            max-width: 1040px;
+        /* 6. EQUIPO INTEGRAL CARRUSEL RESPONSIVO (2 EN PC / 1 EN MÓVIL + CONTADOR) */
+        .team-carousel-shell {
+            max-width: 1060px;
             margin: 0 auto;
+            position: relative;
+        }
+
+        .team-carousel-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 1.15rem;
+        }
+
+        .team-side-arrow {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px var(--shadow-color);
+            transition: all 0.25s ease;
+        }
+
+        .team-side-arrow:hover {
+            background-color: var(--accent-copper);
+            border-color: var(--accent-copper);
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+
+        .team-carousel-viewport {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            padding: 0.35rem 0;
+        }
+
+        .team-carousel-track {
+            display: flex;
+            gap: 2rem;
+            transition: transform 0.52s cubic-bezier(0.25, 1, 0.5, 1);
+            width: 100%;
+        }
+
+        .team-carousel-track.centered-static {
+            justify-content: center;
         }
 
         .team-member-card {
+            flex: 0 0 calc((100% - 2rem) / 2);
+            max-width: 460px;
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
             backdrop-filter: blur(12px);
@@ -658,6 +707,48 @@
             padding: 0.18rem 0.55rem;
             border-radius: 4px;
             font-weight: 700;
+        }
+
+        .team-carousel-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.15rem;
+            margin-top: 1.65rem;
+        }
+
+        .team-bottom-arrow {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(8px);
+            color: var(--text-main);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .team-bottom-arrow:hover {
+            background-color: var(--accent-copper);
+            border-color: var(--accent-copper);
+            color: #ffffff;
+        }
+
+        .team-counter-pill {
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--accent-copper);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
         }
 
         /* 7. RESPALDO NORMATIVO, CERTIFICACIONES Y COMPETENCIAS TÉCNICAS */
@@ -1015,6 +1106,13 @@
             .h-timeline-endpoint { font-size: 0.72rem; padding: 0.32rem 0.65rem; }
             .h-milestone-node { width: 195px; padding: 0 0.75rem; }
             .share-card-preview { flex-direction: column; text-align: center; }
+
+            /* Carrusel de Equipo en Móvil: 1 tarjeta + flechas abajo */
+            .team-side-arrow { display: none !important; }
+            .team-carousel-track { gap: 0; }
+            .team-carousel-track.centered-static { justify-content: flex-start; }
+            .team-member-card { flex: 0 0 100%; max-width: 100%; }
+            .team-bottom-arrow.visible-mobile-ctrl { display: inline-flex; }
         }
 
         @media (max-width: 480px) {
@@ -1068,8 +1166,15 @@
         </div>
     </header>
 
-    <!-- CAJÓN DE NAVEGACIÓN MÓVIL -->
+    <!-- BACKDROP Y CAJÓN DE NAVEGACIÓN MÓVIL CON CIERRE -->
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop" onclick="closeMobileMenu()"></div>
     <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-brand">Innov<span>ArqZ</span></div>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileMenu()" aria-label="Cerrar Menú">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
         <a href="index.html" onclick="closeMobileMenu()">
             <span>Sitio Principal</span>
             <i data-lucide="arrow-left" style="width: 17px; height: 17px;"></i>
@@ -1230,7 +1335,7 @@
         </div>
     </section>
 
-    <!-- 6. EQUIPO INTEGRAL COMPLETO -->
+    <!-- 6. EQUIPO INTEGRAL (CARRUSEL 2 EN PC / 1 EN MÓVIL + CONTADOR) -->
     <section class="page-section">
         <div class="section-heading">
             <div class="section-kicker"><i data-lucide="users" style="width: 14px; height: 14px;"></i> Liderazgo Técnico</div>
@@ -1238,7 +1343,33 @@
             <p>Profesionales al frente del desarrollo digital, estructuración normativa, consultoría BIM/CIM e interventoría técnica.</p>
         </div>
 
-        <div class="team-full-grid" id="teamFullGrid"></div>
+        <div class="team-carousel-shell" id="teamCarouselShell" onmouseenter="pausarAutoplayEquipo()" onmouseleave="iniciarAutoplayEquipo()">
+            <div class="team-carousel-stage">
+                <button type="button" class="team-side-arrow" id="teamSidePrev" onclick="moverEquipo(-1)" aria-label="Anterior especialista" style="display: none;">
+                    <i data-lucide="chevron-left" style="width: 20px; height: 20px;"></i>
+                </button>
+
+                <div class="team-carousel-viewport" id="teamCarouselViewport">
+                    <div class="team-carousel-track" id="teamFullGrid"></div>
+                </div>
+
+                <button type="button" class="team-side-arrow" id="teamSideNext" onclick="moverEquipo(1)" aria-label="Siguiente especialista" style="display: none;">
+                    <i data-lucide="chevron-right" style="width: 20px; height: 20px;"></i>
+                </button>
+            </div>
+
+            <div class="team-carousel-footer" id="teamCarouselFooter" style="display: none;">
+                <button type="button" class="team-bottom-arrow" id="teamBottomPrev" onclick="moverEquipo(-1)" aria-label="Anterior especialista">
+                    <i data-lucide="chevron-left" style="width: 18px; height: 18px;"></i>
+                </button>
+
+                <span class="team-counter-pill" id="teamCounterLabel">01 / 02</span>
+
+                <button type="button" class="team-bottom-arrow" id="teamBottomNext" onclick="moverEquipo(1)" aria-label="Siguiente especialista">
+                    <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i>
+                </button>
+            </div>
+        </div>
     </section>
 
     <!-- 7. RESPALDO NORMATIVO, CERTIFICACIONES Y COMPETENCIAS TÉCNICAS -->
@@ -1513,6 +1644,10 @@
         let timelineAnimId = null;
         let isTimelinePaused = false;
 
+        // Estado carrusel Equipo Integral
+        let teamSlideIndex = 0;
+        let teamAutoplayTimer = null;
+
         const hitosDefault = [
             {
                 id: "hito-2024-estructuracion",
@@ -1577,16 +1712,28 @@
             initKpiObserver();
             initSkillsObserver();
             initFabObserver();
+            setupTeamSwipe();
+
+            window.addEventListener('resize', () => {
+                actualizarCarruselEquipo(false);
+            });
         });
 
         function toggleMobileMenu() {
             const drawer = document.getElementById('mobileNavDrawer');
-            if (drawer) drawer.classList.toggle('active');
+            const backdrop = document.getElementById('mobileNavBackdrop');
+            if (drawer) {
+                const willOpen = !drawer.classList.contains('active');
+                drawer.classList.toggle('active', willOpen);
+                if (backdrop) backdrop.classList.toggle('active', willOpen);
+            }
         }
 
         function closeMobileMenu() {
             const drawer = document.getElementById('mobileNavDrawer');
+            const backdrop = document.getElementById('mobileNavBackdrop');
             if (drawer) drawer.classList.remove('active');
+            if (backdrop) backdrop.classList.remove('active');
         }
 
         function updateTimelineEndpoints() {
@@ -1725,6 +1872,11 @@
             renderTeamFullGrid();
         }
 
+        /* ================= CARRUSEL INTELIGENTE EQUIPO INTEGRAL ================= */
+        function getTeamVisibleCount() {
+            return window.innerWidth <= 768 ? 1 : 2;
+        }
+
         function renderTeamFullGrid() {
             const grid = document.getElementById('teamFullGrid');
             if (!grid) return;
@@ -1759,6 +1911,122 @@
             }).join('');
 
             if (window.lucide) lucide.createIcons();
+            teamSlideIndex = 0;
+            actualizarCarruselEquipo(true);
+        }
+
+        function actualizarCarruselEquipo(restartAutoplay = false) {
+            const track = document.getElementById('teamFullGrid');
+            const sidePrev = document.getElementById('teamSidePrev');
+            const sideNext = document.getElementById('teamSideNext');
+            const footer = document.getElementById('teamCarouselFooter');
+            const bottomPrev = document.getElementById('teamBottomPrev');
+            const bottomNext = document.getElementById('teamBottomNext');
+            const counterLbl = document.getElementById('teamCounterLabel');
+
+            if (!track || !personalGlobal.length) return;
+
+            const total = personalGlobal.length;
+            const visibleCount = getTeamVisibleCount();
+            const isMobile = visibleCount === 1;
+            const needsCarousel = total > visibleCount;
+            const maxIndex = Math.max(0, total - visibleCount);
+
+            if (teamSlideIndex > maxIndex) teamSlideIndex = 0;
+            if (teamSlideIndex < 0) teamSlideIndex = maxIndex;
+
+            if (!needsCarousel) {
+                track.classList.add('centered-static');
+                track.style.transform = 'translateX(0)';
+                if (sidePrev) sidePrev.style.display = 'none';
+                if (sideNext) sideNext.style.display = 'none';
+                if (footer) footer.style.display = total > 1 ? 'flex' : 'none';
+                if (bottomPrev) bottomPrev.classList.remove('visible-mobile-ctrl');
+                if (bottomNext) bottomNext.classList.remove('visible-mobile-ctrl');
+                if (counterLbl) {
+                    counterLbl.innerText = `${String(visibleCount > total ? total : visibleCount).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+                }
+                pausarAutoplayEquipo();
+                return;
+            }
+
+            track.classList.remove('centered-static');
+
+            if (isMobile) {
+                track.style.transform = `translateX(-${teamSlideIndex * 100}%)`;
+                if (sidePrev) sidePrev.style.display = 'none';
+                if (sideNext) sideNext.style.display = 'none';
+                if (footer) footer.style.display = 'flex';
+                if (bottomPrev) bottomPrev.classList.add('visible-mobile-ctrl');
+                if (bottomNext) bottomNext.classList.add('visible-mobile-ctrl');
+            } else {
+                // En PC: 2 tarjetas con gap de 2rem (32px) -> cada paso avanza calc(50% + 1rem)
+                track.style.transform = `translateX(calc(-${teamSlideIndex * 50}% - ${teamSlideIndex * 1}rem))`;
+                if (sidePrev) sidePrev.style.display = 'flex';
+                if (sideNext) sideNext.style.display = 'flex';
+                if (footer) footer.style.display = 'flex';
+                if (bottomPrev) bottomPrev.classList.remove('visible-mobile-ctrl');
+                if (bottomNext) bottomNext.classList.remove('visible-mobile-ctrl');
+            }
+
+            if (counterLbl) {
+                const currentDisplay = String(teamSlideIndex + 1).padStart(2, '0');
+                const totalDisplay = String(total).padStart(2, '0');
+                counterLbl.innerText = `${currentDisplay} / ${totalDisplay}`;
+            }
+
+            if (restartAutoplay) {
+                iniciarAutoplayEquipo();
+            }
+        }
+
+        function moverEquipo(delta) {
+            const total = personalGlobal.length;
+            const visibleCount = getTeamVisibleCount();
+            const maxIndex = Math.max(0, total - visibleCount);
+            if (maxIndex === 0) return;
+
+            teamSlideIndex += delta;
+            if (teamSlideIndex > maxIndex) teamSlideIndex = 0;
+            if (teamSlideIndex < 0) teamSlideIndex = maxIndex;
+
+            actualizarCarruselEquipo(false);
+        }
+
+        function iniciarAutoplayEquipo() {
+            const total = personalGlobal.length;
+            const visibleCount = getTeamVisibleCount();
+            if (total <= visibleCount) return;
+
+            if (!teamAutoplayTimer) {
+                teamAutoplayTimer = setInterval(() => {
+                    if (!activeModalId) moverEquipo(1);
+                }, 4800);
+            }
+        }
+
+        function pausarAutoplayEquipo() {
+            if (teamAutoplayTimer) {
+                clearInterval(teamAutoplayTimer);
+                teamAutoplayTimer = null;
+            }
+        }
+
+        function setupTeamSwipe() {
+            const viewport = document.getElementById('teamCarouselViewport');
+            if (!viewport) return;
+            let startX = 0;
+            viewport.addEventListener('touchstart', e => {
+                startX = e.touches[0].clientX;
+                pausarAutoplayEquipo();
+            }, { passive: true });
+            viewport.addEventListener('touchend', e => {
+                const diff = startX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 40) {
+                    moverEquipo(diff > 0 ? 1 : -1);
+                }
+                iniciarAutoplayEquipo();
+            }, { passive: true });
         }
 
         function openPerfilModal(idx) {
@@ -1935,6 +2203,7 @@
         }
 
         window.addEventListener('popstate', () => {
+            closeMobileMenu();
             const vuOverlay = document.getElementById('vu-universal-overlay');
             if (vuOverlay && vuOverlay.classList.contains('active')) {
                 VisorUniversal.cerrar();
@@ -1949,6 +2218,9 @@
         });
 
         window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+            }
             if (e.key === 'Escape' && activeModalId) {
                 closeModal(activeModalId);
             }

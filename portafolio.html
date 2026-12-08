@@ -663,4 +663,967 @@
             display: grid;
             grid-template-columns: 1.3fr 1fr 1fr;
             gap: 3rem;
-   
+            width: 100%;
+        }
+
+        .footer-col strong {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-col p { line-height: 1.6; }
+
+        .footer-col a {
+            color: var(--accent-copper);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-bottom-bar {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        /* 9. GALERÍA INTERNA DE MODAL */
+        .modal-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin: 1.25rem 0 1.75rem;
+        }
+
+        .gallery-item {
+            height: 200px;
+            background-color: var(--bg-dark);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 0.75rem;
+            text-decoration: none;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-copper);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15,23,42,0.1) 0%, rgba(15,23,42,0.85) 100%);
+            z-index: 1;
+        }
+
+        .gallery-badge {
+            position: relative;
+            z-index: 2;
+            background: var(--bg-card-solid);
+            border: 1px solid var(--border-color);
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            max-width: 100%;
+            line-height: 1.3;
+        }
+
+        /* Modal Compartir con QR */
+        .share-card-preview {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 1.25rem 0;
+            background-color: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .share-qr-box {
+            width: 112px;
+            height: 112px;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .share-qr-box img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .share-card-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .share-card-info h4 { font-size: 1.05rem; color: var(--text-main); margin-bottom: 0.3rem; }
+        .share-card-info p { font-size: 0.8rem; color: var(--text-muted); word-break: break-all; }
+
+        .copy-alert-box {
+            background-color: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* =========================================================
+           RESPONSIVE Y COMPACTACIÓN MÓVIL
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .category-counters-grid { gap: 1.35rem; }
+            .cat-counter-item { width: 125px; }
+            .projects-grid-3x3 { grid-template-columns: repeat(2, 1fr); }
+            .cta-banner-box { grid-template-columns: 1fr; gap: 1.5rem; }
+            .cta-divider { display: none; }
+            .cta-right { align-items: flex-start; }
+            .cta-btn-row-single { justify-content: flex-start; flex-wrap: wrap; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 0.75rem 4%; }
+            .brand-title { font-size: 1.35rem; }
+            .header-actions { gap: 0.6rem; }
+            .perspective-top-section { padding: 1.5rem 4% 0.5rem; }
+            .face-btn { padding: 0.55rem 1rem; font-size: 0.8rem; }
+            .category-counters-grid { gap: 1rem; }
+            .cat-counter-item { width: 105px; }
+            .cat-counter-circle { width: 66px; height: 66px; }
+            .cat-counter-number { font-size: 1.55rem; }
+            .cat-counter-label { font-size: 0.75rem; }
+            .projects-grid-3x3 { grid-template-columns: 1fr; }
+            .modal-gallery-grid { grid-template-columns: 1fr; }
+            .cta-banner-box { padding: 1.75rem 1.5rem; }
+            .cta-btn-row-single { flex-direction: column; width: 100%; }
+            .btn-cta-action { width: 100%; justify-content: center; }
+            .share-card-preview { flex-direction: column; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            header { padding: 0.65rem 3.5%; }
+            .brand-title { font-size: 1.22rem; }
+            .brand-subtitle { font-size: 0.55rem; letter-spacing: 1.2px; }
+            .theme-toggle-btn { width: 36px; height: 36px; }
+            .face-selector-pill { width: 100%; justify-content: space-between; }
+            .face-btn { padding: 0.5rem 0.65rem; font-size: 0.74rem; flex: 1; }
+            .cat-counter-item { width: 92px; }
+            .cat-counter-circle { width: 58px; height: 58px; }
+            .cat-counter-number { font-size: 1.35rem; }
+            .cat-counter-label { font-size: 0.7rem; }
+            .portfolio-main-area { padding: 0.5rem 3.5% 3.5rem; }
+            .search-pill-wrapper { padding: 0.45rem 1rem; }
+            .cta-banner-container { padding: 0 3.5%; }
+            .cta-left h3 { font-size: 1.5rem; }
+            .modal-content { padding: 1.75rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LIENZO VECTORIAL CONTINUO ÚNICO -->
+    <div class="unified-ambient-bg" aria-hidden="true"></div>
+
+    <!-- 1. ENCABEZADO OFICIAL CON NAVEGACIÓN MÓVIL UNIFICADA -->
+    <header>
+        <a href="index.html" class="brand-logo">
+            <div class="brand-title">Innov<span>ArqZ</span></div>
+            <div class="brand-subtitle">Soluciones Integrales</div>
+        </a>
+
+        <div class="header-actions">
+            <div class="desktop-nav-links">
+                <a href="index.html" class="btn-nav-link" title="Regresar a Inicio">
+                    <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+                    <span>Sitio Principal</span>
+                </a>
+
+                <a href="nosotros.html" class="btn-nav-link" title="Identidad Corporativa y Equipo">
+                    <i data-lucide="compass" style="width: 16px; height: 16px;"></i>
+                    <span>Nosotros</span>
+                </a>
+
+                <button type="button" class="btn-nav-link" onclick="openCvModal()" title="Consultar Hoja de Vida Completa">
+                    <i data-lucide="file-text" style="width: 16px; height: 16px; color: var(--accent-copper);"></i>
+                    <span>Hoja de Vida</span>
+                </button>
+            </div>
+
+            <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar Tema" aria-label="Cambiar Tema">
+                <i data-lucide="sun" id="themeIcon"></i>
+            </button>
+
+            <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menú de Navegación">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- BACKDROP Y CAJÓN DE NAVEGACIÓN MÓVIL CON CIERRE -->
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop" onclick="closeMobileMenu()"></div>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-brand">Innov<span>ArqZ</span></div>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileMenu()" aria-label="Cerrar Menú">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <a href="index.html" onclick="closeMobileMenu()">
+            <span>Sitio Principal</span>
+            <i data-lucide="arrow-left" style="width: 17px; height: 17px;"></i>
+        </a>
+        <a href="nosotros.html" onclick="closeMobileMenu()">
+            <span>Nosotros & Equipo</span>
+            <i data-lucide="compass" style="width: 17px; height: 17px;"></i>
+        </a>
+        <button type="button" class="drawer-action-link" onclick="closeMobileMenu(); openCvModal();">
+            <span>Hoja de Vida Oficial</span>
+            <i data-lucide="file-text" style="width: 17px; height: 17px; color: var(--accent-copper);"></i>
+        </button>
+    </div>
+
+    <!-- 2. PÍLDORAS SUPERIORES DE PERSPECTIVA -->
+    <section class="perspective-top-section">
+        <div class="face-selector-container">
+            <div class="face-selector-pill">
+                <button type="button" class="face-btn active" id="btnFaceIndep" onclick="switchPerspective('indep')">
+                    <i data-lucide="user" style="width: 15px; height: 15px;"></i>
+                    <span>Arq. James Zúñiga</span>
+                </button>
+                <button type="button" class="face-btn" id="btnFaceCorp" onclick="switchPerspective('corp')">
+                    <i data-lucide="building-2" style="width: 15px; height: 15px;"></i>
+                    <span>Firma Empresarial</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 5 CONTADORES CIRCULARES (TODOS + 4 CATEGORÍAS) -->
+    <section class="category-counters-section">
+        <div class="category-counters-grid">
+            <div class="cat-counter-item active-cat-counter" id="counter-cat-all" onclick="selectCategoryFromCounter('all')">
+                <div class="cat-counter-circle">
+                    <span class="cat-counter-number" id="count-all">0</span>
+                </div>
+                <div class="cat-counter-label">Todos</div>
+            </div>
+
+            <div class="cat-counter-item" id="counter-cat-bim" onclick="selectCategoryFromCounter('bim')">
+                <div class="cat-counter-circle">
+                    <span class="cat-counter-number" id="count-bim">0</span>
+                </div>
+                <div class="cat-counter-label">Diseño & BIM</div>
+            </div>
+
+            <div class="cat-counter-item" id="counter-cat-obra" onclick="selectCategoryFromCounter('obra')">
+                <div class="cat-counter-circle">
+                    <span class="cat-counter-number" id="count-obra">0</span>
+                </div>
+                <div class="cat-counter-label">Infraestructura & Obra</div>
+            </div>
+
+            <div class="cat-counter-item" id="counter-cat-interventoria" onclick="selectCategoryFromCounter('interventoria')">
+                <div class="cat-counter-circle">
+                    <span class="cat-counter-number" id="count-interventoria">0</span>
+                </div>
+                <div class="cat-counter-label">Interventoría</div>
+            </div>
+
+            <div class="cat-counter-item" id="counter-cat-cim" onclick="selectCategoryFromCounter('cim')">
+                <div class="cat-counter-circle">
+                    <span class="cat-counter-number" id="count-cim">0</span>
+                </div>
+                <div class="cat-counter-label">Planificación Urbana (CIM)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ÁREA PRINCIPAL DEL PORTAFOLIO (RETÍCULA 3x3 + PAGINACIÓN) -->
+    <main class="portfolio-main-area">
+        <div style="display: flex; justify-content: center; margin-bottom: 1.5rem; width: 100%;">
+            <div class="search-pill-wrapper" style="max-width: 620px; width: 100%;">
+                <i data-lucide="search" style="width: 18px; height: 18px; color: var(--accent-copper);"></i>
+                <input type="text" id="filterSearchInput" placeholder="Buscar por proyecto, alcance, software o norma..." oninput="handleSearchInput()">
+            </div>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-track-line"></div>
+            <div class="timeline-wrapper">
+                <div class="timeline-fixed-node">
+                    <div class="time-node active" id="yearNodeAll" onclick="filterYear('all', this)">
+                        <span class="node-dot"></span><span>Todos</span>
+                    </div>
+                </div>
+
+                <button class="timeline-nav-btn" onclick="scrollTimeline('left')" type="button" aria-label="Año anterior">
+                    <i data-lucide="chevron-left" style="width: 16px; height: 16px;"></i>
+                </button>
+
+                <div class="timeline-viewport" id="timelineViewport">
+                    <div class="timeline-track-inner" id="timelineTrackInner"></div>
+                </div>
+
+                <button class="timeline-nav-btn" onclick="scrollTimeline('right')" type="button" aria-label="Año siguiente">
+                    <i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="projects-grid-3x3" id="projectsGrid"></div>
+        <div class="pagination-container" id="paginationBar"></div>
+    </main>
+
+    <!-- 5. BANNER DE CONVERSIÓN CTA -->
+    <div class="cta-banner-container" id="ctaBannerSection">
+        <div class="cta-banner-box">
+            <div class="cta-left">
+                <h3>Háblame de tu próximo <span>proyecto</span></h3>
+                <p>Disponible para estructuración BIM, consultorías técnicas y coordinación interdisciplinaria de obra.</p>
+            </div>
+            <div class="cta-divider"></div>
+            <div class="cta-right">
+                <div class="cta-btn-row-single">
+                    <a href="https://wa.me/573158505885?text=Hola,%20deseo%20solicitar%20información%20sobre%20el%20portafolio%20técnico" target="_blank" class="btn-cta-action btn-cta-whatsapp">
+                        <i data-lucide="message-square" style="width: 16px; height: 16px;"></i> WhatsApp
+                    </a>
+                    <a href="mailto:gerenciabim@innovarqzsas.com?subject=Solicitud%20de%20Cotización%20Técnica%20-%20Portafolio" class="btn-cta-action btn-cta-email">
+                        <i data-lucide="mail" style="width: 16px; height: 16px;"></i> Cotizar por Email
+                    </a>
+                    <button type="button" onclick="ejecutarCompartir()" class="btn-cta-action btn-cta-share" title="Compartir Portafolio">
+                        <i data-lucide="share-2" style="width: 16px; height: 16px;"></i> Compartir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. BOTONES FLOTANTES UNIFICADOS -->
+    <div class="floating-actions" id="fabFloatingBar">
+        <a href="https://wa.me/573158505885?text=Hola,%20deseo%20solicitar%20información%20sobre%20el%20portafolio%20técnico" target="_blank" class="fab-btn fab-whatsapp" title="WhatsApp Directo" aria-label="WhatsApp">
+            <i data-lucide="message-square"></i>
+            <span class="fab-tooltip">WhatsApp</span>
+        </a>
+        <a href="mailto:gerenciabim@innovarqzsas.com?subject=Solicitud%20de%20Cotización%20Técnica%20-%20Portafolio" class="fab-btn fab-contact" title="Enviar Correo a Gerencia" aria-label="Cotizar">
+            <i data-lucide="mail"></i>
+            <span class="fab-tooltip">Cotizar</span>
+        </a>
+        <button type="button" onclick="ejecutarCompartir()" class="fab-btn fab-share" title="Compartir Enlace" aria-label="Compartir">
+            <i data-lucide="share-2"></i>
+            <span class="fab-tooltip">Compartir</span>
+        </button>
+    </div>
+
+    <!-- 7. PIE DE PÁGINA -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <strong>InnovArqZ Soluciones Integrales</strong>
+                <p style="font-style: italic; margin-bottom: 0.4rem;">"Construimos juntos el valor de tus espacios de principio a fin"</p>
+                <p><a href="https://www.innovarqzsas.com" target="_blank">www.innovarqzsas.com</a></p>
+            </div>
+
+            <div class="footer-col">
+                <strong>Dirección Técnica</strong>
+                <p>Arq. James Ramiro Zúñiga Caipe</p>
+                <p>M.P CPNAA No: A137812026-1122783013</p>
+                <p>buildingSMART Certified</p>
+            </div>
+
+            <div class="footer-col">
+                <strong>Contacto Oficial</strong>
+                <p>Email: <a href="mailto:gerenciabim@innovarqzsas.com">gerenciabim@innovarqzsas.com</a></p>
+                <p>WhatsApp: (+57) 315 850 5885</p>
+                <p>Ricaurte, Nariño — Colombia</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+            <span>&copy; 2026 InnovArqZ Soluciones Integrales S.A.S. Todos los derechos reservados.</span>
+            <span>Portafolio Digital V2.0 • Metodología BIM/CIM</span>
+        </div>
+    </footer>
+
+    <!-- MODAL DE PROYECTO DETALLADO CON BOTÓN INAMOVIBLE -->
+    <div class="modal-overlay" id="modal-portfolio">
+        <div class="modal-content" id="modalScrollContent">
+            <button type="button" class="modal-share-fixed-btn" id="btnShareProjectDirect">
+                <i data-lucide="share-2" style="width: 14px; height: 14px;"></i> Enlace Directo
+            </button>
+            <button class="modal-close" onclick="closeModal('modal-portfolio')"><i data-lucide="x"></i></button>
+            
+            <h3 id="mTitle" class="modal-title-safe" style="font-size: 1.8rem; margin-bottom: 0.3rem;">Título del Proyecto</h3>
+            <div style="color: var(--accent-copper); font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem;" id="mSubtitle">Subtítulo</div>
+            
+            <div style="display: flex; gap: 1.2rem; font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
+                <span id="mYear"><i data-lucide="calendar" style="width:14px; height:14px;"></i> 2026</span>
+                <span id="mStandard"><i data-lucide="tag" style="width:14px; height:14px;"></i> ISO 19650</span>
+                <span id="mSoftware"><i data-lucide="cpu" style="width:14px; height:14px;"></i> Autodesk Revit</span>
+            </div>
+
+            <div id="mGallerySection" style="display: none;">
+                <div class="modal-gallery-grid" id="mGalleryGrid"></div>
+            </div>
+
+            <div style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
+                <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">Alcance & Desglose Técnico</h4>
+                <p id="mScope" style="margin-bottom: 1.2rem;">---</p>
+                <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">Herramientas & Ecosistema de Modelado</h4>
+                <p id="mTools">---</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL RESPALDO COMPARTIR CON CÓDIGO QR -->
+    <div class="modal-overlay" id="modal-share">
+        <div class="modal-content" style="max-width: 520px;">
+            <button class="modal-close" onclick="closeModal('modal-share')"><i data-lucide="x"></i></button>
+            <div style="margin-bottom: 0.5rem;">
+                <h3 id="shareModalTitle" style="font-size: 1.5rem; margin-bottom: 0.25rem;">Compartir Portafolio</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Escanea el código QR o copia el enlace directo.</p>
+            </div>
+
+            <div class="share-card-preview">
+                <div class="share-qr-box">
+                    <img id="shareQrImg" src="" alt="Código QR">
+                </div>
+                <div class="share-card-info">
+                    <h4 id="shareCardHeading">Portafolio Oficial | InnovArqZ</h4>
+                    <p id="shareCardUrl">https://www.innovarqzsas.com/portafolio.html</p>
+                </div>
+            </div>
+
+            <div class="copy-alert-box">
+                <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+                <span>¡Enlace copiado en el portapapeles!</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/visor-universal.js"></script>
+    <script>
+        let allProjects = [];
+        let filteredProjects = [];
+        let currentPerspective = 'indep';
+        let currentCategory = 'all';
+        let currentYear = 'all';
+        let searchQuery = '';
+        
+        const ITEMS_PER_PAGE = 9;
+        let currentPage = 1;
+        let activeModalId = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            const params = new URLSearchParams(window.location.search);
+            const initialMode = params.get('perfil') === 'corp' ? 'corp' : 'indep';
+            switchPerspective(initialMode);
+            fetchProjects();
+            initFabObserver();
+        });
+
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            const backdrop = document.getElementById('mobileNavBackdrop');
+            if (drawer) {
+                const willOpen = !drawer.classList.contains('active');
+                drawer.classList.toggle('active', willOpen);
+                if (backdrop) backdrop.classList.toggle('active', willOpen);
+            }
+        }
+
+        function closeMobileMenu() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            const backdrop = document.getElementById('mobileNavBackdrop');
+            if (drawer) drawer.classList.remove('active');
+            if (backdrop) backdrop.classList.remove('active');
+        }
+
+        async function fetchProjects() {
+            try {
+                const res = await fetch('data/proyectos.json?v=' + Date.now());
+                if (!res.ok) throw new Error('No se pudo cargar data/proyectos.json');
+                const rawData = await res.json();
+
+                allProjects = Array.isArray(rawData) ? rawData : [];
+                allProjects.sort((a, b) => parseInt(b.year || 0) - parseInt(a.year || 0));
+
+                updateCategoryCounters();
+                renderTimeline();
+                applyFilters();
+
+                // Deep linking: abrir proyecto directo si viene ?proyecto=id en la URL
+                const params = new URLSearchParams(window.location.search);
+                const deepProjectId = params.get('proyecto');
+                if (deepProjectId) {
+                    const targetProj = allProjects.find(p => p.id === deepProjectId);
+                    if (targetProj) {
+                        openProjectModal(targetProj.id, false);
+                    }
+                }
+            } catch (err) {
+                console.warn('Error al cargar datos:', err);
+                document.getElementById('projectsGrid').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">No se encontraron proyectos disponibles.</p>';
+            }
+        }
+
+        function getProjectsByPerspective() {
+            return allProjects.filter(p => {
+                const alcance = (p.alcancePerfil || 'ambos').toLowerCase();
+                if (currentPerspective === 'indep') {
+                    return alcance === 'personal' || alcance === 'ambos';
+                } else {
+                    return alcance === 'empresarial' || alcance === 'ambos';
+                }
+            });
+        }
+
+        function updateCategoryCounters() {
+            const perspectiveList = getProjectsByPerspective();
+            const categories = ['all', 'bim', 'obra', 'interventoria', 'cim'];
+
+            categories.forEach(cat => {
+                const count = (cat === 'all')
+                    ? perspectiveList.length
+                    : perspectiveList.filter(p => p.category === cat).length;
+
+                const numEl = document.getElementById(`count-${cat}`);
+                if (numEl) numEl.innerText = count;
+
+                const wrapperEl = document.getElementById(`counter-cat-${cat}`);
+                if (wrapperEl) {
+                    if (currentCategory === cat) wrapperEl.classList.add('active-cat-counter');
+                    else wrapperEl.classList.remove('active-cat-counter');
+                }
+            });
+        }
+
+        function selectCategoryFromCounter(cat) {
+            currentCategory = (currentCategory === cat && cat !== 'all') ? 'all' : cat;
+            currentPage = 1;
+            updateCategoryCounters();
+            applyFilters();
+        }
+
+        function switchPerspective(mode) {
+            currentPerspective = mode;
+            currentYear = 'all';
+            currentCategory = 'all';
+            currentPage = 1;
+
+            const btnCorp = document.getElementById('btnFaceCorp');
+            const btnIndep = document.getElementById('btnFaceIndep');
+
+            if (mode === 'corp') {
+                if (btnCorp) btnCorp.classList.add('active');
+                if (btnIndep) btnIndep.classList.remove('active');
+            } else {
+                if (btnIndep) btnIndep.classList.add('active');
+                if (btnCorp) btnCorp.classList.remove('active');
+            }
+
+            if (window.lucide) lucide.createIcons();
+            updateCategoryCounters();
+            renderTimeline();
+            applyFilters();
+        }
+
+        function openCvModal() {
+            VisorUniversal.abrirPDF(
+                'https://drive.google.com/file/d/1y8MZH8WUm-PVAgNyAEkc6YGRG5yDFlGk/preview',
+                'Hoja de Vida Oficial • Arq. James Ramiro Zúñiga Caipe (Solo Lectura)'
+            );
+        }
+
+        function initFabObserver() {
+            const banner = document.getElementById('ctaBannerSection');
+            const fab = document.getElementById('fabFloatingBar');
+            if (!banner || !fab) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        fab.classList.add('hidden');
+                    } else {
+                        fab.classList.remove('hidden');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            observer.observe(banner);
+        }
+
+        function ejecutarCompartir(customUrl = window.location.href, customTitle = 'Portafolio Oficial | InnovArqZ & Arq. James R. Zúñiga') {
+            const shareData = {
+                title: customTitle,
+                text: 'Casos de estudio, consultorías e intervenciones técnicas en Arquitectura, Ingeniería y BIM/CIM.',
+                url: customUrl
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData).catch(err => console.log('Compartir cancelado:', err));
+            } else {
+                document.getElementById('shareModalTitle').innerText = customTitle;
+                document.getElementById('shareCardHeading').innerText = customTitle;
+                document.getElementById('shareCardUrl').innerText = customUrl;
+                document.getElementById('shareQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(customUrl)}`;
+
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(customUrl).catch(() => {});
+                }
+                openModal('modal-share');
+            }
+        }
+
+        function renderTimeline() {
+            const trackInner = document.getElementById('timelineTrackInner');
+            const nodeAll = document.getElementById('yearNodeAll');
+            if (!trackInner) return;
+
+            document.querySelectorAll('.time-node').forEach(n => n.classList.remove('active'));
+            if (nodeAll) nodeAll.classList.add('active');
+
+            const perspectiveProjects = getProjectsByPerspective();
+            const anosUnicos = [...new Set(perspectiveProjects.map(p => p.year).filter(Boolean))]
+                                .sort((a, b) => parseInt(b) - parseInt(a));
+            let html = '';
+            anosUnicos.forEach(ano => {
+                html += `
+                    <div class="time-node" onclick="filterYear('${ano}', this)">
+                        <span class="node-dot"></span><span>${ano}</span>
+                    </div>
+                `;
+            });
+            trackInner.innerHTML = html;
+        }
+
+        function scrollTimeline(direction) {
+            const viewport = document.getElementById('timelineViewport');
+            if (!viewport) return;
+            viewport.scrollBy({
+                left: direction === 'right' ? 140 : -140,
+                behavior: 'smooth'
+            });
+        }
+
+        function filterYear(year, btn) {
+            currentYear = year;
+            document.querySelectorAll('.time-node').forEach(n => n.classList.remove('active'));
+            btn.classList.add('active');
+            currentPage = 1;
+            applyFilters();
+        }
+
+        function handleSearchInput() {
+            searchQuery = document.getElementById('filterSearchInput').value.toLowerCase().trim();
+            currentPage = 1;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const perspectiveList = getProjectsByPerspective();
+
+            filteredProjects = perspectiveList.filter(p => {
+                const matchCat = (currentCategory === 'all' || p.category === currentCategory);
+                const matchYear = (currentYear === 'all' || p.year === currentYear);
+
+                const searchPool = `${p.title || ''} ${p.subtitle || ''} ${p.software || ''} ${p.standard || ''} ${p.year || ''} ${p.scope || ''} ${p.tools || ''}`.toLowerCase();
+                const matchSearch = searchQuery === '' || searchPool.includes(searchQuery);
+
+                return matchCat && matchYear && matchSearch;
+            });
+
+            renderGrid();
+            renderPagination();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = '';
+
+            if (filteredProjects.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">No hay proyectos coincidentes con los criterios seleccionados en este perfil.</p>';
+                return;
+            }
+
+            const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+            const endIdx = startIdx + ITEMS_PER_PAGE;
+            const pageProjects = filteredProjects.slice(startIdx, endIdx);
+
+            pageProjects.forEach(proj => {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                card.onclick = () => openProjectModal(proj.id, true);
+
+                const hasCover = proj.coverUrl && proj.coverUrl.trim() !== '';
+
+                card.innerHTML = `
+                    <div class="card-cover-container">
+                        ${hasCover ? `<img src="${proj.coverUrl}" alt="${proj.title}" loading="lazy" decoding="async" class="card-cover-img">` : `
+                            <div class="card-placeholder-box">
+                                <i data-lucide="box" style="width: 36px; height: 36px;"></i>
+                                <span style="font-size: 0.72rem; margin-top: 4px;">[ MODELO 3D ]</span>
+                            </div>
+                        `}
+                        <div class="card-year-badge">${proj.year || '2026'}</div>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="card-meta-tags">
+                                ${proj.standard ? `<span class="meta-tag">${proj.standard}</span>` : ''}
+                                ${proj.software ? `<span class="meta-tag">${proj.software}</span>` : ''}
+                            </div>
+                            <div class="card-title">${proj.title}</div>
+                            <div class="card-subtitle">${proj.subtitle || ''}</div>
+                        </div>
+                        <div class="card-footer-action">
+                            <span>Explorar Ficha Técnica</span>
+                            <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderPagination() {
+            const bar = document.getElementById('paginationBar');
+            bar.innerHTML = '';
+
+            const totalPages = Math.ceil(filteredProjects.length / ITEMS_PER_PAGE);
+            if (totalPages <= 1) return;
+
+            const prevBtn = document.createElement('button');
+            prevBtn.className = 'page-btn';
+            prevBtn.innerHTML = '<i data-lucide="chevron-left" style="width:16px;height:16px;"></i>';
+            prevBtn.disabled = (currentPage === 1);
+            prevBtn.onclick = () => goToPage(currentPage - 1);
+            bar.appendChild(prevBtn);
+
+            for (let i = 1; i <= totalPages; i++) {
+                const numBtn = document.createElement('button');
+                numBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                numBtn.innerText = i;
+                numBtn.onclick = () => goToPage(i);
+                bar.appendChild(numBtn);
+            }
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'page-btn';
+            nextBtn.innerHTML = '<i data-lucide="chevron-right" style="width:16px;height:16px;"></i>';
+            nextBtn.disabled = (currentPage === totalPages);
+            nextBtn.onclick = () => goToPage(currentPage + 1);
+            bar.appendChild(nextBtn);
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function goToPage(pageNum) {
+            currentPage = pageNum;
+            renderGrid();
+            renderPagination();
+            document.querySelector('.search-pill-wrapper').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function normalizeGalleryEntry(entry) {
+            if (typeof entry === 'string') return { url: entry, descripcion: '' };
+            if (entry && typeof entry === 'object') {
+                return {
+                    url: entry.url || '',
+                    descripcion: entry.descripcion || entry.desc || ''
+                };
+            }
+            return { url: '', descripcion: '' };
+        }
+
+        function openProjectModal(id, updateUrl = true) {
+            const proj = allProjects.find(p => p.id === id);
+            if (!proj) return;
+
+            document.getElementById('mTitle').innerText = proj.title || 'Proyecto';
+            document.getElementById('mSubtitle').innerText = proj.subtitle || '';
+            document.getElementById('mYear').innerHTML = `<i data-lucide="calendar" style="width:14px;height:14px;"></i> ${proj.year || '2026'}`;
+            document.getElementById('mStandard').innerHTML = `<i data-lucide="tag" style="width:14px;height:14px;"></i> ${proj.standard || 'ISO 19650'}`;
+            document.getElementById('mSoftware').innerHTML = `<i data-lucide="cpu" style="width:14px;height:14px;"></i> ${proj.software || 'BIM'}`;
+            document.getElementById('mScope').innerText = proj.scope || 'Sin descripción técnica disponible.';
+            document.getElementById('mTools').innerText = proj.tools || 'Sin herramientas especificadas.';
+            document.title = `${proj.title} | Portafolio InnovArqZ`;
+
+            const directUrl = `${window.location.origin}${window.location.pathname}?proyecto=${encodeURIComponent(proj.id)}`;
+            const btnShareDirect = document.getElementById('btnShareProjectDirect');
+            if (btnShareDirect) {
+                btnShareDirect.onclick = () => ejecutarCompartir(directUrl, `${proj.title} | InnovArqZ`);
+            }
+
+            const gallerySection = document.getElementById('mGallerySection');
+            const grid = document.getElementById('mGalleryGrid');
+            grid.innerHTML = '';
+            const activeGallery = proj.galleryUrls || [];
+            const isTouch = VisorUniversal.isTouchOrMobileDevice();
+
+            if (activeGallery.length > 0) {
+                gallerySection.style.display = 'block';
+                activeGallery.forEach((rawEntry, idx) => {
+                    const { url, descripcion } = normalizeGalleryEntry(rawEntry);
+                    const isVid = VisorUniversal.isVideo(url);
+
+                    if (isVid && isTouch) {
+                        // En móvil y tablet: enlace nativo directo <a> al reproductor web de Drive (evita bloqueos de popups y fallo de app Drive)
+                        const linkItem = document.createElement('a');
+                        linkItem.className = 'gallery-item';
+                        linkItem.href = VisorUniversal.getVideoExternalUrl(url);
+                        linkItem.target = '_blank';
+                        linkItem.rel = 'noopener';
+                        const driveId = getDriveId(url);
+                        if (driveId) linkItem.style.backgroundImage = `url('https://lh3.googleusercontent.com/d/${driveId}')`;
+                        const caption = descripcion || `Video ${idx + 1}`;
+                        linkItem.innerHTML = `<span class="gallery-badge"><i data-lucide="play-circle" style="width:13px;height:13px;flex-shrink:0;color:var(--accent-copper);"></i> <span>${caption} ↗</span></span>`;
+                        linkItem.onclick = (e) => e.stopPropagation();
+                        grid.appendChild(linkItem);
+                        return;
+                    }
+
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+
+                    if (isVid) {
+                        const driveId = getDriveId(url);
+                        if (driveId) item.style.backgroundImage = `url('https://lh3.googleusercontent.com/d/${driveId}')`;
+                        const caption = descripcion || `Video ${idx + 1}`;
+                        item.innerHTML = `<span class="gallery-badge"><i data-lucide="video" style="width:12px;height:12px;flex-shrink:0;"></i> <span>${caption}</span></span>`;
+                    } else {
+                        const caption = descripcion || `Imagen ${idx + 1}`;
+                        item.style.backgroundImage = `url('${url}')`;
+                        item.innerHTML = `<span class="gallery-badge"><i data-lucide="image" style="width:12px;height:12px;flex-shrink:0;"></i> <span>${caption}</span></span>`;
+                    }
+
+                    item.onclick = (e) => {
+                        e.stopPropagation();
+                        VisorUniversal.abrirGaleria(activeGallery, idx);
+                    };
+                    grid.appendChild(item);
+                });
+            } else {
+                gallerySection.style.display = 'none';
+            }
+
+            if (window.lucide) lucide.createIcons();
+            openModal('modal-portfolio', updateUrl ? `?proyecto=${encodeURIComponent(proj.id)}` : null);
+        }
+
+        function openModal(modalId, queryString = null) {
+            const m = document.getElementById(modalId);
+            if (m) {
+                m.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                activeModalId = modalId;
+                const nextUrl = queryString ? `${window.location.pathname}${queryString}` : window.location.pathname;
+                history.pushState({ level: 'modal', modalId }, "", nextUrl);
+            }
+        }
+
+        function closeModal(modalId) {
+            const m = document.getElementById(modalId);
+            if (m && m.classList.contains('active')) {
+                m.classList.remove('active');
+                if (activeModalId === modalId) activeModalId = null;
+                document.body.style.overflow = 'auto';
+                if (modalId === 'modal-portfolio') {
+                    document.title = 'Portafolio Oficial | Arq. James Zúñiga & InnovArqZ Soluciones Integrales';
+                }
+                if (window.location.search.includes('proyecto=')) {
+                    history.replaceState({}, "", window.location.pathname);
+                }
+            }
+        }
+
+        function getDriveId(url) {
+            if (!url || typeof url !== 'string') return null;
+            const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : null;
+        }
+
+        window.addEventListener('popstate', () => {
+            closeMobileMenu();
+            const vuOverlay = document.getElementById('vu-universal-overlay');
+            if (vuOverlay && vuOverlay.classList.contains('active')) {
+                VisorUniversal.cerrar();
+                return;
+            }
+            if (activeModalId) {
+                const m = document.getElementById(activeModalId);
+                if (m) m.classList.remove('active');
+                activeModalId = null;
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+            }
+
+            const vuOverlay = document.getElementById('vu-universal-overlay');
+            if (vuOverlay && vuOverlay.classList.contains('active')) return;
+
+            if (e.key === 'Escape' && activeModalId) {
+                closeModal(activeModalId);
+            }
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal(event.target.id);
+            }
+        });
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -405,6 +405,10 @@
             background-position: center;
             border: 1px solid var(--border-color);
             flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-dark);
         }
 
         /* =========================================================
@@ -522,7 +526,7 @@
         }
 
         /* =========================================================
-           MÓDULO 3 & 4: HITOS INSTITUCIONALES & BANNER PROMOCIONAL
+           MÓDULO 3, 4 & 5: HITOS, CATÁLOGO & BANNER PROMOCIONAL
            ========================================================= */
         .grid-2-cols {
             display: grid;
@@ -568,8 +572,28 @@
 
         .promo-preview-box:hover { border-color: var(--accent-copper); }
 
+        .catalog-status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            margin-left: 0.45rem;
+        }
+
+        .catalog-status-pill.is-active {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+
+        .catalog-status-pill.is-hidden {
+            background: rgba(148, 163, 184, 0.18);
+            color: var(--text-muted);
+        }
+
         /* =========================================================
-           MÓDULO 5: MANDO GERENCIAL & CDE SUPABASE
+           MÓDULO 6: MANDO GERENCIAL & CDE SUPABASE
            ========================================================= */
         .kpi-grid {
             display: grid;
@@ -682,7 +706,7 @@
     <header>
         <div class="brand-area">
             <h1>Innov<span>ArqZ</span> — Centro de Control</h1>
-            <p>Administración Unificada: Portafolio, Equipo Integral, Hitos, Banner y Supervisión CDE.</p>
+            <p>Administración Unificada: Portafolio, Equipo Integral, Catálogo, Hitos y Supervisión CDE.</p>
         </div>
 
         <div class="header-controls">
@@ -757,6 +781,9 @@
         </button>
         <button type="button" class="tab-trigger" onclick="cambiarPestana('tab-personal', this)">
             <i data-lucide="users" style="width:17px;height:17px;"></i> Equipo Integral
+        </button>
+        <button type="button" class="tab-trigger" onclick="cambiarPestana('tab-catalogo', this)">
+            <i data-lucide="package" style="width:17px;height:17px;"></i> Catálogo & Suministros
         </button>
         <button type="button" class="tab-trigger" onclick="cambiarPestana('tab-hitos', this)">
             <i data-lucide="milestone" style="width:17px;height:17px;"></i> Hitos Institucionales
@@ -973,7 +1000,87 @@
     </section>
 
     <!-- =====================================================================
-         PESTAÑA 3: HITOS INSTITUCIONALES (data/hitos.json)
+         PESTAÑA 3: CATÁLOGO & SUMINISTROS (data/catalogo.json)
+         ===================================================================== -->
+    <section id="tab-catalogo" class="tab-panel">
+        <div class="wysiwyg-wrapper">
+            <div class="modal-editor-box">
+                <div class="section-label"><i data-lucide="package"></i> Catálogo Técnico & Suministros (Pilar 04 en index.html)</div>
+                <input type="hidden" id="catEditIdx" value="-1">
+
+                <div class="field-stack">
+                    <div class="grid-2-cols">
+                        <div>
+                            <label for="catLinea">Línea de Suministro</label>
+                            <select id="catLinea">
+                                <option value="Materiales Especializados de Obra">Materiales Especializados de Obra</option>
+                                <option value="Dotaciones Industriales & EPP">Dotaciones Industriales & EPP</option>
+                                <option value="Equipamiento Tecnológico & Cómputo BIM">Equipamiento Tecnológico & Cómputo BIM</option>
+                                <option value="Seguridad Técnica & Control en Sitio">Seguridad Técnica & Control en Sitio</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="catActivo">Estado en Catálogo Web</label>
+                            <select id="catActivo">
+                                <option value="true">Activo (Visible en Catálogo)</option>
+                                <option value="false">Oculto (Borrador / Sin stock)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-2-cols">
+                        <div>
+                            <label for="catNombre">Nombre del Producto o Equipo</label>
+                            <input type="text" id="catNombre" placeholder="Ej. Estación de Trabajo CAD/BIM Workstation Pro">
+                        </div>
+                        <div>
+                            <label for="catReferencia">Referencia / Norma Técnica / Marca</label>
+                            <input type="text" id="catReferencia" placeholder="Ej. Normativa NTC / ANSI Z89.1 / Certificación ISO">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="catModalidad">Modalidad de Disponibilidad y Despacho</label>
+                        <input type="text" id="catModalidad" placeholder="Ej. Despacho inmediato / Bajo pedido / Licitación por volumen">
+                    </div>
+
+                    <div>
+                        <label for="catDescripcion">Especificaciones Técnicas y Uso en Obra</label>
+                        <textarea id="catDescripcion" placeholder="Describe las especificaciones técnicas, presentación, resistencia o alcance operativo del ítem..."></textarea>
+                    </div>
+
+                    <div>
+                        <label>Fotografía del Producto (clic para subir a Drive o pega URL)</label>
+                        <div class="promo-preview-box" id="catDropzone" onclick="document.getElementById('catImageFile').click()" style="margin-bottom: 0.6rem; height: 135px;">
+                            <i data-lucide="image-plus" style="width:26px;height:26px; color:var(--accent-copper); margin-bottom:0.35rem;"></i>
+                            <span style="font-size:0.82rem;">Subir fotografía del producto a Google Drive</span>
+                        </div>
+                        <input type="file" id="catImageFile" accept="image/*" style="display:none" onchange="subirImagenCatalogoDrive(event)">
+                        <input type="text" id="catImagenUrl" placeholder="URL directa de la imagen del producto..." oninput="actualizarPreviewCatalogo()">
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.4rem; flex-wrap: wrap;">
+                    <button type="button" class="btn-secondary" onclick="resetearFormCatalogo()">
+                        <i data-lucide="plus-circle" style="width:16px;height:16px;"></i> Nuevo Producto
+                    </button>
+                    <button type="button" class="btn-primary" onclick="guardarYPublicarCatalogo()">
+                        <i data-lucide="cloud-upload" style="width:16px;height:16px;"></i> Guardar y Publicar Catálogo
+                    </button>
+                </div>
+            </div>
+
+            <div class="projects-list-box">
+                <div class="section-label"><i data-lucide="list-checks"></i> Productos Registrados en data/catalogo.json</div>
+                <div id="catalogoListContainer">
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Conecta tu Token de GitHub arriba para cargar el catálogo de productos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 4: HITOS INSTITUCIONALES (data/hitos.json)
          ===================================================================== -->
     <section id="tab-hitos" class="tab-panel">
         <div class="wysiwyg-wrapper">
@@ -1050,7 +1157,7 @@
     </section>
 
     <!-- =====================================================================
-         PESTAÑA 4: BANNER PROMOCIONAL (data/promo.json)
+         PESTAÑA 5: BANNER PROMOCIONAL (data/promo.json)
          ===================================================================== -->
     <section id="tab-promo" class="tab-panel">
         <div class="wysiwyg-wrapper">
@@ -1114,7 +1221,7 @@
     </section>
 
     <!-- =====================================================================
-         PESTAÑA 5: MANDO GERENCIAL & CDE SUPABASE
+         PESTAÑA 6: MANDO GERENCIAL & CDE SUPABASE
          ===================================================================== -->
     <section id="tab-gerencial" class="tab-panel">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
@@ -1214,6 +1321,7 @@
         let driveAccessToken = null;
         let proyectosData = [];
         let personalData = [];
+        let catalogoData = [];
         let hitosData = [];
         let promoData = {};
 
@@ -1356,7 +1464,7 @@
             localStorage.setItem('gh_token_innovarqz', token);
             localStorage.setItem('gh_repo_innovarqz', repo);
 
-            mostrarAlerta('Sincronizando proyectos, equipo, hitos y banner desde GitHub...', 'syncing');
+            mostrarAlerta('Sincronizando proyectos, equipo, catálogo, hitos y banner desde GitHub...', 'syncing');
 
             const headers = {
                 'Authorization': `token ${token}`,
@@ -1364,15 +1472,17 @@
             };
 
             try {
-                const [resProj, resPers, resHitos, resPromo] = await Promise.all([
+                const [resProj, resPers, resCat, resHitos, resPromo] = await Promise.all([
                     fetch(`https://api.github.com/repos/${repo}/contents/data/proyectos.json`, { headers }),
                     fetch(`https://api.github.com/repos/${repo}/contents/data/personal.json`, { headers }),
+                    fetch(`https://api.github.com/repos/${repo}/contents/data/catalogo.json`, { headers }),
                     fetch(`https://api.github.com/repos/${repo}/contents/data/hitos.json`, { headers }),
                     fetch(`https://api.github.com/repos/${repo}/contents/data/promo.json`, { headers })
                 ]);
 
                 proyectosData = resProj.ok ? JSON.parse(decodeGitHubBase64((await resProj.json()).content)) : [];
                 personalData = resPers.ok ? JSON.parse(decodeGitHubBase64((await resPers.json()).content)) : [];
+                catalogoData = resCat.ok ? JSON.parse(decodeGitHubBase64((await resCat.json()).content)) : [];
                 hitosData = resHitos.ok ? JSON.parse(decodeGitHubBase64((await resHitos.json()).content)) : [];
                 promoData = resPromo.ok ? JSON.parse(decodeGitHubBase64((await resPromo.json()).content)) : {};
 
@@ -1383,12 +1493,13 @@
                 } else {
                     crearNuevoIntegrante();
                 }
+                renderizarListaCatalogo();
                 renderizarListaHitos();
                 cargarFormularioPromo();
 
                 document.getElementById('kpiTeamCount').textContent = personalData.length;
                 renderizarEstadisticasPortafolio(proyectosData);
-                mostrarAlerta(`Sincronización completa: ${proyectosData.length} proyectos, ${personalData.length} perfiles y ${hitosData.length} hitos cargados.`, 'success');
+                mostrarAlerta(`Sincronización completa: ${proyectosData.length} proyectos, ${personalData.length} perfiles, ${catalogoData.length} productos y ${hitosData.length} hitos cargados.`, 'success');
 
             } catch (err) {
                 console.error(err);
@@ -1983,7 +2094,170 @@
         }
 
         // =====================================================================
-        // LÓGICA MÓDULO 3: HITOS INSTITUCIONALES (data/hitos.json)
+        // LÓGICA MÓDULO 3: CATÁLOGO & SUMINISTROS (data/catalogo.json)
+        // =====================================================================
+        function actualizarPreviewCatalogo() {
+            const url = document.getElementById('catImagenUrl').value.trim();
+            const dz = document.getElementById('catDropzone');
+            if (!dz) return;
+            if (url) {
+                dz.style.backgroundImage = `url('${url}')`;
+                dz.querySelector('span').innerText = 'Cambiar fotografía del producto';
+            } else {
+                dz.style.backgroundImage = 'none';
+                dz.querySelector('span').innerText = 'Subir fotografía del producto a Google Drive';
+            }
+        }
+
+        async function subirImagenCatalogoDrive(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!driveAccessToken) {
+                return mostrarAlerta('Conecta Google Drive en la barra superior antes de subir la fotografía del producto.', 'error');
+            }
+
+            mostrarAlerta('Subiendo fotografía del producto a Google Drive...', 'syncing');
+            try {
+                const ext = file.name.split('.').pop() || 'jpg';
+                const url = await subirArchivoDrive(file, DRIVE_PORTFOLIO_FOLDER_ID, `Catalogo_${Date.now()}.${ext}`, false);
+                document.getElementById('catImagenUrl').value = url;
+                actualizarPreviewCatalogo();
+                mostrarAlerta('Fotografía del producto subida a Google Drive con éxito.', 'success');
+            } catch (err) {
+                mostrarAlerta('Error al subir imagen de producto: ' + err.message, 'error');
+            }
+        }
+
+        function renderizarListaCatalogo() {
+            const container = document.getElementById('catalogoListContainer');
+            if (!container) return;
+            if (!catalogoData.length) {
+                container.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">No hay productos registrados aún en data/catalogo.json. Si está vacío, la web muestra las 4 líneas base predeterminadas.</p>';
+                return;
+            }
+            container.innerHTML = '';
+            catalogoData.forEach((item, idx) => {
+                const isAct = item.activo !== false;
+                const statusBadge = isAct
+                    ? '<span class="catalog-status-pill is-active">Visible</span>'
+                    : '<span class="catalog-status-pill is-hidden">Oculto</span>';
+
+                const row = document.createElement('div');
+                row.className = 'project-row';
+                row.innerHTML = `
+                    <div class="project-row-info">
+                        <div class="project-row-thumb" style="${item.imagenUrl ? `background-image:url('${item.imagenUrl}')` : ''}">
+                            ${!item.imagenUrl ? `<i data-lucide="package" style="width:22px;height:22px;color:var(--accent-copper);"></i>` : ''}
+                        </div>
+                        <div>
+                            <h4 style="font-size:0.95rem; color:var(--text-main);">${item.nombre} ${statusBadge}</h4>
+                            <p style="font-size:0.78rem; color:var(--text-muted);">${item.linea || 'Suministro'} ${item.referencia ? '• ' + item.referencia : ''} ${item.modalidad ? '• ' + item.modalidad : ''}</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                        <button type="button" class="btn-secondary" style="padding:0.4rem 0.65rem; font-size:0.78rem;" onclick="moverProductoCatalogo(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Subir">▲</button>
+                        <button type="button" class="btn-secondary" style="padding:0.4rem 0.65rem; font-size:0.78rem;" onclick="moverProductoCatalogo(${idx}, 1)" ${idx === catalogoData.length - 1 ? 'disabled' : ''} title="Bajar">▼</button>
+                        <button type="button" class="btn-secondary" style="padding:0.45rem 0.85rem; font-size:0.8rem;" onclick="editarProductoCatalogo(${idx})">
+                            <i data-lucide="edit-3" style="width:14px;height:14px;"></i> Editar
+                        </button>
+                        <button type="button" class="btn-danger-sm" onclick="eliminarProductoCatalogo(${idx})">
+                            <i data-lucide="trash-2" style="width:14px;height:14px;"></i> Eliminar
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function editarProductoCatalogo(idx) {
+            const item = catalogoData[idx];
+            if (!item) return;
+            document.getElementById('catEditIdx').value = idx;
+            document.getElementById('catLinea').value = item.linea || 'Materiales Especializados de Obra';
+            document.getElementById('catActivo').value = item.activo === false ? 'false' : 'true';
+            document.getElementById('catNombre').value = item.nombre || '';
+            document.getElementById('catReferencia').value = item.referencia || '';
+            document.getElementById('catModalidad').value = item.modalidad || '';
+            document.getElementById('catDescripcion').value = item.descripcion || '';
+            document.getElementById('catImagenUrl').value = item.imagenUrl || '';
+            actualizarPreviewCatalogo();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            mostrarAlerta(`Editando producto: "${item.nombre}"`, 'syncing');
+        }
+
+        function resetearFormCatalogo() {
+            document.getElementById('catEditIdx').value = '-1';
+            document.getElementById('catLinea').selectedIndex = 0;
+            document.getElementById('catActivo').value = 'true';
+            ['catNombre', 'catReferencia', 'catModalidad', 'catDescripcion', 'catImagenUrl'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            actualizarPreviewCatalogo();
+        }
+
+        async function moverProductoCatalogo(idx, delta) {
+            const target = idx + delta;
+            if (target < 0 || target >= catalogoData.length) return;
+            const tmp = catalogoData[idx];
+            catalogoData[idx] = catalogoData[target];
+            catalogoData[target] = tmp;
+
+            mostrarAlerta('Actualizando orden del catálogo en GitHub...', 'syncing');
+            try {
+                await escribirArchivoGitHub('data/catalogo.json', catalogoData, 'Reordenar catálogo de suministros');
+                renderizarListaCatalogo();
+                mostrarAlerta('Orden del catálogo actualizado en GitHub.', 'success');
+            } catch (err) {
+                mostrarAlerta('Error al reordenar catálogo: ' + err.message, 'error');
+            }
+        }
+
+        async function guardarYPublicarCatalogo() {
+            const idx = parseInt(document.getElementById('catEditIdx').value, 10);
+            const nombre = document.getElementById('catNombre').value.trim();
+            if (!nombre) return mostrarAlerta('El nombre del producto o equipo es obligatorio.', 'error');
+
+            const prodObj = {
+                id: idx >= 0 && catalogoData[idx].id ? catalogoData[idx].id : `prod-${Date.now()}`,
+                linea: document.getElementById('catLinea').value,
+                nombre,
+                referencia: document.getElementById('catReferencia').value.trim(),
+                descripcion: document.getElementById('catDescripcion').value.trim(),
+                modalidad: document.getElementById('catModalidad').value.trim() || 'Disponible bajo pedido',
+                imagenUrl: document.getElementById('catImagenUrl').value.trim(),
+                activo: document.getElementById('catActivo').value === 'true'
+            };
+
+            if (idx >= 0) catalogoData[idx] = prodObj;
+            else catalogoData.push(prodObj);
+
+            mostrarAlerta('Publicando data/catalogo.json en GitHub...', 'syncing');
+            try {
+                await escribirArchivoGitHub('data/catalogo.json', catalogoData, `${idx >= 0 ? 'Actualizar' : 'Agregar'} producto en catálogo: ${nombre}`);
+                renderizarListaCatalogo();
+                resetearFormCatalogo();
+                mostrarAlerta('¡Catálogo de suministros publicado en GitHub!', 'success');
+            } catch (err) {
+                mostrarAlerta('Error al publicar catálogo: ' + err.message, 'error');
+            }
+        }
+
+        async function eliminarProductoCatalogo(idx) {
+            if (!confirm('¿Eliminar este producto del catálogo?')) return;
+            catalogoData.splice(idx, 1);
+            mostrarAlerta('Eliminando producto en GitHub...', 'syncing');
+            try {
+                await escribirArchivoGitHub('data/catalogo.json', catalogoData, 'Eliminar producto del catálogo');
+                renderizarListaCatalogo();
+                mostrarAlerta('Producto eliminado y sincronizado en GitHub.', 'success');
+            } catch (err) {
+                mostrarAlerta('Error al eliminar producto: ' + err.message, 'error');
+            }
+        }
+
+        // =====================================================================
+        // LÓGICA MÓDULO 4: HITOS INSTITUCIONALES (data/hitos.json)
         // =====================================================================
         function actualizarPreviewIconoHito() {
             const iconName = document.getElementById('hitoIcon').value || 'compass';
@@ -2119,7 +2393,7 @@
         }
 
         // =====================================================================
-        // LÓGICA MÓDULO 4: BANNER PROMOCIONAL (data/promo.json)
+        // LÓGICA MÓDULO 5: BANNER PROMOCIONAL (data/promo.json)
         // =====================================================================
         function cargarFormularioPromo() {
             document.getElementById('promoActivo').value = promoData.activo === false ? 'false' : 'true';
@@ -2185,7 +2459,7 @@
         }
 
         // =====================================================================
-        // LÓGICA MÓDULO 5: MANDO GERENCIAL & SUPABASE CDE
+        // LÓGICA MÓDULO 6: MANDO GERENCIAL & SUPABASE CDE
         // =====================================================================
         async function cargarDatosGerenciales() {
             try {

@@ -1,12 +1,12 @@
 [
   {
     "id": "proj-1791934362032",
-    "alcancePerfil": "ambos",
-    "destacado": false,
     "title": "Vivienda Rural Bifamiliar",
     "subtitle": "Piedrancha, Mallama - Propietario(a): Rodrigo Vallejo",
     "year": "2024",
     "category": "bim",
+    "alcancePerfil": "ambos",
+    "destacado": false,
     "standard": "ISO 19650",
     "software": "Autodesk Revit",
     "coverUrl": "https://lh3.googleusercontent.com/d/18gq0VG6TaIZYFOC47qaoCNOP1ZubXJzz",

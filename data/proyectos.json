@@ -215,12 +215,12 @@
   },
   {
     "id": "proj-1787728149312",
-    "alcancePerfil": "personal",
-    "destacado": false,
     "title": "Casa de Pensamiento Awá & Sistemas de Saneamiento Básico",
     "subtitle": "Tumaco, Nariño — Residencia de Obra Red ADELCO",
     "year": "2023",
     "category": "interventoria",
+    "alcancePerfil": "personal",
+    "destacado": false,
     "standard": "NSR-10",
     "software": "Autodesk Revit",
     "coverUrl": "https://lh3.googleusercontent.com/d/1_U6oZIiOgOGaL5HeEytm0z-Zhs1caqX6",
@@ -231,7 +231,7 @@
       "https://lh3.googleusercontent.com/d/1CAQ_laOdj_o9G1OY8PMyhjDQEVmTaVFU",
       "https://lh3.googleusercontent.com/d/1vn2EdPIosLwUTt91ui40eeSLiVn6iaDa"
     ],
-    "scope": "[EJERCICIO PROFESIONAL / RESIDENCIA DE OBRA] Dirección y coordinación operativa para la adecuación y cerradura perimetral de la Casa de Pensamiento y Justicia Propia (Red ADELCO / PDT Nariño). Construcción y rehabilitación de sistemas de saneamiento básico, baterías sanitarias y suministro de agua potable en las sedes I.E. Piguambi Palangala e I.E. Pianulpi",
+    "scope": "Dirección y coordinación operativa para la adecuación y cerradura perimetral de la Casa de Pensamiento y Justicia Propia (Red ADELCO / PDT Nariño). Construcción y rehabilitación de sistemas de saneamiento básico, baterías sanitarias y suministro de agua potable en las sedes I.E. Piguambi Palangala e I.E. Pianulpi",
     "tools": "• Supervisión Operativa: Control de Insumos y Mano de Obra\n• Infraestructura Hidrosanitaria: Normativa RAS-2000 & NSR-10\n• Informes Técnicos: Elaboración de Reportes Semanales y Mensuales"
   },
   {

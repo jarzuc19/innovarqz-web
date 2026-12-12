@@ -348,12 +348,12 @@
   },
   {
     "id": "proj-1787720510039",
-    "alcancePerfil": "personal",
-    "destacado": false,
     "title": "Infraestructura Habitacional, Hídrica & Finca Agroecológica Awá Su",
     "subtitle": "Tumaco — Asistente de Diseño UNIPA",
     "year": "2015",
     "category": "bim",
+    "alcancePerfil": "personal",
+    "destacado": false,
     "standard": "NSR-10",
     "software": "Autocad + Sketchup",
     "coverUrl": "https://lh3.googleusercontent.com/d/1R6Y-nehxVo6nuMlVPT6nBH-XSkstiBL7",
@@ -364,6 +364,6 @@
       "https://lh3.googleusercontent.com/d/155ca0DENtEND1dU0avJattZ96cJ_q72T"
     ],
     "scope": "Diseño arquitectónico y presupuestación para viviendas saludables, sistemas de captación de aguas lluvias, pozos sépticos y salón comunal. Diseño integral de equipamientos para la Finca Agroecológica Awá Su (oficinas, bodegas, maloca, galpones y porquerizas).",
-    "tools": "• Diseño Arquitectónico: AutoCAD 2D + Archicad + Render IA\n• Saneamiento Rural: Sistemas Hídricos y Pozos Sépticos\n• Presupuestos: Modelación y Cuantificación de Costos"
+    "tools": "• Diseño Arquitectónico: AutoCAD 2D + Archicad + Lumion\n• Saneamiento Rural: Sistemas Hídricos y Pozos Sépticos\n• Presupuestos: Cuantificación a todo de Costo"
   }
 ]

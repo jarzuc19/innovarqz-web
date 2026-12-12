@@ -151,12 +151,12 @@
   },
   {
     "id": "proj-1787731119176",
-    "alcancePerfil": "personal",
-    "destacado": false,
     "title": "Adecuación Infraestructura Educativa C.E. Asociados (I.E. Sindagua)",
     "subtitle": "Ricaurte, Nariño — Residencia de Dirección de Obra",
     "year": "2026",
     "category": "interventoria",
+    "alcancePerfil": "personal",
+    "destacado": false,
     "standard": "NSR-10",
     "software": "Software APU",
     "coverUrl": "https://lh3.googleusercontent.com/d/1ndZ37H7oli6lYNzqT2cbQTJgjteXrx8M",
@@ -168,7 +168,7 @@
       "https://lh3.googleusercontent.com/d/1tyYl05GbSge8c4YS_9ppL1NB4GFQoxrZ",
       "https://lh3.googleusercontent.com/d/1fc-tUf6QxP29kadi4NMm4S-Lh__Qw57w"
     ],
-    "scope": "[EJERCICIO PROFESIONAL / RESIDENCIA DE OBRA] Residencia técnica y control de ejecución física en campo (100% dedicación) para el mejoramiento de las sedes San Luis Nulpe Medio, Chical, Aguacate, Chicandina y Quembi. Control cualitativo y cuantitativo según plan de inversión financiado con recursos de Formación Integral y SGP por un valor de $141.204.117,00 M/CTE (Contrato No. MC 2025-010).",
+    "scope": "Residencia técnica y control de ejecución física en campo para el mejoramiento de las sedes San Luis Nulpe Medio, Chical, Aguacate, Chicandina y Quembi. Control cualitativo y cuantitativo según plan de inversión financiado con recursos de Formación Integral y SGP por un valor de $141.204.117,00 M/CTE (Contrato No. MC 2025-010).",
     "tools": "• Control de Cantidades: Excel Avanzado\n• Supervisión Técnica: NSR-10 & Especificaciones de Obra\n• Gestión Contractual: Memorias de Cantidades y Actas Parciales"
   },
   {

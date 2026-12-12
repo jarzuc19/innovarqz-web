@@ -807,6 +807,7 @@
             cursor: pointer;
             background: transparent;
             border: none;
+            padding: 0;
         }
 
         .btn-slide-action:hover {
@@ -863,6 +864,291 @@
         .indicator-pill.active {
             background-color: var(--accent-copper);
             width: 56px;
+        }
+
+        /* =========================================================
+           MODAL DE PILARES DE SERVICIO & CATÁLOGO DE SUMINISTROS
+           ========================================================= */
+        .pilar-modal-box {
+            max-width: 860px;
+            width: 100%;
+        }
+
+        .pilar-kicker-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(217, 119, 6, 0.14);
+            border: 1px solid rgba(217, 119, 6, 0.35);
+            color: var(--accent-copper);
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .pilar-value-lead {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            line-height: 1.65;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.15rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pilar-two-col {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pilar-subservices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .pilar-subservice-card {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-copper);
+            border-radius: 10px;
+            padding: 0.9rem 1.05rem;
+        }
+
+        .pilar-subservice-card h5 {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0 0 0.25rem;
+        }
+
+        .pilar-subservice-card p {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            line-height: 1.48;
+            margin: 0;
+        }
+
+        .pilar-deliverables-box {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.15rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pilar-deliverables-box h5 {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 0 0 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .pilar-deliverables-ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .pilar-deliverables-ul li {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            line-height: 1.42;
+            padding-left: 1.15rem;
+            position: relative;
+        }
+
+        .pilar-deliverables-ul li::before {
+            content: "✓";
+            color: var(--accent-copper);
+            position: absolute;
+            left: 0;
+            font-weight: 800;
+        }
+
+        .pilar-case-card {
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.08) 0%, var(--bg-dark) 100%);
+            border: 1px solid rgba(217, 119, 6, 0.35);
+            border-radius: 12px;
+            padding: 1rem 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pilar-case-thumb {
+            width: 84px;
+            height: 64px;
+            border-radius: 8px;
+            background-size: cover;
+            background-position: center;
+            background-color: var(--bg-card-solid);
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .pilar-case-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .pilar-case-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--accent-copper);
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .pilar-case-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pilar-case-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* CATÁLOGO DE PRODUCTOS (PILAR 4) */
+        .catalog-filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+
+        .catalog-chip-btn {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.42rem 0.85rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .catalog-chip-btn:hover,
+        .catalog-chip-btn.active {
+            background-color: var(--accent-copper);
+            border-color: var(--accent-copper);
+            color: #ffffff;
+        }
+
+        .catalog-products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .catalog-product-card {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .catalog-product-card:hover {
+            border-color: var(--accent-copper);
+            transform: translateY(-2px);
+        }
+
+        .catalog-product-visual {
+            height: 128px;
+            background-size: cover;
+            background-position: center;
+            background-color: var(--bg-card-solid);
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .catalog-product-status {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(11, 17, 32, 0.88);
+            border: 1px solid rgba(217, 119, 6, 0.45);
+            color: var(--accent-copper);
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .catalog-product-body {
+            padding: 0.95rem 1.05rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 0.65rem;
+        }
+
+        .catalog-product-line {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: var(--accent-copper);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .catalog-product-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 2px 0 4px;
+            line-height: 1.3;
+        }
+
+        .catalog-product-ref {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .catalog-product-desc {
+            font-size: 0.81rem;
+            color: var(--text-muted);
+            line-height: 1.42;
+        }
+
+        .pilar-modal-actions {
+            display: flex;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            padding-top: 1.15rem;
+            border-top: 1px solid var(--border-color);
         }
 
         /* ECOSISTEMA METODOLÓGICO BIM / CIM */
@@ -1433,6 +1719,11 @@
             .carousel-track { gap: 0; }
             .prev-arrow { left: 0.2rem; }
             .next-arrow { right: 0.2rem; }
+            .pilar-two-col, .catalog-products-grid { grid-template-columns: 1fr; }
+            .pilar-case-card { flex-direction: column; align-items: flex-start; }
+            .pilar-case-thumb { width: 100%; height: 130px; }
+            .pilar-modal-actions { flex-direction: column; }
+            .pilar-modal-actions .btn-primary, .pilar-modal-actions .btn-whatsapp { width: 100%; justify-content: center; }
             .modal-gallery-grid { grid-template-columns: 1fr; }
             .gallery-item { height: 180px; }
             .contact-buttons-group { flex-direction: column; }
@@ -1718,7 +2009,7 @@
         <div class="tech-container">
             <div class="section-title">
                 <h2>Nuestros Pilares de Servicio</h2>
-                <p>Especialización técnica respaldada por la metodología OpenBIM (ISO 19650).</p>
+                <p>Haz clic en cada pilar para conocer su alcance técnico, entregables o catálogo de suministros.</p>
             </div>
 
             <div class="carousel-wrapper" id="servicesWrapper">
@@ -1730,7 +2021,7 @@
                 </button>
                 
                 <div class="carousel-track" id="servicesTrack">
-                    <div class="service-slide active-slide">
+                    <div class="service-slide active-slide" onclick="abrirModalPilar('bim-cim')">
                         <div class="slide-card-bg" style="background-image: url('assets/media/pilar-bim.jpg');"></div>
                         <div class="slide-card-overlay"></div>
                         <div class="slide-content">
@@ -1744,11 +2035,11 @@
                                 <li>Diseño Arquitectónico & Estructuración</li>
                                 <li>Consultoría y Capacitación Especializada</li>
                             </ul>
-                            <a href="#contacto" class="btn-slide-action">Explorar Pilar <i data-lucide="arrow-right"></i></a>
+                            <button type="button" class="btn-slide-action">Explorar Pilar <i data-lucide="arrow-right"></i></button>
                         </div>
                     </div>
 
-                    <div class="service-slide">
+                    <div class="service-slide" onclick="abrirModalPilar('ejecucion')">
                         <div class="slide-card-bg" style="background-image: url('assets/media/pilar-interventoria.jpg');"></div>
                         <div class="slide-card-overlay"></div>
                         <div class="slide-content">
@@ -1762,11 +2053,11 @@
                                 <li>Control de Calidad (BIM 4D/5D)</li>
                                 <li>Supervisión Técnica Independiente</li>
                             </ul>
-                            <a href="#contacto" class="btn-slide-action">Explorar Pilar <i data-lucide="arrow-right"></i></a>
+                            <button type="button" class="btn-slide-action">Explorar Pilar <i data-lucide="arrow-right"></i></button>
                         </div>
                     </div>
 
-                    <div class="service-slide">
+                    <div class="service-slide" onclick="abrirModalPilar('activos')">
                         <div class="slide-card-bg" style="background-image: url('assets/media/pilar-facility.jpg');"></div>
                         <div class="slide-card-overlay"></div>
                         <div class="slide-content">
@@ -1780,11 +2071,11 @@
                                 <li>Administración Inmobiliaria</li>
                                 <li>Mantenimiento Preventivo y Correctivo</li>
                             </ul>
-                            <a href="#contacto" class="btn-slide-action">Explorar Pilar <i data-lucide="arrow-right"></i></a>
+                            <button type="button" class="btn-slide-action">Explorar Pilar <i data-lucide="arrow-right"></i></button>
                         </div>
                     </div>
 
-                    <div class="service-slide">
+                    <div class="service-slide" onclick="abrirModalPilar('suministros')">
                         <div class="slide-card-bg" style="background-image: url('assets/media/pilar-suministros.jpg');"></div>
                         <div class="slide-card-overlay"></div>
                         <div class="slide-content">
@@ -1798,7 +2089,7 @@
                                 <li>Equipamiento Tecnológico y Cómputo</li>
                                 <li>Suministros de Seguridad Técnica</li>
                             </ul>
-                            <a href="#contacto" class="btn-slide-action">Explorar Pilar <i data-lucide="arrow-right"></i></a>
+                            <button type="button" class="btn-slide-action">Ver Catálogo Técnico <i data-lucide="arrow-right"></i></button>
                         </div>
                     </div>
                 </div>
@@ -1807,6 +2098,14 @@
             </div>
         </div>
     </section>
+
+    <!-- MODAL DETALLADO DE PILARES DE SERVICIO Y CATÁLOGO -->
+    <div class="modal-overlay" id="modal-pilar-servicio">
+        <div class="modal-content pilar-modal-box">
+            <button class="modal-close" onclick="closeModal('modal-pilar-servicio')" aria-label="Cerrar"><i data-lucide="x"></i></button>
+            <div id="pilarModalDynamicBody"></div>
+        </div>
+    </div>
 
     <!-- Modal Portafolio Dinámico con Soporte de Descripciones por Entregable -->
     <div class="modal-overlay" id="modal-portfolio">
@@ -2032,6 +2331,7 @@
     <script>
         let proyectosGlobales = [];
         let proyectosDestacados = [];
+        let catalogoProductos = [];
         let featuredIndex = 0;
         let autoPlayDestacados = null;
         let isFeaturedTransitioning = false;
@@ -2043,6 +2343,157 @@
         let autoPlayServices = null;
 
         const carouselIndices = { 'servicesTrack': 0 };
+
+        const pilaresConfig = {
+            'bim-cim': {
+                badge: 'PILAR 01 • OPENBIM ISO 19650 & CIM',
+                icon: 'layers',
+                title: 'Ingeniería, Arquitectura & BIM / CIM',
+                formValue: 'BIM-CIM',
+                whatsappMsg: 'Hola, deseo solicitar asesoría sobre Ingeniería, Arquitectura & BIM / CIM.',
+                lead: 'Transformamos la estructuración y el diseño de edificaciones e infraestructura territorial mediante modelos paramétricos federados bajo estándar ISO 19650, reduciendo interferencias antes de iniciar obra.',
+                subservices: [
+                    {
+                        title: 'Implementación & Auditoría OpenBIM (ISO 19650)',
+                        desc: 'Redacción de Planes de Ejecución BIM (BEP), estructuración de Entornos Comunes de Datos (CDE) y auditoría de modelos nativos e IFC.'
+                    },
+                    {
+                        title: 'Modelado Urbano & Territorial (CIM / GIS)',
+                        desc: 'Integración geoespacial para Planes y Esquemas de Ordenamiento Territorial (POT/EOT), redes de servicios públicos y análisis de riesgo.'
+                    },
+                    {
+                        title: 'Diseño Arquitectónico & Coordinación Técnica',
+                        desc: 'Estructuración arquitectónica, coordinación interdisciplinaria (ARQ, EST, MEP) y detección automatizada de colisiones en 3D.'
+                    },
+                    {
+                        title: 'Consultoría & Capacitación Especializada',
+                        desc: 'Entrenamiento técnico para equipos de ingeniería, entidades públicas y firmas constructoras en flujos colaborativos BIM.'
+                    }
+                ],
+                deliverables: [
+                    'Plan de Ejecución BIM (BEP) y Matriz de Responsabilidades',
+                    'Modelos 3D Federados (Revit / Archicad / IFC 4)',
+                    'Informe de Detección y Resolución de Colisiones (Navisworks)',
+                    'Planimetría Técnica Estandarizada (NSR-10) y Cartografía GIS/CIM',
+                    'Memorias de Cálculo de Cantidades Paramétricas'
+                ],
+                matchCategories: ['bim', 'cim'],
+                matchKeywords: ['iso 19650', 'revit', 'archicad', 'eot', 'gis', 'modelado', 'bim']
+            },
+            'ejecucion': {
+                badge: 'PILAR 02 • CONTROL DE OBRA & BIM 4D/5D',
+                icon: 'hard-hat',
+                title: 'Ejecución, Interventoría & Control',
+                formValue: 'Ejecucion-Interventoria',
+                whatsappMsg: 'Hola, deseo solicitar información sobre Ejecución de Obras, Interventoría y Control Técnico.',
+                lead: 'Aseguramos el cumplimiento técnico, financiero y cronológico de cada frente de obra mediante supervisión rigurosa y trazabilidad digital en tiempo real (BIM 4D y 5D).',
+                subservices: [
+                    {
+                        title: 'Construcción de Edificación e Infraestructura',
+                        desc: 'Ejecución integral de obras civiles, institucionales, educativas y comunitarias bajo estrictos protocolos de calidad y seguridad.'
+                    },
+                    {
+                        title: 'Interventoría Técnica, Administrativa y Financiera',
+                        desc: 'Vigilancia independiente sobre contratos públicos y privados, verificación de especificaciones técnicas y control de inversión.'
+                    },
+                    {
+                        title: 'Control de Avance y Costos (BIM 4D / 5D)',
+                        desc: 'Seguimiento visual de ruta crítica, cortes de obra, balance de mayores/menores cantidades y revisión de Análisis de Precios Unitarios (APU).'
+                    },
+                    {
+                        title: 'Supervisión Técnica Independiente (NSR-10)',
+                        desc: 'Verificación de calidad de materiales, ensayos de laboratorio, procesos constructivos estructurales y cumplimiento normativo.'
+                    }
+                ],
+                deliverables: [
+                    'Actas de Interventoría, Cortes de Obra y Balances Financieros',
+                    'Simulación de Secuencia Constructiva y Ruta Crítica (4D)',
+                    'Control Presupuestal Paramétrico y Revisión de APUs (5D)',
+                    'Bitácora Digital de Obra y Reportes Fotográficos Georreferenciados',
+                    'Certificaciones de Cumplimiento Técnico y Calidad de Materiales'
+                ],
+                matchCategories: ['interventoria', 'obra'],
+                matchKeywords: ['interventoría', 'interventoria', 'residencia', 'obra', 'supervisión', '4d', '5d', 'nsr-10']
+            },
+            'activos': {
+                badge: 'PILAR 03 • CICLO DE VIDA & GEMELO DIGITAL 7D',
+                icon: 'building-2',
+                title: 'Gerencia de Activos & Facility Management',
+                formValue: 'Activos-FM',
+                whatsappMsg: 'Hola, deseo solicitar información sobre Gerencia de Activos y Facility Management (BIM 7D).',
+                lead: 'Extendemos el valor de la inversión más allá de la entrega de obra mediante Gemelos Digitales As-Built (BIM 7D) que centralizan la operación, mantenimiento y administración del inmueble.',
+                subservices: [
+                    {
+                        title: 'Modelos As-Built & Gemelos Digitales (BIM 7D)',
+                        desc: 'Actualización fiel del modelo digital tras la construcción, vinculando cada equipo e instalación con su ficha técnica y garantías.'
+                    },
+                    {
+                        title: 'Planes de Mantenimiento Preventivo y Correctivo',
+                        desc: 'Programación estructurada de intervenciones periódicas sobre redes hidrosanitarias, eléctricas, cubiertas y envolventes.'
+                    },
+                    {
+                        title: 'Optimización del Ciclo de Vida del Activo',
+                        desc: 'Análisis de costos operativos (OPEX), eficiencia energética y diagnóstico técnico para prolongar la vida útil de la infraestructura.'
+                    },
+                    {
+                        title: 'Administración Técnica Inmobiliaria',
+                        desc: 'Gestión documental centralizada para copropiedades, equipamientos institucionales y activos empresariales.'
+                    }
+                ],
+                deliverables: [
+                    'Modelo Digital As-Built Certificado (Formato Nativo + IFC)',
+                    'Base de Datos de Activos, Equipos, Garantías y Proveedores',
+                    'Manual Digital de Operación y Mantenimiento (BIM 7D)',
+                    'Cronograma Anual de Mantenimiento Preventivo',
+                    'Diagnóstico Técnico de Estado y Valoración de Infraestructura'
+                ],
+                matchCategories: ['bim', 'obra'],
+                matchKeywords: ['7d', 'as-built', 'mantenimiento', 'activos', 'gestión', 'operación']
+            }
+        };
+
+        const catalogoDefault = [
+            {
+                id: 'cat-default-1',
+                linea: 'Materiales Especializados de Obra',
+                nombre: 'Insumos Estructurales, Geosintéticos & Acabados Técnicos',
+                referencia: 'Normativa NTC / ASTM / ISO',
+                descripcion: 'Suministro técnico de aditivos para concreto, impermeabilizantes de alto desempeño, geosintéticos viales y sistemas constructivos certificados.',
+                modalidad: 'Bajo pedido / Volumen de obra',
+                imagenUrl: 'assets/media/pilar-suministros.jpg',
+                activo: true
+            },
+            {
+                id: 'cat-default-2',
+                linea: 'Dotaciones Industriales & EPP',
+                nombre: 'Equipos de Protección Personal & Señalización Normativa',
+                referencia: 'ANSI Z87.1 / Z89.1 / Resolución 0312',
+                descripcion: 'Cascos dieléctricos, arneses de trabajo en alturas, calzado de seguridad industrial, vestuario técnico y señalización reglamentaria de obra.',
+                modalidad: 'Despacho inmediato / Licitación',
+                imagenUrl: '',
+                activo: true
+            },
+            {
+                id: 'cat-default-3',
+                linea: 'Equipamiento Tecnológico & Cómputo BIM',
+                nombre: 'Workstations CAD/BIM, Topografía & Fotogrametría',
+                referencia: 'Configuración Ingeniería & CDE',
+                descripcion: 'Estaciones de trabajo de alto rendimiento gráfico, drones de levantamiento fotogramétrico, estaciones totales y equipamiento tecnológico de oficina.',
+                modalidad: 'Bajo pedido especializado',
+                imagenUrl: '',
+                activo: true
+            },
+            {
+                id: 'cat-default-4',
+                linea: 'Seguridad Técnica & Control en Sitio',
+                nombre: 'Sistemas de Monitoreo, Control de Acceso & Seguridad Industrial',
+                referencia: 'Estándar SST & Control Perimetral',
+                descripcion: 'Instrumentación de control técnico en campo, kits de emergencia, extintores certificados y dispositivos de seguridad operativa en frentes de obra.',
+                modalidad: 'Despacho inmediato / Pedido',
+                imagenUrl: '',
+                activo: true
+            }
+        ];
 
         const dimData = [
             {
@@ -2164,11 +2615,254 @@
 
             cargarBannerPromocional();
             cargarPortafolioDestacado();
+            cargarCatalogoSuministros();
             selectDimension('iso', false);
 
             setupSwipe('servicesWrapper', 'servicesTrack', 'service-slide');
             setupFeaturedSwipe();
         });
+
+        async function cargarCatalogoSuministros() {
+            try {
+                const res = await fetch('data/catalogo.json?v=' + Date.now());
+                if (!res.ok) throw new Error('Catálogo aún no publicado');
+                const raw = await res.json();
+                const activos = Array.isArray(raw) ? raw.filter(item => item.activo !== false) : [];
+                catalogoProductos = activos.length > 0 ? activos : catalogoDefault;
+            } catch (err) {
+                catalogoProductos = catalogoDefault;
+            }
+        }
+
+        function seleccionarCasoExitoParaPilar(pilarKey) {
+            if (!proyectosGlobales.length) return null;
+            const cfg = pilaresConfig[pilarKey];
+            if (!cfg) return proyectosGlobales[0];
+
+            let bestProj = null;
+            let bestScore = -1;
+
+            proyectosGlobales.forEach((proj, idx) => {
+                let score = 0;
+                const cat = (proj.category || '').toLowerCase();
+                const pool = `${proj.title || ''} ${proj.subtitle || ''} ${proj.standard || ''} ${proj.software || ''} ${proj.scope || ''}`.toLowerCase();
+
+                if (cfg.matchCategories.includes(cat)) score += 10;
+                cfg.matchKeywords.forEach(kw => {
+                    if (pool.includes(kw)) score += 4;
+                });
+                if (proj.destacado === true) score += 3;
+                // Desempate por orden cronológico (proyectosGlobales ya está ordenado por año descendente)
+                score += Math.max(0, (proyectosGlobales.length - idx) * 0.1);
+
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestProj = proj;
+                }
+            });
+
+            return bestProj || proyectosGlobales[0];
+        }
+
+        function abrirModalPilar(pilarKey) {
+            detenerAutoplayServicios();
+            const body = document.getElementById('pilarModalDynamicBody');
+            if (!body) return;
+
+            if (pilarKey === 'suministros') {
+                renderModalCatalogoSuministros('all');
+                openModal('modal-pilar-servicio');
+                return;
+            }
+
+            const cfg = pilaresConfig[pilarKey];
+            if (!cfg) return;
+
+            const caso = seleccionarCasoExitoParaPilar(pilarKey);
+            const waHref = `https://wa.me/573158505885?text=${encodeURIComponent(cfg.whatsappMsg)}`;
+
+            let casoHtml = '';
+            if (caso) {
+                const catLabel = nombresCategorias[caso.category] || (caso.category || 'PROYECTO').toUpperCase();
+                const safeCasoId = String(caso.id).replace(/'/g, "\\'");
+                casoHtml = `
+                    <div class="pilar-case-card">
+                        <div class="pilar-case-thumb" style="${caso.coverUrl ? `background-image:url('${caso.coverUrl}')` : ''}"></div>
+                        <div class="pilar-case-body">
+                            <span class="pilar-case-label">Caso de Éxito Vinculado • ${caso.year || '2026'}</span>
+                            <div class="pilar-case-title" title="${caso.title}">${caso.title}</div>
+                            <div class="pilar-case-meta">${catLabel} • ${caso.standard || 'ISO 19650'}</div>
+                        </div>
+                        <button type="button" class="btn-secondary" style="padding: 0.55rem 0.95rem; font-size: 0.8rem; flex-shrink: 0;" onclick="abrirProyectoDesdePilar('${safeCasoId}')">
+                            <span>Ver Ficha</span>
+                            <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                        </button>
+                    </div>
+                `;
+            }
+
+            body.innerHTML = `
+                <div class="pilar-kicker-badge">
+                    <i data-lucide="${cfg.icon}" style="width: 14px; height: 14px;"></i>
+                    <span>${cfg.badge}</span>
+                </div>
+                <h3 style="font-size: 1.68rem; color: var(--text-main); margin-bottom: 0.65rem; line-height: 1.25;">${cfg.title}</h3>
+                <p class="pilar-value-lead">${cfg.lead}</p>
+
+                <div class="pilar-two-col">
+                    <div>
+                        <h4 style="font-size: 0.92rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Alcance & Servicios Especializados</h4>
+                        <div class="pilar-subservices-list">
+                            ${cfg.subservices.map(s => `
+                                <div class="pilar-subservice-card">
+                                    <h5>${s.title}</h5>
+                                    <p>${s.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="pilar-deliverables-box">
+                        <div>
+                            <h5><i data-lucide="file-check-2" style="width: 17px; height: 17px; color: var(--accent-copper);"></i> Entregables Clave</h5>
+                            <ul class="pilar-deliverables-ul">
+                                ${cfg.deliverables.map(d => `<li>${d}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--border-color); font-size: 0.76rem; color: var(--text-muted);">
+                            Trazabilidad documental bajo entornos comunes de datos (CDE) y estándares vigentes en Colombia.
+                        </div>
+                    </div>
+                </div>
+
+                ${casoHtml}
+
+                <div class="pilar-modal-actions">
+                    <button type="button" class="btn-primary" onclick="cotizarPilarEnFormulario('${cfg.formValue}', '${cfg.title.replace(/'/g, "\\'")}')">
+                        <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+                        <span>Solicitar Cotización de este Pilar</span>
+                    </button>
+                    <a href="${waHref}" target="_blank" rel="noopener" class="btn-whatsapp">
+                        <i data-lucide="message-square" style="width: 16px; height: 16px;"></i>
+                        <span>Asesoría por WhatsApp</span>
+                    </a>
+                </div>
+            `;
+
+            if (window.lucide) lucide.createIcons();
+            openModal('modal-pilar-servicio');
+        }
+
+        function renderModalCatalogoSuministros(lineaFiltro = 'all') {
+            const body = document.getElementById('pilarModalDynamicBody');
+            if (!body) return;
+
+            const lineasUnicas = [...new Set(catalogoProductos.map(p => p.linea).filter(Boolean))];
+            const filtrados = lineaFiltro === 'all'
+                ? catalogoProductos
+                : catalogoProductos.filter(p => p.linea === lineaFiltro);
+
+            const waGeneral = `https://wa.me/573158505885?text=${encodeURIComponent('Hola, deseo solicitar cotización del Catálogo de Suministros Técnicos & Equipamiento de InnovArqZ.')}`;
+
+            body.innerHTML = `
+                <div class="pilar-kicker-badge">
+                    <i data-lucide="package" style="width: 14px; height: 14px;"></i>
+                    <span>PILAR 04 • CATÁLOGO TÉCNICO & SUMINISTROS</span>
+                </div>
+                <h3 style="font-size: 1.68rem; color: var(--text-main); margin-bottom: 0.65rem; line-height: 1.25;">Suministros Técnicos & Equipamiento</h3>
+                <p class="pilar-value-lead">Abastecimiento certificado de insumos especializados de obra, dotaciones industriales EPP, estaciones de cómputo BIM y sistemas de seguridad técnica para proyectos públicos y privados.</p>
+
+                <div class="catalog-filter-bar">
+                    <button type="button" class="catalog-chip-btn ${lineaFiltro === 'all' ? 'active' : ''}" onclick="renderModalCatalogoSuministros('all')">Todas las Líneas (${catalogoProductos.length})</button>
+                    ${lineasUnicas.map(linea => `
+                        <button type="button" class="catalog-chip-btn ${lineaFiltro === linea ? 'active' : ''}" onclick="renderModalCatalogoSuministros('${linea.replace(/'/g, "\\'")}')">${linea}</button>
+                    `).join('')}
+                </div>
+
+                <div class="catalog-products-grid">
+                    ${filtrados.map(prod => `
+                        <div class="catalog-product-card">
+                            <div class="catalog-product-visual" style="${prod.imagenUrl ? `background-image:url('${prod.imagenUrl}')` : ''}">
+                                ${!prod.imagenUrl ? `<i data-lucide="package-check" style="width: 34px; height: 34px; color: var(--accent-copper); opacity: 0.7;"></i>` : ''}
+                                <span class="catalog-product-status">${prod.modalidad || 'Disponible bajo pedido'}</span>
+                            </div>
+                            <div class="catalog-product-body">
+                                <div>
+                                    <div class="catalog-product-line">${prod.linea || 'Suministro Técnico'}</div>
+                                    <div class="catalog-product-title">${prod.nombre}</div>
+                                    ${prod.referencia ? `<div class="catalog-product-ref">Ref / Norma: ${prod.referencia}</div>` : ''}
+                                    <div class="catalog-product-desc">${prod.descripcion || ''}</div>
+                                </div>
+                                <button type="button" class="btn-secondary" style="width: 100%; justify-content: center; padding: 0.5rem 0.85rem; font-size: 0.8rem;" onclick="cotizarProductoCatalogo('${(prod.nombre || '').replace(/'/g, "\\'")}')">
+                                    <i data-lucide="shopping-cart" style="width: 14px; height: 14px;"></i>
+                                    <span>Cotizar este ítem</span>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="pilar-modal-actions">
+                    <button type="button" class="btn-primary" onclick="cotizarPilarEnFormulario('Suministros', 'Catálogo de Suministros Técnicos & Equipamiento')">
+                        <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+                        <span>Solicitar Cotización Comercial</span>
+                    </button>
+                    <a href="${waGeneral}" target="_blank" rel="noopener" class="btn-whatsapp">
+                        <i data-lucide="message-square" style="width: 16px; height: 16px;"></i>
+                        <span>Cotizar por WhatsApp</span>
+                    </a>
+                </div>
+            `;
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function abrirProyectoDesdePilar(projectId) {
+            closeModal('modal-pilar-servicio');
+            setTimeout(() => {
+                openPortfolioModal(projectId);
+            }, 140);
+        }
+
+        function cotizarPilarEnFormulario(selectValue, nombreServicio) {
+            closeModal('modal-pilar-servicio');
+            setTimeout(() => {
+                const selectEl = document.getElementById('pilar');
+                const msgEl = document.getElementById('mensaje');
+                const contactEl = document.getElementById('contacto');
+
+                if (selectEl) selectEl.value = selectValue;
+                if (msgEl && !msgEl.value.trim()) {
+                    msgEl.value = `Solicito información y cotización técnica sobre: ${nombreServicio}.\nUbicación / Alcance estimado: `;
+                }
+                if (contactEl) {
+                    contactEl.scrollIntoView({ behavior: 'smooth' });
+                }
+                if (msgEl) {
+                    setTimeout(() => msgEl.focus(), 450);
+                }
+            }, 140);
+        }
+
+        function cotizarProductoCatalogo(nombreProducto) {
+            closeModal('modal-pilar-servicio');
+            setTimeout(() => {
+                const selectEl = document.getElementById('pilar');
+                const msgEl = document.getElementById('mensaje');
+                const contactEl = document.getElementById('contacto');
+
+                if (selectEl) selectEl.value = 'Suministros';
+                if (msgEl) {
+                    msgEl.value = `Solicito cotización comercial del catálogo de suministros para:\n• Ítem: ${nombreProducto}\n• Cantidad / Lugar de entrega: `;
+                }
+                if (contactEl) {
+                    contactEl.scrollIntoView({ behavior: 'smooth' });
+                }
+                if (msgEl) {
+                    setTimeout(() => msgEl.focus(), 450);
+                }
+            }, 140);
+        }
 
         async function cargarBannerPromocional() {
             if (sessionStorage.getItem('innovarqz_promo_closed') === '1') return;

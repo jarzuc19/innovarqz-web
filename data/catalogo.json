@@ -1,42 +1,12 @@
 [
   {
-    "id": "prod-materiales-01",
+    "id": "prod-1797057188245",
     "linea": "Materiales Especializados de Obra",
-    "nombre": "Insumos Estructurales, Geosintéticos & Acabados Técnicos",
-    "referencia": "Normativa NTC / ASTM / ISO",
-    "descripcion": "Suministro técnico de aditivos para concreto, impermeabilizantes de alto desempeño, geosintéticos viales y sistemas constructivos certificados.",
-    "modalidad": "Bajo pedido / Volumen de obra",
-    "imagenUrl": "assets/media/pilar-suministros.jpg",
-    "activo": true
-  },
-  {
-    "id": "prod-epp-02",
-    "linea": "Dotaciones Industriales & EPP",
-    "nombre": "Equipos de Protección Personal & Señalización Normativa",
-    "referencia": "ANSI Z87.1 / Z89.1 / Resolución 0312",
-    "descripcion": "Cascos dieléctricos, arneses de trabajo en alturas, calzado de seguridad industrial, vestuario técnico y señalización reglamentaria de obra.",
-    "modalidad": "Despacho inmediato / Licitación",
-    "imagenUrl": "",
-    "activo": true
-  },
-  {
-    "id": "prod-bim-03",
-    "linea": "Equipamiento Tecnológico & Cómputo BIM",
-    "nombre": "Workstations CAD/BIM, Topografía & Fotogrametría",
-    "referencia": "Configuración Ingeniería & CDE",
-    "descripcion": "Estaciones de trabajo de alto rendimiento gráfico, drones de levantamiento fotogramétrico, estaciones totales y equipamiento tecnológico de oficina.",
-    "modalidad": "Bajo pedido especializado",
-    "imagenUrl": "",
-    "activo": true
-  },
-  {
-    "id": "prod-seguridad-04",
-    "linea": "Seguridad Técnica & Control en Sitio",
-    "nombre": "Sistemas de Monitoreo, Control de Acceso & Seguridad Industrial",
-    "referencia": "Estándar SST & Control Perimetral",
-    "descripcion": "Instrumentación de control técnico en campo, kits de emergencia, extintores certificados y dispositivos de seguridad operativa en frentes de obra.",
-    "modalidad": "Despacho inmediato / Pedido",
-    "imagenUrl": "",
+    "nombre": "Cemento Argos",
+    "referencia": "NTC 121 (Tipo UG)",
+    "descripcion": "Es un cemento que se puede usar para la fabricación de morteros, lechadas y concretos utilizados para\nla construcción en general.",
+    "modalidad": "Despacho Inmediato",
+    "imagenUrl": "https://lh3.googleusercontent.com/d/1T6ahJ5CyFaIUDcCAaA1I2TfM48KFhiSN",
     "activo": true
   }
 ]

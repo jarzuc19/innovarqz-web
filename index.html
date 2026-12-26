@@ -2460,6 +2460,9 @@
                 referencia: 'Normativa NTC / ASTM / ISO',
                 descripcion: 'Suministro técnico de aditivos para concreto, impermeabilizantes de alto desempeño, geosintéticos viales y sistemas constructivos certificados.',
                 modalidad: 'Bajo pedido / Volumen de obra',
+                precio: null,
+                moneda: 'COP',
+                fichaTecnicaUrl: '',
                 imagenUrl: 'assets/media/pilar-suministros.jpg',
                 activo: true
             },
@@ -2470,6 +2473,9 @@
                 referencia: 'ANSI Z87.1 / Z89.1 / Resolución 0312',
                 descripcion: 'Cascos dieléctricos, arneses de trabajo en alturas, calzado de seguridad industrial, vestuario técnico y señalización reglamentaria de obra.',
                 modalidad: 'Despacho inmediato / Licitación',
+                precio: null,
+                moneda: 'COP',
+                fichaTecnicaUrl: '',
                 imagenUrl: '',
                 activo: true
             },
@@ -2480,6 +2486,9 @@
                 referencia: 'Configuración Ingeniería & CDE',
                 descripcion: 'Estaciones de trabajo de alto rendimiento gráfico, drones de levantamiento fotogramétrico, estaciones totales y equipamiento tecnológico de oficina.',
                 modalidad: 'Bajo pedido especializado',
+                precio: null,
+                moneda: 'COP',
+                fichaTecnicaUrl: '',
                 imagenUrl: '',
                 activo: true
             },
@@ -2490,6 +2499,9 @@
                 referencia: 'Estándar SST & Control Perimetral',
                 descripcion: 'Instrumentación de control técnico en campo, kits de emergencia, extintores certificados y dispositivos de seguridad operativa en frentes de obra.',
                 modalidad: 'Despacho inmediato / Pedido',
+                precio: null,
+                moneda: 'COP',
+                fichaTecnicaUrl: '',
                 imagenUrl: '',
                 activo: true
             }
@@ -2753,6 +2765,24 @@
             openModal('modal-pilar-servicio');
         }
 
+        function formatearPrecioCatalogo(precio, moneda = 'COP') {
+            if (precio === null || precio === undefined || precio === '') {
+                return 'Precio a cotizar';
+            }
+            const num = Number(precio);
+            if (isNaN(num)) return 'Precio a cotizar';
+            return new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: moneda,
+                maximumFractionDigits: moneda === 'COP' ? 0 : 2
+            }).format(num) + ` ${moneda}`;
+        }
+
+        function abrirFichaTecnicaProducto(url, nombre) {
+            if (!url) return;
+            VisorUniversal.abrirPDF(url, `Ficha Técnica • ${nombre}`);
+        }
+
         function renderModalCatalogoSuministros(lineaFiltro = 'all') {
             const body = document.getElementById('pilarModalDynamicBody');
             if (!body) return;
@@ -2780,7 +2810,11 @@
                 </div>
 
                 <div class="catalog-products-grid">
-                    ${filtrados.map(prod => `
+                    ${filtrados.map(prod => {
+                        const precioTxt = formatearPrecioCatalogo(prod.precio, prod.moneda || 'COP');
+                        const safeName = (prod.nombre || '').replace(/'/g, "\\'");
+                        const safePdf = (prod.fichaTecnicaUrl || '').replace(/'/g, "\\'");
+                        return `
                         <div class="catalog-product-card">
                             <div class="catalog-product-visual" style="${prod.imagenUrl ? `background-image:url('${prod.imagenUrl}')` : ''}">
                                 ${!prod.imagenUrl ? `<i data-lucide="package-check" style="width: 34px; height: 34px; color: var(--accent-copper); opacity: 0.7;"></i>` : ''}
@@ -2790,16 +2824,26 @@
                                 <div>
                                     <div class="catalog-product-line">${prod.linea || 'Suministro Técnico'}</div>
                                     <div class="catalog-product-title">${prod.nombre}</div>
+                                    <div style="font-family:var(--font-display); font-size:0.98rem; font-weight:800; color:var(--accent-copper); margin: 2px 0 6px;">${precioTxt}</div>
                                     ${prod.referencia ? `<div class="catalog-product-ref">Ref / Norma: ${prod.referencia}</div>` : ''}
                                     <div class="catalog-product-desc">${prod.descripcion || ''}</div>
                                 </div>
-                                <button type="button" class="btn-secondary" style="width: 100%; justify-content: center; padding: 0.5rem 0.85rem; font-size: 0.8rem;" onclick="cotizarProductoCatalogo('${(prod.nombre || '').replace(/'/g, "\\'")}')">
-                                    <i data-lucide="shopping-cart" style="width: 14px; height: 14px;"></i>
-                                    <span>Cotizar este ítem</span>
-                                </button>
+                                <div style="display:flex; flex-direction:column; gap:0.45rem;">
+                                    ${prod.fichaTecnicaUrl ? `
+                                        <button type="button" class="btn-secondary" style="width: 100%; justify-content: center; padding: 0.45rem 0.85rem; font-size: 0.78rem;" onclick="abrirFichaTecnicaProducto('${safePdf}', '${safeName}')">
+                                            <i data-lucide="file-text" style="width: 14px; height: 14px;"></i>
+                                            <span>Ver Ficha Técnica (PDF)</span>
+                                        </button>
+                                    ` : ''}
+                                    <button type="button" class="btn-primary" style="width: 100%; justify-content: center; padding: 0.5rem 0.85rem; font-size: 0.8rem;" onclick="cotizarProductoCatalogo('${safeName}')">
+                                        <i data-lucide="shopping-cart" style="width: 14px; height: 14px;"></i>
+                                        <span>Cotizar este ítem</span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    `).join('')}
+                        `;
+                    }).join('')}
                 </div>
 
                 <div class="pilar-modal-actions">

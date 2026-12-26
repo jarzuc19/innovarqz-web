@@ -1044,6 +1044,32 @@
                         <input type="text" id="catModalidad" placeholder="Ej. Despacho inmediato / Bajo pedido / Licitación por volumen">
                     </div>
 
+                    <div class="grid-2-cols">
+                        <div>
+                            <label for="catPrecio">Precio Referencial (opcional, vacío = "Precio a cotizar")</label>
+                            <input type="number" id="catPrecio" min="0" step="100" placeholder="Ej. 450000">
+                        </div>
+                        <div>
+                            <label for="catMoneda">Moneda</label>
+                            <select id="catMoneda">
+                                <option value="COP">COP ($ Peso Colombiano)</option>
+                                <option value="USD">USD ($ Dólar)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label>Ficha Técnica en PDF (sube desde tu PC a Drive o pega el enlace de Drive)</label>
+                        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.5rem;">
+                            <button type="button" class="btn-secondary" style="padding: 0.5rem 0.95rem; font-size: 0.82rem;" onclick="document.getElementById('catFichaFile').click()">
+                                <i data-lucide="file-up" style="width:15px;height:15px; color:var(--accent-copper);"></i> Subir PDF desde mi PC
+                            </button>
+                            <span id="catFichaStatus" style="font-size: 0.78rem; color: var(--text-muted);">Sin ficha técnica cargada</span>
+                        </div>
+                        <input type="file" id="catFichaFile" accept="application/pdf" style="display:none" onchange="subirFichaCatalogoDrive(event)">
+                        <input type="text" id="catFichaUrl" placeholder="Pega aquí el enlace de Google Drive (https://drive.google.com/file/d/.../view) o URL del PDF" oninput="actualizarEstadoFichaCatalogo()">
+                    </div>
+
                     <div>
                         <label for="catDescripcion">Especificaciones Técnicas y Uso en Obra</label>
                         <textarea id="catDescripcion" placeholder="Describe las especificaciones técnicas, presentación, resistencia o alcance operativo del ítem..."></textarea>
@@ -2096,6 +2122,77 @@
         // =====================================================================
         // LÓGICA MÓDULO 3: CATÁLOGO & SUMINISTROS (data/catalogo.json)
         // =====================================================================
+        function normalizarUrlPdfDrive(url) {
+            if (!url) return '';
+            const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            return match ? `https://drive.google.com/file/d/${match[1]}/preview` : url.trim();
+        }
+
+        function actualizarEstadoFichaCatalogo() {
+            const url = document.getElementById('catFichaUrl').value.trim();
+            const statusEl = document.getElementById('catFichaStatus');
+            if (!statusEl) return;
+            if (url) {
+                statusEl.innerHTML = `<span style="color:var(--success-color); font-weight:700;">Ficha PDF vinculada ✓</span>`;
+            } else {
+                statusEl.textContent = 'Sin ficha técnica cargada';
+            }
+        }
+
+        async function subirFichaCatalogoDrive(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!driveAccessToken) {
+                return mostrarAlerta('Conecta Google Drive en la barra superior antes de subir la ficha técnica PDF.', 'error');
+            }
+
+            mostrarAlerta('Subiendo ficha técnica PDF a Google Drive...', 'syncing');
+            try {
+                const nombre = `Ficha_${Date.now()}_${file.name.replace(/\s+/g, '_')}`;
+                const buffer = await file.arrayBuffer();
+                const metaRes = await fetch('https://www.googleapis.com/drive/v3/files', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + driveAccessToken,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: nombre,
+                        mimeType: 'application/pdf',
+                        parents: [DRIVE_PORTFOLIO_FOLDER_ID]
+                    })
+                });
+                if (!metaRes.ok) throw new Error('Error al inicializar PDF en Drive');
+                const meta = await metaRes.json();
+
+                const upRes = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${meta.id}?uploadType=media`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': 'Bearer ' + driveAccessToken,
+                        'Content-Type': 'application/pdf'
+                    },
+                    body: buffer
+                });
+                if (!upRes.ok) throw new Error('Error al subir PDF a Drive');
+
+                await fetch(`https://www.googleapis.com/drive/v3/files/${meta.id}/permissions`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + driveAccessToken,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ role: 'reader', type: 'anyone' })
+                });
+
+                const previewUrl = `https://drive.google.com/file/d/${meta.id}/preview`;
+                document.getElementById('catFichaUrl').value = previewUrl;
+                actualizarEstadoFichaCatalogo();
+                mostrarAlerta('Ficha técnica PDF subida a Google Drive con éxito.', 'success');
+            } catch (err) {
+                mostrarAlerta('Error al subir ficha técnica PDF: ' + err.message, 'error');
+            }
+        }
+
         function actualizarPreviewCatalogo() {
             const url = document.getElementById('catImagenUrl').value.trim();
             const dz = document.getElementById('catDropzone');
@@ -2141,6 +2238,10 @@
                 const statusBadge = isAct
                     ? '<span class="catalog-status-pill is-active">Visible</span>'
                     : '<span class="catalog-status-pill is-hidden">Oculto</span>';
+                const precioLabel = (item.precio !== null && item.precio !== undefined && item.precio !== '')
+                    ? ` • ${Number(item.precio).toLocaleString('es-CO')} ${item.moneda || 'COP'}`
+                    : ' • A cotizar';
+                const fichaLabel = item.fichaTecnicaUrl ? ' • PDF ✓' : '';
 
                 const row = document.createElement('div');
                 row.className = 'project-row';
@@ -2151,7 +2252,7 @@
                         </div>
                         <div>
                             <h4 style="font-size:0.95rem; color:var(--text-main);">${item.nombre} ${statusBadge}</h4>
-                            <p style="font-size:0.78rem; color:var(--text-muted);">${item.linea || 'Suministro'} ${item.referencia ? '• ' + item.referencia : ''} ${item.modalidad ? '• ' + item.modalidad : ''}</p>
+                            <p style="font-size:0.78rem; color:var(--text-muted);">${item.linea || 'Suministro'}${precioLabel}${fichaLabel} ${item.referencia ? '• ' + item.referencia : ''}</p>
                         </div>
                     </div>
                     <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
@@ -2179,9 +2280,13 @@
             document.getElementById('catNombre').value = item.nombre || '';
             document.getElementById('catReferencia').value = item.referencia || '';
             document.getElementById('catModalidad').value = item.modalidad || '';
+            document.getElementById('catPrecio').value = item.precio !== undefined && item.precio !== null ? item.precio : '';
+            document.getElementById('catMoneda').value = item.moneda || 'COP';
+            document.getElementById('catFichaUrl').value = item.fichaTecnicaUrl || '';
             document.getElementById('catDescripcion').value = item.descripcion || '';
             document.getElementById('catImagenUrl').value = item.imagenUrl || '';
             actualizarPreviewCatalogo();
+            actualizarEstadoFichaCatalogo();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             mostrarAlerta(`Editando producto: "${item.nombre}"`, 'syncing');
         }
@@ -2190,10 +2295,12 @@
             document.getElementById('catEditIdx').value = '-1';
             document.getElementById('catLinea').selectedIndex = 0;
             document.getElementById('catActivo').value = 'true';
-            ['catNombre', 'catReferencia', 'catModalidad', 'catDescripcion', 'catImagenUrl'].forEach(id => {
+            document.getElementById('catMoneda').value = 'COP';
+            ['catNombre', 'catReferencia', 'catModalidad', 'catPrecio', 'catFichaUrl', 'catDescripcion', 'catImagenUrl'].forEach(id => {
                 document.getElementById(id).value = '';
             });
             actualizarPreviewCatalogo();
+            actualizarEstadoFichaCatalogo();
         }
 
         async function moverProductoCatalogo(idx, delta) {
@@ -2218,6 +2325,10 @@
             const nombre = document.getElementById('catNombre').value.trim();
             if (!nombre) return mostrarAlerta('El nombre del producto o equipo es obligatorio.', 'error');
 
+            const precioRaw = document.getElementById('catPrecio').value.trim();
+            const precioNum = precioRaw !== '' ? Number(precioRaw) : null;
+            const fichaUrl = normalizarUrlPdfDrive(document.getElementById('catFichaUrl').value.trim());
+
             const prodObj = {
                 id: idx >= 0 && catalogoData[idx].id ? catalogoData[idx].id : `prod-${Date.now()}`,
                 linea: document.getElementById('catLinea').value,
@@ -2225,6 +2336,9 @@
                 referencia: document.getElementById('catReferencia').value.trim(),
                 descripcion: document.getElementById('catDescripcion').value.trim(),
                 modalidad: document.getElementById('catModalidad').value.trim() || 'Disponible bajo pedido',
+                precio: (precioNum !== null && !isNaN(precioNum)) ? precioNum : null,
+                moneda: document.getElementById('catMoneda').value || 'COP',
+                fichaTecnicaUrl: fichaUrl,
                 imagenUrl: document.getElementById('catImagenUrl').value.trim(),
                 activo: document.getElementById('catActivo').value === 'true'
             };

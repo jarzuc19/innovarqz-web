@@ -6,6 +6,9 @@
     "referencia": "Normativa NTC / ASTM / ISO",
     "descripcion": "Suministro técnico de aditivos para concreto, impermeabilizantes de alto desempeño, geosintéticos viales y sistemas constructivos certificados.",
     "modalidad": "Bajo pedido / Volumen de obra",
+    "precio": null,
+    "moneda": "COP",
+    "fichaTecnicaUrl": "",
     "imagenUrl": "assets/media/pilar-suministros.jpg",
     "activo": true
   },
@@ -16,6 +19,9 @@
     "referencia": "ANSI Z87.1 / Z89.1 / Resolución 0312",
     "descripcion": "Cascos dieléctricos, arneses de trabajo en alturas, calzado de seguridad industrial, vestuario técnico y señalización reglamentaria de obra.",
     "modalidad": "Despacho inmediato / Licitación",
+    "precio": null,
+    "moneda": "COP",
+    "fichaTecnicaUrl": "",
     "imagenUrl": "",
     "activo": true
   },
@@ -26,6 +32,9 @@
     "referencia": "Configuración Ingeniería & CDE",
     "descripcion": "Estaciones de trabajo de alto rendimiento gráfico, drones de levantamiento fotogramétrico, estaciones totales y equipamiento tecnológico de oficina.",
     "modalidad": "Bajo pedido especializado",
+    "precio": null,
+    "moneda": "COP",
+    "fichaTecnicaUrl": "",
     "imagenUrl": "",
     "activo": true
   },
@@ -36,6 +45,9 @@
     "referencia": "Estándar SST & Control Perimetral",
     "descripcion": "Instrumentación de control técnico en campo, kits de emergencia, extintores certificados y dispositivos de seguridad operativa en frentes de obra.",
     "modalidad": "Despacho inmediato / Pedido",
+    "precio": null,
+    "moneda": "COP",
+    "fichaTecnicaUrl": "",
     "imagenUrl": "",
     "activo": true
   }
